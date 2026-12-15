@@ -12,9 +12,9 @@ interface MenuImageProps {
 }
 
 /**
- * Photo wrapper that degrades to a cream placeholder card with the item name
- * in Playfair Display when a file is missing or fails to load. Replacing a file
- * at /public/menu/<item-id>.jpg needs no code change.
+ * Photo wrapper that degrades to a warm brand placeholder card with the item
+ * name in Playfair Display when a file is missing or fails to load. Replacing a
+ * file at /public/menu/<item-id>.jpg needs no code change.
  */
 export function MenuImage({
   src,
@@ -41,14 +41,14 @@ export function MenuImage({
     <div className={`relative overflow-hidden bg-gold/15 ${className}`}>
       {showFallback ? (
         <div
-          className="flex h-full w-full flex-col items-center justify-center gap-1.5 bg-cream px-3 text-center"
+          className="flex h-full w-full flex-col items-center justify-center gap-1.5 bg-gradient-to-br from-peach via-cream to-seafoam px-3 text-center"
           {...fallbackLabelProps}
         >
-          <span aria-hidden="true" className="block h-px w-5 bg-gold" />
-          <span className={`font-display font-semibold leading-tight text-navy ${fallbackTextClassName}`}>
+          <span aria-hidden="true" className="block h-0.5 w-5 rounded-full bg-coral/60" />
+          <span className={`font-display font-semibold leading-tight text-ink ${fallbackTextClassName}`}>
             {name}
           </span>
-          <span aria-hidden="true" className="block h-px w-5 bg-gold" />
+          <span aria-hidden="true" className="block h-0.5 w-5 rounded-full bg-teal/60" />
         </div>
       ) : (
         <img

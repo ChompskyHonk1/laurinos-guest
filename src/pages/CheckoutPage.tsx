@@ -22,6 +22,7 @@ import { buildPickupOptions } from '../lib/pickup';
 import type { PickupSlot } from '../lib/pickup';
 import { RESTAURANT } from '../lib/site';
 import { BackHeader } from '../components/BackHeader';
+import { MenuImage } from '../components/MenuImage';
 
 type TipMode = 'none' | '15' | '20' | '25' | 'custom';
 
@@ -194,50 +195,60 @@ export function CheckoutPage() {
           {/* Order review */}
           <section
             aria-labelledby="checkout-order-heading"
-            className="rounded-[24px] border border-gold/45 bg-cream p-5 shadow-card"
+            className="rounded-[26px] border border-navy/10 bg-cream p-5 shadow-card"
           >
             <div className="flex items-center justify-between gap-3">
               <div>
                 <p className="eyebrow text-[10px]">Order review</p>
                 <h2
                   id="checkout-order-heading"
-                  className="mt-0.5 font-display text-[22px] font-semibold leading-tight text-navy"
+                  className="mt-0.5 font-display text-[22px] font-semibold leading-tight text-ink"
                 >
                   Your order
                 </h2>
               </div>
               <Link
                 to="/cart"
-                className="inline-flex min-h-9 items-center rounded-full px-2 text-[12px] font-bold text-navy underline decoration-gold decoration-2 underline-offset-4 hover:text-navy/85"
+                className="inline-flex min-h-9 items-center rounded-full px-2 text-[12px] font-bold text-ink underline decoration-coral decoration-2 underline-offset-4 hover:text-ink/75"
               >
                 Edit
               </Link>
             </div>
 
-            <ul className="mt-3.5 space-y-3">
+            <ul className="mt-4 space-y-2.5">
               {lines.map((line) => {
                 const summary = lineSummary(line);
                 return (
-                  <li key={line.lineId} className="flex items-start justify-between gap-3">
-                    <div className="flex min-w-0 items-baseline gap-2">
-                      <span className="shrink-0 font-bold text-[13px] text-navy">
-                        {line.quantity}×
-                      </span>
-                      <div className="min-w-0">
-                        <p className="text-[14px] font-bold leading-snug text-navy">{line.name}</p>
-                        {summary && (
-                          <p className="mt-0.5 text-[12px] leading-relaxed text-navy/85">
-                            {summary}
-                          </p>
-                        )}
-                        {line.specialInstructions && (
-                          <p className="mt-0.5 text-[12px] leading-relaxed text-navy/85">
-                            Note: {line.specialInstructions}
-                          </p>
-                        )}
-                      </div>
+                  <li
+                    key={line.lineId}
+                    className="flex items-center gap-3 rounded-2xl border border-navy/[0.08] bg-white/70 p-2 pr-3"
+                  >
+                    <span className="relative shrink-0">
+                      <MenuImage
+                        src={line.imageUrl}
+                        alt=""
+                        name={line.name}
+                        className="size-[50px] rounded-[14px] border border-ink/10"
+                        fallbackTextClassName="text-[9px]"
+                      />
+                      {line.quantity > 1 && (
+                        <span className="absolute -top-1.5 -right-1.5 flex min-w-5 items-center justify-center rounded-full bg-coral px-1 text-[10px] font-black leading-5 text-cream ring-2 ring-cream">
+                          {line.quantity}×
+                        </span>
+                      )}
+                    </span>
+                    <div className="min-w-0 flex-1">
+                      <p className="text-[13.5px] font-bold leading-snug text-ink">{line.name}</p>
+                      {summary && (
+                        <p className="mt-0.5 text-[11.5px] leading-snug text-ink/60">{summary}</p>
+                      )}
+                      {line.specialInstructions && (
+                        <p className="mt-0.5 text-[11.5px] leading-snug text-ink/60">
+                          Note: {line.specialInstructions}
+                        </p>
+                      )}
                     </div>
-                    <span className="shrink-0 font-display text-[15px] font-semibold leading-snug text-navy">
+                    <span className="shrink-0 font-display text-[15px] font-semibold leading-snug text-ink">
                       {formatPrice(line.lineTotal)}
                     </span>
                   </li>
@@ -447,17 +458,17 @@ export function CheckoutPage() {
           {/* Totals */}
           <section
             aria-labelledby="totals-heading"
-            className="mt-7 rounded-[24px] border border-gold/45 bg-cream p-5 shadow-card"
+            className="brand-warm mt-7 rounded-[26px] border border-navy/10 p-5 shadow-card"
           >
             <div className="flex items-center justify-between gap-3">
               <h2
                 id="totals-heading"
-                className="font-display text-[21px] font-semibold leading-tight text-navy"
+                className="font-display text-[21px] font-semibold leading-tight text-ink"
               >
                 Totals
               </h2>
-              <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-navy/85">
-                <ShieldCheck aria-hidden="true" className="size-3.5 text-navy/85" />
+              <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-ink/65">
+                <ShieldCheck aria-hidden="true" className="size-3.5 text-teal" />
                 {itemCount} {pluralize(itemCount, 'item')}
               </span>
             </div>
@@ -471,26 +482,26 @@ export function CheckoutPage() {
               {quote ? (
                 <>
                   <div className="flex items-center justify-between gap-3 text-[14px]">
-                    <span className="text-navy/85">Subtotal</span>
-                    <span className="font-bold text-navy">{formatMoney(quote.subtotal)}</span>
+                    <span className="text-ink/70">Subtotal</span>
+                    <span className="font-bold text-ink">{formatMoney(quote.subtotal)}</span>
                   </div>
                   <div className="flex items-center justify-between gap-3 text-[14px]">
-                    <span className="text-navy/85">
-                      Tax <span className="text-[12px] text-navy/85">({RESTAURANT.taxLabel})</span>
+                    <span className="text-ink/70">
+                      Tax <span className="text-[12px] text-ink/60">({RESTAURANT.taxLabel})</span>
                     </span>
-                    <span className="font-bold text-navy">{formatMoney(quote.tax)}</span>
+                    <span className="font-bold text-ink">{formatMoney(quote.tax)}</span>
                   </div>
                   <div className="flex items-center justify-between gap-3 text-[14px]">
-                    <span className="text-navy/85">
+                    <span className="text-ink/70">
                       Tip
                       {tipMode !== 'none' && tipMode !== 'custom' ? ` (${tipMode}%)` : ''}
                     </span>
-                    <span className="font-bold text-navy">{formatMoney(quote.tip)}</span>
+                    <span className="font-bold text-ink">{formatMoney(quote.tip)}</span>
                   </div>
-                  <div className="border-t border-dashed border-gold/60 pt-3">
+                  <div className="border-t border-dashed border-navy/20 pt-3">
                     <div className="flex items-baseline justify-between gap-3">
-                      <span className="font-display text-[21px] font-semibold text-navy">Total</span>
-                      <span className="font-display text-[26px] font-semibold leading-none text-navy">
+                      <span className="font-display text-[21px] font-semibold text-ink">Total</span>
+                      <span className="font-display text-[26px] font-semibold leading-none text-ink">
                         {formatMoney(quote.total)}
                       </span>
                     </div>
@@ -535,18 +546,22 @@ export function CheckoutPage() {
       )}
 
       {lines.length > 0 && (
-        <div className="fixed bottom-0 left-1/2 z-40 w-full max-w-[480px] -translate-x-1/2 border-t border-gold/40 bg-cream/95 px-5 pt-3 pb-[max(0.85rem,env(safe-area-inset-bottom))] backdrop-blur-sm">
+        <div className="fixed bottom-0 left-1/2 z-40 w-full max-w-[480px] -translate-x-1/2 border-t border-navy/10 bg-cream/95 px-5 pt-4 pb-[max(0.85rem,env(safe-area-inset-bottom))] backdrop-blur-md">
+          <span
+            aria-hidden="true"
+            className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-coral via-sun to-teal"
+          />
           <button
             type="button"
             onClick={handlePlaceOrder}
             disabled={buttonDisabled}
-            className="btn-primary min-h-14 w-full text-[16px] focus-visible:outline-gold"
+            className="btn-pop btn-coral focus-visible:outline-gold"
           >
             {submitting ? (
               <>
                 <LoaderCircle
                   aria-hidden="true"
-                  className="size-[18px] animate-spin text-gold"
+                  className="size-[18px] animate-spin text-cream"
                   strokeWidth={2.2}
                 />
                 Placing order…

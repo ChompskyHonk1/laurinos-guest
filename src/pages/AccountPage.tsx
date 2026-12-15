@@ -29,6 +29,7 @@ import { orderItemCount } from '../lib/menu';
 import { ORDER_STATUS_STEPS } from '../lib/site';
 import { PrimaryHeader } from '../components/PrimaryHeader';
 import { ConfirmDialog } from '../components/ConfirmDialog';
+import { MenuImage } from '../components/MenuImage';
 
 type SignInChannel = 'email' | 'phone';
 
@@ -112,7 +113,7 @@ function SignInPanel({ onSignedIn }: { onSignedIn: (profile: Profile) => void })
   return (
     <section
       aria-labelledby="sign-in-heading"
-      className="rise rounded-[28px] border border-gold/50 bg-cream p-5 shadow-card sm:p-6"
+      className="rise rounded-[28px] border border-navy/10 bg-cream p-5 shadow-card sm:p-6"
     >
       <div className="flex size-12 items-center justify-center rounded-full border border-gold/55 bg-cream text-navy">
         <LockKeyhole aria-hidden="true" className="size-5" strokeWidth={1.9} />
@@ -329,7 +330,7 @@ function ProfileForm({ profile, onSaved }: ProfileFormProps) {
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="rounded-[26px] border border-gold/45 bg-cream p-5 shadow-card"
+      className="rounded-[26px] border border-navy/10 bg-cream p-5 shadow-card"
       aria-labelledby="profile-form-heading"
     >
       <div className="flex items-center justify-between gap-3">
@@ -567,16 +568,22 @@ export function AccountPage() {
       <PrimaryHeader size="sm" />
 
       <div className="px-5">
-        <section className="rise pt-3">
-          <p className="eyebrow">Account</p>
-          <h1 className="mt-1 font-display text-[32px] font-medium leading-tight tracking-[-0.01em] text-navy">
+        <section className="brand-warm relative mx-[-0.25rem] mt-3 overflow-hidden rounded-[28px] border border-navy/10 p-5">
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-8 -top-10 size-32 rounded-full bg-teal/20 blur-2xl"
+          />
+          <div className="relative">
+          <p className="eyebrow text-teal">Account</p>
+          <h1 className="mt-1.5 font-display text-[32px] font-semibold leading-tight tracking-[-0.015em] text-ink">
             {profile ? `Hi, ${profile.firstName}` : 'Your account'}
           </h1>
-          <p className="mt-2 max-w-[350px] text-[14px] leading-relaxed text-navy/85">
+          <p className="mt-2 max-w-[340px] text-[14px] leading-relaxed text-ink/75">
             {profile
               ? 'Keep your details fresh, check past orders, and manage your birthday treat.'
               : 'Sign in to see your order history and unlock your birthday reward.'}
           </p>
+          </div>
         </section>
 
         {error && (
@@ -643,7 +650,7 @@ export function AccountPage() {
             {/* Notification opt-in */}
             <section
               aria-labelledby="opt-in-heading"
-              className="rise rise-1 rounded-[24px] border border-gold/45 bg-cream p-5 shadow-card"
+              className="rise rise-1 rounded-[24px] border border-navy/10 bg-cream p-5 shadow-card"
             >
               <div className="flex items-start justify-between gap-4">
                 <div className="min-w-0">
@@ -702,16 +709,16 @@ export function AccountPage() {
             <section aria-labelledby="order-history-heading" className="rise rise-2">
               <div className="mb-3.5 flex items-end justify-between gap-3">
                 <div>
-                  <p className="eyebrow">Order history</p>
+                  <p className="eyebrow text-coral">Order history</p>
                   <h2
                     id="order-history-heading"
-                    className="mt-0.5 font-display text-[24px] font-semibold leading-tight text-navy"
+                    className="mt-0.5 font-display text-[24px] font-semibold leading-tight text-ink"
                   >
                     Past orders
                   </h2>
                 </div>
                 {orders.length > 0 && (
-                  <span className="shrink-0 pb-0.5 text-[12px] font-bold text-navy/85">
+                  <span className="shrink-0 rounded-full bg-peach px-2.5 py-1 text-[11px] font-black text-coral">
                     {orders.length} {pluralize(orders.length, 'order')}
                   </span>
                 )}
@@ -726,43 +733,62 @@ export function AccountPage() {
                       <li key={order.id}>
                         <Link
                           to={`/orders/${order.id}`}
-                          className="flex items-center justify-between gap-3 rounded-[22px] border border-gold/45 bg-cream px-4 py-3.5 shadow-card transition-[border-color,transform] duration-150 hover:border-gold active:scale-[0.995]"
+                          className="block rounded-[24px] border border-navy/10 bg-cream px-4 py-3.5 shadow-card transition-[border-color,transform] duration-150 hover:border-coral/35 active:scale-[0.995]"
                         >
-                          <div className="min-w-0">
-                            <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                              <span className="font-display text-[17px] font-semibold text-navy">
-                                {order.id}
-                              </span>
-                              <span
-                                className={[
-                                  'rounded-full border px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.1em]',
-                                  activeOrder
-                                    ? 'border-navy/45 bg-navy/[0.05] text-navy'
-                                    : 'border-gold/55 text-navy/85',
-                                ].join(' ')}
-                              >
-                                {statusLabel(order.status)}
-                              </span>
+                          <div className="flex items-start justify-between gap-3">
+                            <div className="min-w-0">
+                              <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                                <span className="font-display text-[17px] font-semibold text-ink">
+                                  {order.id}
+                                </span>
+                                <span
+                                  className={[
+                                    'rounded-full px-2 py-0.5 text-[10px] font-black uppercase tracking-[0.1em]',
+                                    activeOrder
+                                      ? 'bg-sunshine text-ink'
+                                      : 'bg-seafoam text-teal',
+                                  ].join(' ')}
+                                >
+                                  {statusLabel(order.status)}
+                                </span>
+                              </div>
+                              <p className="mt-1 text-[12px] font-bold text-ink/65">
+                                {formatOrderDate(order.createdAt)} · {count}{' '}
+                                {pluralize(count, 'item')}
+                              </p>
                             </div>
-                            <p className="mt-1 text-[12px] font-bold text-navy/85">
-                              {formatOrderDate(order.createdAt)} · {count}{' '}
-                              {pluralize(count, 'item')}
-                            </p>
-                            <p className="mt-0.5 truncate text-[12px] text-navy/85">
+                            <div className="flex shrink-0 items-center gap-1.5 pt-0.5">
+                              <span className="font-display text-[18px] font-semibold text-ink">
+                                {formatMoney(order.total)}
+                              </span>
+                              <ChevronRight
+                                aria-hidden="true"
+                                className="size-4 text-ink/45"
+                                strokeWidth={2.2}
+                              />
+                            </div>
+                          </div>
+                          <div className="mt-2.5 flex items-center gap-1.5 overflow-hidden">
+                            {order.items.slice(0, 4).map((line, index) => (
+                              <MenuImage
+                                key={`${line.itemId}-${index}`}
+                                src={line.imageUrl}
+                                alt=""
+                                name={line.name}
+                                className="size-10 shrink-0 rounded-[11px] border border-ink/10"
+                                fallbackTextClassName="text-[7px]"
+                              />
+                            ))}
+                            {order.items.length > 4 && (
+                              <span className="flex size-10 shrink-0 items-center justify-center rounded-[11px] bg-peach text-[11px] font-black text-coral">
+                                +{order.items.length - 4}
+                              </span>
+                            )}
+                            <span className="ml-1 min-w-0 flex-1 truncate text-[11.5px] leading-snug text-ink/55">
                               {order.items
                                 .map((line) => `${line.quantity}× ${line.name}`)
                                 .join(' · ')}
-                            </p>
-                          </div>
-                          <div className="flex shrink-0 items-center gap-1.5">
-                            <span className="font-display text-[18px] font-semibold text-navy">
-                              {formatMoney(order.total)}
                             </span>
-                            <ChevronRight
-                              aria-hidden="true"
-                              className="size-4 text-navy/75"
-                              strokeWidth={2}
-                            />
                           </div>
                         </Link>
                       </li>
@@ -770,11 +796,11 @@ export function AccountPage() {
                   })}
                 </ul>
               ) : (
-                <div className="rounded-[24px] border border-gold/45 bg-cream p-5 text-center shadow-card">
-                  <p className="font-display text-[20px] font-semibold text-navy">
+                <div className="rounded-[24px] border border-navy/10 bg-cream p-5 text-center shadow-card">
+                  <p className="font-display text-[20px] font-semibold text-ink">
                     No orders yet
                   </p>
-                  <p className="mt-1.5 text-[13px] leading-relaxed text-navy/85">
+                  <p className="mt-1.5 text-[13px] leading-relaxed text-ink/70">
                     Your first order is waiting on the menu.
                   </p>
                   <Link to="/menu" className="btn-outline mt-4 min-h-11 px-5 text-[13px]">

@@ -24,17 +24,17 @@ interface WordmarkProps {
 
 /**
  * The brand lockup: Caveat Brush "Laurino's" over letter-spaced gold TAVERN.
- * The gold TAVERN is decorative (it sits on cream by brand rule), so screen
+ * The coral TAVERN is decorative (it sits on cream by brand rule), so screen
  * readers get "Tavern" from visually hidden text instead.
  */
 export function Wordmark({ size = 'md', asLink = true }: WordmarkProps) {
   const classes = SIZE_CLASSES[size];
   const content = (
     <span className="inline-flex select-none flex-col items-center">
-      <span className={`font-wordmark text-navy ${classes.script}`}>Laurino&apos;s</span>
+      <span className={`font-wordmark text-ink ${classes.script}`}>Laurino&apos;s</span>
       <span
         aria-hidden="true"
-        className={`font-sans font-bold uppercase text-gold after:content-['TAVERN'] ${classes.tavern}`}
+        className={`font-sans font-bold uppercase text-coral after:content-['TAVERN'] ${classes.tavern}`}
       />
       <span className="sr-only">Tavern</span>
     </span>

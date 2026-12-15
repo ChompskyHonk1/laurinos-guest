@@ -20,14 +20,14 @@ export function QuantityStepper({
 }: QuantityStepperProps) {
   const buttonClass =
     tone === 'compact'
-      ? 'flex size-8 items-center justify-center rounded-full text-navy transition-colors hover:bg-navy/[0.06] active:bg-navy/10 disabled:opacity-30 disabled:hover:bg-transparent'
-      : 'flex size-9 items-center justify-center rounded-full text-navy transition-colors hover:bg-navy/[0.06] active:bg-navy/10 disabled:opacity-30 disabled:hover:bg-transparent';
+      ? 'flex size-8 items-center justify-center rounded-full text-ink transition-colors hover:bg-peach active:bg-peach disabled:opacity-30 disabled:hover:bg-transparent'
+      : 'flex size-9 items-center justify-center rounded-full text-ink transition-colors hover:bg-peach active:bg-peach disabled:opacity-30 disabled:hover:bg-transparent';
 
   return (
     <div
       role="group"
       aria-label={`Quantity for ${label}`}
-      className="inline-flex items-center rounded-full border border-gold/55 bg-cream p-0.5"
+      className="inline-flex items-center rounded-full border border-coral/25 bg-cream p-0.5 shadow-[0_6px_14px_-12px_rgba(23,49,63,0.55)]"
     >
       <button
         type="button"
@@ -36,11 +36,11 @@ export function QuantityStepper({
         disabled={value <= min}
         className={buttonClass}
       >
-        <Minus aria-hidden="true" className="size-4" strokeWidth={2.2} />
+        <Minus aria-hidden="true" className="size-4" strokeWidth={2.3} />
       </button>
       <span
         aria-live="polite"
-        className={`${tone === 'compact' ? 'min-w-6 text-[16px]' : 'min-w-7 text-[18px]'} text-center font-display font-semibold leading-none text-navy`}
+        className={`${tone === 'compact' ? 'min-w-6 text-[16px]' : 'min-w-7 text-[18px]'} text-center font-display font-semibold leading-none text-ink`}
       >
         {value}
       </span>
@@ -51,7 +51,7 @@ export function QuantityStepper({
         disabled={value >= max}
         className={buttonClass}
       >
-        <Plus aria-hidden="true" className="size-4" strokeWidth={2.2} />
+        <Plus aria-hidden="true" className="size-4" strokeWidth={2.3} />
       </button>
     </div>
   );

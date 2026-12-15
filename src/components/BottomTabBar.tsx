@@ -12,9 +12,9 @@ export function BottomTabBar() {
   return (
     <nav
       aria-label="Primary"
-      className="fixed bottom-0 left-1/2 z-40 w-full max-w-[480px] -translate-x-1/2 border-t border-gold/40 bg-cream/95 backdrop-blur-sm"
+      className="fixed bottom-0 left-1/2 z-40 w-full max-w-[480px] -translate-x-1/2 border-t border-navy/10 bg-cream/95 shadow-[0_-14px_34px_-26px_rgba(23,49,63,0.5)] backdrop-blur-md"
     >
-      <div className="grid grid-cols-4 px-2 pt-1.5 pb-[max(0.4rem,env(safe-area-inset-bottom))]">
+      <div className="grid grid-cols-4 gap-1 px-2.5 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))]">
         {TABS.map((tab) => {
           const Icon = tab.icon;
           return (
@@ -24,23 +24,19 @@ export function BottomTabBar() {
               end={tab.end}
               className={({ isActive }) =>
                 [
-                  'relative flex min-h-14 flex-col items-center justify-center gap-1 rounded-2xl text-[11px] transition-colors',
-                  isActive ? 'font-black text-navy' : 'font-bold text-navy/85 hover:text-navy',
+                  'flex min-h-14 flex-col items-center justify-center gap-0.5 rounded-2xl text-[11px] transition-[background-color,color,transform] duration-200 active:scale-[0.97]',
+                  isActive
+                    ? '-translate-y-0.5 bg-navy font-black text-cream shadow-[0_10px_20px_-12px_rgba(23,49,63,0.85)]'
+                    : 'font-bold text-navy/65 hover:bg-peach/60 hover:text-navy',
                 ].join(' ')
               }
             >
               {({ isActive }) => (
                 <>
-                  <span
-                    aria-hidden="true"
-                    className={`absolute top-0 h-[3px] w-7 rounded-full bg-gold transition-opacity duration-200 ${
-                      isActive ? 'opacity-100' : 'opacity-0'
-                    }`}
-                  />
                   <Icon
                     aria-hidden="true"
-                    className="size-[21px]"
-                    strokeWidth={isActive ? 2.3 : 1.8}
+                    className={`size-[21px] ${isActive ? 'text-sunshine' : ''}`}
+                    strokeWidth={isActive ? 2.3 : 1.9}
                   />
                   <span className="tracking-[0.03em]">{tab.label}</span>
                 </>

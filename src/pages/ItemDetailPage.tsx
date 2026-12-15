@@ -17,6 +17,7 @@ import {
 } from '../lib/menu';
 import { RESTAURANT } from '../lib/site';
 import { MenuImage } from '../components/MenuImage';
+import { categoryAccent } from '../lib/brand';
 import { QuantityStepper } from '../components/QuantityStepper';
 
 interface ModifierGroupSectionProps {
@@ -33,17 +34,17 @@ function ModifierGroupSection({ group, selected, onToggle }: ModifierGroupSectio
   return (
     <section aria-labelledby={headingId}>
       <div className="flex items-baseline justify-between gap-3">
-        <h2 id={headingId} className="font-display text-[20px] font-semibold leading-snug text-navy">
+        <h2 id={headingId} className="font-display text-[20px] font-semibold leading-snug text-ink">
           {group.name}
         </h2>
-        <span className="shrink-0 text-[11px] font-bold uppercase tracking-[0.12em] text-navy/85">
+        <span className="shrink-0 rounded-full bg-navy/[0.06] px-2.5 py-1 text-[10px] font-black uppercase tracking-[0.1em] text-ink/70">
           {describeGroupRule(group)}
         </span>
       </div>
 
       {missingMin && (
-        <p className="mt-2 flex items-center gap-1.5 text-[12px] font-bold text-navy/85">
-          <CircleAlert aria-hidden="true" className="size-3.5 shrink-0 text-burnt" strokeWidth={2.1} />
+        <p className="mt-2 flex items-center gap-1.5 text-[12px] font-bold text-ink/75">
+          <CircleAlert aria-hidden="true" className="size-3.5 shrink-0 text-coral" strokeWidth={2.1} />
           Choose {group.minRequired === 1 ? '1 option' : `${group.minRequired} options`} to continue
         </p>
       )}
@@ -65,8 +66,8 @@ function ModifierGroupSection({ group, selected, onToggle }: ModifierGroupSectio
               className={[
                 'flex min-h-13 w-full items-center justify-between gap-3 rounded-2xl border px-4 py-3 text-left transition-[border-color,background-color] duration-150',
                 checked
-                  ? 'border-navy bg-navy/[0.055]'
-                  : 'border-gold/45 bg-cream hover:border-gold',
+                  ? 'border-coral/50 bg-peach shadow-[0_8px_18px_-16px_rgba(194,71,34,0.7)]'
+                  : 'border-navy/10 bg-cream hover:border-coral/35 hover:bg-peach/30',
                 disabled ? 'cursor-not-allowed opacity-45' : '',
               ].join(' ')}
             >
@@ -76,14 +77,14 @@ function ModifierGroupSection({ group, selected, onToggle }: ModifierGroupSectio
                   className={[
                     'flex size-5 shrink-0 items-center justify-center border transition-colors',
                     isSingle ? 'rounded-full' : 'rounded-md',
-                    checked ? 'border-navy bg-navy text-cream' : 'border-gold/75 bg-cream',
+                    checked ? 'border-coral bg-coral text-cream' : 'border-navy/25 bg-cream',
                   ].join(' ')}
                 >
                   {checked && <Check className="size-3" strokeWidth={3} />}
                 </span>
                 <span
                   className={[
-                    'text-[14px] leading-snug text-navy',
+                    'text-[14px] leading-snug text-ink',
                     checked ? 'font-bold' : 'font-normal',
                   ].join(' ')}
                 >
@@ -93,7 +94,7 @@ function ModifierGroupSection({ group, selected, onToggle }: ModifierGroupSectio
               <span
                 className={[
                   'shrink-0 font-display text-[14px] font-semibold',
-                  checked ? 'text-navy' : 'text-navy/85',
+                  checked ? 'text-coral' : 'text-ink/65',
                 ].join(' ')}
               >
                 {modifier.price > 0 ? `+${formatPrice(modifier.price)}` : 'Included'}
@@ -217,7 +218,7 @@ export function ItemDetailPage() {
           type="button"
           onClick={() => navigate('/menu')}
           aria-label="Back to menu"
-          className="absolute left-4 top-[max(1rem,env(safe-area-inset-top))] flex size-11 items-center justify-center rounded-full border border-gold/50 bg-cream text-navy shadow-card"
+          className="absolute left-4 top-[max(1rem,env(safe-area-inset-top))] flex size-11 items-center justify-center rounded-full border border-navy/15 bg-cream/95 text-ink shadow-card backdrop-blur-sm"
         >
           <ArrowLeft aria-hidden="true" className="size-[18px]" strokeWidth={2.1} />
         </button>
@@ -242,19 +243,19 @@ export function ItemDetailPage() {
             type="button"
             onClick={() => navigate('/menu')}
             aria-label="Back to menu"
-            className="flex size-10 items-center justify-center rounded-full border border-gold/50 bg-cream text-navy"
+            className="flex size-10 items-center justify-center rounded-full border border-navy/15 bg-cream text-ink"
           >
             <ArrowLeft aria-hidden="true" className="size-[18px]" strokeWidth={2.1} />
           </button>
         </div>
         <div className="flex flex-1 flex-col items-center justify-center pb-24 text-center">
-          <div className="flex size-16 items-center justify-center rounded-full border border-gold/50 bg-cream text-burnt">
+          <div className="flex size-16 items-center justify-center rounded-full border border-coral/35 bg-peach text-coral">
             <CircleAlert aria-hidden="true" className="size-7" strokeWidth={1.8} />
           </div>
-          <h1 className="mt-5 font-display text-[27px] font-semibold text-navy">
+          <h1 className="mt-5 font-display text-[27px] font-semibold text-ink">
             We couldn&apos;t find that dish
           </h1>
-          <p className="mt-2 max-w-[290px] text-[14px] leading-relaxed text-navy/85">
+          <p className="mt-2 max-w-[290px] text-[14px] leading-relaxed text-ink/75">
             {error ?? 'It may have been taken off the menu. Take a look at what else is cooking.'}
           </p>
           <button type="button" onClick={() => navigate('/menu')} className="btn-primary mt-6 px-7">
@@ -266,6 +267,7 @@ export function ItemDetailPage() {
   }
 
   const unavailable = !item.available;
+  const accent = categoryAccent(detail.category.id);
 
   return (
     <div className="page-enter pb-actionbar">
@@ -274,46 +276,54 @@ export function ItemDetailPage() {
           src={item.imageUrl}
           alt={item.name}
           name={item.name}
-          className="aspect-[4/3] w-full border-b border-gold/35"
+          className="aspect-[4/3] w-full rounded-b-[32px]"
           fallbackTextClassName="text-[30px]"
           eager
+        />
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-24 rounded-b-[32px] bg-gradient-to-t from-ink/45 to-transparent"
         />
         <button
           type="button"
           onClick={goBack}
           aria-label="Back to menu"
-          className="absolute left-4 top-[max(1rem,env(safe-area-inset-top))] z-10 flex size-11 items-center justify-center rounded-full border border-gold/50 bg-cream/95 text-navy shadow-card backdrop-blur-sm transition-colors hover:bg-cream"
+          className="absolute left-4 top-[max(1rem,env(safe-area-inset-top))] z-10 flex size-11 items-center justify-center rounded-full border border-navy/15 bg-cream/95 text-ink shadow-card backdrop-blur-sm transition-colors hover:bg-peach"
         >
-          <ArrowLeft aria-hidden="true" className="size-[18px]" strokeWidth={2.1} />
+          <ArrowLeft aria-hidden="true" className="size-[18px]" strokeWidth={2.2} />
         </button>
       </div>
 
       <div className="px-5 pt-5">
         <div className="flex items-start justify-between gap-4">
           <div className="min-w-0">
-            <p className="eyebrow">{detail.category.name}</p>
-            <h1 className="mt-1.5 font-display text-[30px] font-semibold leading-[1.12] tracking-[-0.01em] text-navy">
+            <p className={`inline-flex rounded-full ${accent.soft} ${accent.text} px-2.5 py-1 text-[10px] font-black uppercase tracking-[0.16em]`}>
+              {detail.category.name}
+            </p>
+            <h1 className="mt-2 font-display text-[30px] font-semibold leading-[1.12] tracking-[-0.01em] text-ink">
               {item.name}
             </h1>
           </div>
-          <p className="shrink-0 pt-5 font-display text-[21px] font-semibold leading-none text-navy">
+          <p
+            className={`shrink-0 rounded-full ${accent.soft} ${accent.text} px-3 py-1.5 font-display text-[18px] font-semibold leading-none`}
+          >
             {priceLabel}
           </p>
         </div>
 
         {item.description && (
-          <p className="mt-3 text-[15px] leading-relaxed text-navy/85">{item.description}</p>
+          <p className="mt-3 text-[15px] leading-relaxed text-ink/75">{item.description}</p>
         )}
 
         <div className="hairline my-6" />
 
         {market ? (
-          <div className="rounded-[24px] border border-gold/55 bg-cream p-5 shadow-card">
-            <p className="eyebrow text-[10px]">Priced daily</p>
-            <h2 className="mt-1 font-display text-[23px] font-semibold leading-tight text-navy">
+          <div className="rounded-[24px] border border-teal/25 bg-seafoam/60 p-5 shadow-card">
+            <p className="eyebrow text-[10px] text-teal">Priced daily</p>
+            <h2 className="mt-1 font-display text-[23px] font-semibold leading-tight text-ink">
               Market price — call to order
             </h2>
-            <p className="mt-2 text-[14px] leading-relaxed text-navy/85">
+            <p className="mt-2 text-[14px] leading-relaxed text-ink/75">
               This dish is priced by the day&apos;s catch. Give the tavern a call and we&apos;ll be
               glad to get it started for you.
             </p>
@@ -321,16 +331,16 @@ export function ItemDetailPage() {
               <Phone aria-hidden="true" className="size-4" strokeWidth={2} />
               Call {RESTAURANT.phone}
             </a>
-            <p className="mt-3 text-center text-[12px] text-navy/85">
+            <p className="mt-3 text-center text-[12px] text-ink/65">
               Market price items can&apos;t be added to online orders.
             </p>
           </div>
         ) : unavailable ? (
-          <div className="rounded-[24px] border border-burnt/45 bg-burnt/[0.05] p-5">
-            <h2 className="font-display text-[22px] font-semibold text-navy">
+          <div className="rounded-[24px] border border-coral/35 bg-peach/70 p-5">
+            <h2 className="font-display text-[22px] font-semibold text-ink">
               Currently unavailable
             </h2>
-            <p className="mt-1.5 text-[14px] leading-relaxed text-navy/85">
+            <p className="mt-1.5 text-[14px] leading-relaxed text-ink/75">
               This dish is off the menu for now. Check back soon, or pick another favorite.
             </p>
           </div>
@@ -353,10 +363,10 @@ export function ItemDetailPage() {
 
             <div className="flex items-center justify-between gap-4">
               <div>
-                <h2 className="font-display text-[20px] font-semibold leading-snug text-navy">
+                <h2 className="font-display text-[20px] font-semibold leading-snug text-ink">
                   Quantity
                 </h2>
-                <p className="mt-0.5 text-[12px] text-navy/85">Up to {MAX_QUANTITY} per item</p>
+                <p className="mt-0.5 text-[12px] text-ink/60">Up to {MAX_QUANTITY} per item</p>
               </div>
               <QuantityStepper
                 value={quantity}
@@ -372,11 +382,11 @@ export function ItemDetailPage() {
             <div>
               <label
                 htmlFor="special-instructions"
-                className="font-display text-[20px] font-semibold leading-snug text-navy"
+                className="font-display text-[20px] font-semibold leading-snug text-ink"
               >
                 Special instructions
               </label>
-              <p className="mt-0.5 text-[12px] text-navy/85">
+              <p className="mt-0.5 text-[12px] text-ink/60">
                 Optional · allergies, no onions, etc.
               </p>
               <textarea
@@ -388,9 +398,9 @@ export function ItemDetailPage() {
                 rows={3}
                 maxLength={MAX_SPECIAL_INSTRUCTIONS}
                 placeholder="Anything the kitchen should know?"
-                className="mt-2.5 w-full resize-none rounded-[20px] border border-gold/55 bg-cream px-4 py-3 text-[15px] leading-relaxed text-navy placeholder:text-navy/45 transition-colors focus:border-navy focus:outline-none focus:ring-2 focus:ring-navy/15"
+                className="mt-2.5 w-full resize-none rounded-[20px] border border-navy/15 bg-cream px-4 py-3 text-[15px] leading-relaxed text-ink placeholder:text-ink/40 transition-colors focus:border-coral/60 focus:outline-none focus:ring-2 focus:ring-coral/15"
               />
-              <div className="mt-1.5 flex items-center justify-between gap-3 text-[11px] font-bold text-navy/85">
+              <div className="mt-1.5 flex items-center justify-between gap-3 text-[11px] font-bold text-ink/60">
                 <span>Please let us know about any allergies.</span>
                 <span className="shrink-0 tabular-nums">
                   {instructions.length}/{MAX_SPECIAL_INSTRUCTIONS}
@@ -402,12 +412,16 @@ export function ItemDetailPage() {
       </div>
 
       {!market && !unavailable && (
-        <div className="fixed bottom-0 left-1/2 z-40 w-full max-w-[480px] -translate-x-1/2 border-t border-gold/40 bg-cream/95 px-5 pt-3 pb-[max(0.85rem,env(safe-area-inset-bottom))] backdrop-blur-sm">
+        <div className="fixed bottom-0 left-1/2 z-40 w-full max-w-[480px] -translate-x-1/2 border-t border-navy/10 bg-cream/95 px-5 pt-4 pb-[max(0.85rem,env(safe-area-inset-bottom))] backdrop-blur-md">
+          <span
+            aria-hidden="true"
+            className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-coral via-sun to-teal"
+          />
           <button
             type="button"
             onClick={handleAdd}
             disabled={!canAdd}
-            className="btn-primary min-h-14 w-full text-[16px] focus-visible:outline-gold"
+            className="btn-pop btn-coral focus-visible:outline-gold"
           >
             {canAdd && totalPrice !== null ? (
               <>
