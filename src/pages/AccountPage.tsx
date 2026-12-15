@@ -23,6 +23,7 @@ import {
 } from '../lib/api';
 import type { Order, Profile, ProfileUpdate, SignInInput } from '../lib/api';
 import { useToast } from '../context/ToastContext';
+import { useCart } from '../context/CartContext';
 import { formatMoney, formatOrderDate, pluralize } from '../lib/format';
 import { orderItemCount } from '../lib/menu';
 import { ORDER_STATUS_STEPS } from '../lib/site';
@@ -449,6 +450,7 @@ interface AccountData {
 
 export function AccountPage() {
   const { showToast } = useToast();
+  const { clearCart } = useCart();
   const [data, setData] = useState<AccountData | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -540,6 +542,7 @@ export function AccountPage() {
     setDeleteError(null);
     try {
       await deleteAccount();
+      clearCart();
       setConfirmOpen(false);
       setData({ profile: null, orders: [] });
       setDeletedNotice(true);

@@ -108,7 +108,7 @@ Replace only the function bodies/implementation details in `src/lib/api.ts`; kee
 4. **Pickup times:** the UI sends ISO timestamps. ASAP is now + 20 minutes; scheduled slots are 15 minutes apart starting on the next quarter hour at least 30 minutes out (eight slots). Validate against real tavern hours server-side.
 5. **Status:** the mock advances newly submitted orders on a short demo timer (`received` < 12s, `in_kitchen` 12–30s, `ready` 30–48s, `picked_up` after 48s), and the status screen polls every 4 seconds. Replace with the real order status feed (`received`, `in_kitchen`, `ready`, `picked_up`).
 6. **Auth / one-time code:** the UI collects an email or phone and a 6-digit code. A real sign-in should request/verify an OTP (e.g. Supabase Auth or Twilio Verify) before returning a `Profile`. `getProfile()` returns `null` when unauthenticated so Account shows the sign-in panel.
-7. **Account deletion:** remove all server-side profile data, marketing preference, order history references, and active sessions. The local `deleteAccount()` mock also clears its `localStorage` keys.
+7. **Account deletion:** remove all server-side profile data, marketing preference, order history references, and active sessions. The local `deleteAccount()` mock also clears its `localStorage` keys, and the Account screen empties the local cart.
 
 ### Mock persistence keys (`localStorage`)
 
