@@ -135,7 +135,8 @@ Stock placeholders are free-license **Pexels** photos saved locally so no third-
 
 - Menu: `public/menu/<item-id>.jpg` (58 items); Offers: `public/offers/<offer-id>.jpg` (3 images).
 - Replace any file with a real photo using the same filename — no code change needed. Missing or broken images automatically fall back to a cream card with the item name in Playfair Display.
-- Items intentionally using the cream fallback card: `homemade-clam-chowder`, `french-onion-soup`, `fried-scallop-platter`, `pan-seared-scallops`, `hot-tea`.
+- Items currently using the cream fallback card: `hot-tea`.
+- Catering/party menu items now reuse the per-item photos from `LaurinosTavern-main/public/parties/food` (imported under the app's `/menu/<item-id>.jpg` filenames).
 - Photo ids and license link: `public/menu/credits.json`.
 
 ## PWA / Capacitor

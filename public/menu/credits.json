@@ -1,6 +1,6 @@
 {
   "license": "Pexels License \u2014 free to use, no attribution required (https://www.pexels.com/license/)",
-  "note": "Stock placeholders only. Replace any /public/menu/<item-id>.jpg or /public/offers/<id>.jpg with a real photo; no code changes needed.",
+  "note": "Menu photos for items covered by the catering menu are copied from LaurinosTavern-main/public/parties/food (see its SOURCES.md); the rest are Pexels stock placeholders. Replace any /public/menu/<item-id>.jpg or /public/offers/<id>.jpg with a real photo; no code changes needed.",
   "menu": {
     "cod-bites": {
       "pexelsId": 39122376,
@@ -250,10 +250,6 @@
     }
   },
   "fallbackCards": [
-    "homemade-clam-chowder",
-    "french-onion-soup",
-    "fried-scallop-platter",
-    "pan-seared-scallops",
     "hot-tea"
   ]
 }
