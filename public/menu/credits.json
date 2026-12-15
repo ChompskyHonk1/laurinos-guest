@@ -1,0 +1,259 @@
+{
+  "license": "Pexels License \u2014 free to use, no attribution required (https://www.pexels.com/license/)",
+  "note": "Stock placeholders only. Replace any /public/menu/<item-id>.jpg or /public/offers/<id>.jpg with a real photo; no code changes needed.",
+  "menu": {
+    "cod-bites": {
+      "pexelsId": 39122376,
+      "url": "https://www.pexels.com/photo/39122376/"
+    },
+    "oysters": {
+      "pexelsId": 10895800,
+      "url": "https://www.pexels.com/photo/10895800/"
+    },
+    "quahog": {
+      "pexelsId": 29143197,
+      "url": "https://www.pexels.com/photo/29143197/"
+    },
+    "chicken-wings": {
+      "pexelsId": 2338407,
+      "url": "https://www.pexels.com/photo/2338407/"
+    },
+    "garlic-bread": {
+      "pexelsId": 13062441,
+      "url": "https://www.pexels.com/photo/13062441/"
+    },
+    "fries": {
+      "pexelsId": 5779487,
+      "url": "https://www.pexels.com/photo/5779487/"
+    },
+    "sandbar-skins": {
+      "pexelsId": 12557546,
+      "url": "https://www.pexels.com/photo/12557546/"
+    },
+    "house-salad": {
+      "pexelsId": 257816,
+      "url": "https://www.pexels.com/photo/257816/"
+    },
+    "caesar-salad": {
+      "pexelsId": 19938473,
+      "url": "https://www.pexels.com/photo/19938473/"
+    },
+    "brewster-salad": {
+      "pexelsId": 2097090,
+      "url": "https://www.pexels.com/photo/2097090/"
+    },
+    "greek-salad": {
+      "pexelsId": 1211887,
+      "url": "https://www.pexels.com/photo/1211887/"
+    },
+    "wedge-salad": {
+      "pexelsId": 1213710,
+      "url": "https://www.pexels.com/photo/1213710/"
+    },
+    "lobster-roll": {
+      "pexelsId": 1633526,
+      "url": "https://www.pexels.com/photo/1633526/"
+    },
+    "fish-sandwich": {
+      "pexelsId": 1600711,
+      "url": "https://www.pexels.com/photo/1600711/"
+    },
+    "mimi-burger": {
+      "pexelsId": 1633578,
+      "url": "https://www.pexels.com/photo/1633578/"
+    },
+    "fish-tacos": {
+      "pexelsId": 5837196,
+      "url": "https://www.pexels.com/photo/5837196/"
+    },
+    "nashville-chicken-sandwich": {
+      "pexelsId": 6896379,
+      "url": "https://www.pexels.com/photo/6896379/"
+    },
+    "italian-ground-sausage": {
+      "pexelsId": 1600712,
+      "url": "https://www.pexels.com/photo/1600712/"
+    },
+    "sliced-meatball": {
+      "pexelsId": 36958915,
+      "url": "https://www.pexels.com/photo/36958915/"
+    },
+    "chicken-parmesan": {
+      "pexelsId": 9207184,
+      "url": "https://www.pexels.com/photo/9207184/"
+    },
+    "eggplant-parmesan": {
+      "pexelsId": 34474031,
+      "url": "https://www.pexels.com/photo/34474031/"
+    },
+    "philly-cheese-sub": {
+      "pexelsId": 1633525,
+      "url": "https://www.pexels.com/photo/1633525/"
+    },
+    "italian-cold-cut": {
+      "pexelsId": 7140429,
+      "url": "https://www.pexels.com/photo/7140429/"
+    },
+    "blt": {
+      "pexelsId": 5639682,
+      "url": "https://www.pexels.com/photo/5639682/"
+    },
+    "roast-beef-grinder": {
+      "pexelsId": 24796900,
+      "url": "https://www.pexels.com/photo/24796900/"
+    },
+    "fried-shrimp": {
+      "pexelsId": 725992,
+      "url": "https://www.pexels.com/photo/725992/"
+    },
+    "fish-and-chips": {
+      "pexelsId": 5863643,
+      "url": "https://www.pexels.com/photo/5863643/"
+    },
+    "chicken-finger-platter": {
+      "pexelsId": 39853099,
+      "url": "https://www.pexels.com/photo/39853099/"
+    },
+    "lobster-mac-and-cheese": {
+      "pexelsId": 25524076,
+      "url": "https://www.pexels.com/photo/25524076/"
+    },
+    "grilled-bourbon-steak-tips": {
+      "pexelsId": 39452689,
+      "url": "https://www.pexels.com/photo/39452689/"
+    },
+    "eggplant-or-chicken-parmesan": {
+      "pexelsId": 34474031,
+      "url": "https://www.pexels.com/photo/34474031/"
+    },
+    "chicken-carbonara": {
+      "pexelsId": 803963,
+      "url": "https://www.pexels.com/photo/803963/"
+    },
+    "chicken-piccata": {
+      "pexelsId": 3659862,
+      "url": "https://www.pexels.com/photo/3659862/"
+    },
+    "ribeye": {
+      "pexelsId": 769289,
+      "url": "https://www.pexels.com/photo/769289/"
+    },
+    "shrimp-scampi": {
+      "pexelsId": 4518843,
+      "url": "https://www.pexels.com/photo/4518843/"
+    },
+    "baked-cod": {
+      "pexelsId": 37642157,
+      "url": "https://www.pexels.com/photo/37642157/"
+    },
+    "mussels-over-pasta": {
+      "pexelsId": 566345,
+      "url": "https://www.pexels.com/photo/566345/"
+    },
+    "grilled-salmon": {
+      "pexelsId": 842142,
+      "url": "https://www.pexels.com/photo/842142/"
+    },
+    "cheese-pizza": {
+      "pexelsId": 6605220,
+      "url": "https://www.pexels.com/photo/6605220/"
+    },
+    "pesto-lovers-pizza": {
+      "pexelsId": 1146760,
+      "url": "https://www.pexels.com/photo/1146760/"
+    },
+    "meat-lovers-pizza": {
+      "pexelsId": 825661,
+      "url": "https://www.pexels.com/photo/825661/"
+    },
+    "big-mac-pizza": {
+      "pexelsId": 31587831,
+      "url": "https://www.pexels.com/photo/31587831/"
+    },
+    "greek-pizza": {
+      "pexelsId": 315755,
+      "url": "https://www.pexels.com/photo/315755/"
+    },
+    "vegetarian-pizza": {
+      "pexelsId": 2706066,
+      "url": "https://www.pexels.com/photo/2706066/"
+    },
+    "buffalo-chicken-pizza": {
+      "pexelsId": 6068717,
+      "url": "https://www.pexels.com/photo/6068717/"
+    },
+    "kitchen-sink-pizza": {
+      "pexelsId": 4394611,
+      "url": "https://www.pexels.com/photo/4394611/"
+    },
+    "tubbys-pie": {
+      "pexelsId": 1166120,
+      "url": "https://www.pexels.com/photo/1166120/"
+    },
+    "side-salad": {
+      "pexelsId": 406152,
+      "url": "https://www.pexels.com/photo/406152/"
+    },
+    "onion-rings": {
+      "pexelsId": 17313960,
+      "url": "https://www.pexels.com/photo/17313960/"
+    },
+    "vegetable-of-the-day": {
+      "pexelsId": 1580466,
+      "url": "https://www.pexels.com/photo/1580466/"
+    },
+    "lava-cake": {
+      "pexelsId": 291528,
+      "url": "https://www.pexels.com/photo/291528/"
+    },
+    "cheesecake": {
+      "pexelsId": 28835210,
+      "url": "https://www.pexels.com/photo/28835210/"
+    },
+    "cookie-skillet": {
+      "pexelsId": 230325,
+      "url": "https://www.pexels.com/photo/230325/"
+    },
+    "fountain-soda": {
+      "pexelsId": 2775860,
+      "url": "https://www.pexels.com/photo/2775860/"
+    },
+    "fresh-lemonade": {
+      "pexelsId": 27551844,
+      "url": "https://www.pexels.com/photo/27551844/"
+    },
+    "iced-tea": {
+      "pexelsId": 41417478,
+      "url": "https://www.pexels.com/photo/41417478/"
+    },
+    "coffee": {
+      "pexelsId": 312418,
+      "url": "https://www.pexels.com/photo/312418/"
+    },
+    "bottled-water": {
+      "pexelsId": 10482146,
+      "url": "https://www.pexels.com/photo/10482146/"
+    }
+  },
+  "offers": {
+    "pizza-night": {
+      "pexelsId": 1566837,
+      "url": "https://www.pexels.com/photo/1566837/"
+    },
+    "chowder-lunch": {
+      "pexelsId": 1600711,
+      "url": "https://www.pexels.com/photo/1600711/"
+    },
+    "sweet-finish": {
+      "pexelsId": 230325,
+      "url": "https://www.pexels.com/photo/230325/"
+    }
+  },
+  "fallbackCards": [
+    "homemade-clam-chowder",
+    "french-onion-soup",
+    "fried-scallop-platter",
+    "pan-seared-scallops",
+    "hot-tea"
+  ]
+}

@@ -1,0 +1,1123 @@
+{
+  "categories": [
+    {
+      "id": "appetizers",
+      "name": "Appetizers",
+      "sortOrder": 1
+    },
+    {
+      "id": "soups-salads",
+      "name": "Soups & Salads",
+      "sortOrder": 2
+    },
+    {
+      "id": "handhelds",
+      "name": "Handhelds",
+      "sortOrder": 3
+    },
+    {
+      "id": "sandwiches-more",
+      "name": "Sandwiches & More",
+      "sortOrder": 4
+    },
+    {
+      "id": "fried-plates",
+      "name": "Fried Plates",
+      "sortOrder": 5
+    },
+    {
+      "id": "entrees",
+      "name": "Entrees",
+      "sortOrder": 6
+    },
+    {
+      "id": "pizzas",
+      "name": "Pizzas",
+      "sortOrder": 7
+    },
+    {
+      "id": "sides",
+      "name": "Sides",
+      "sortOrder": 8
+    },
+    {
+      "id": "desserts",
+      "name": "Desserts",
+      "sortOrder": 9
+    },
+    {
+      "id": "drinks",
+      "name": "Drinks",
+      "sortOrder": 10
+    }
+  ],
+  "items": [
+    {
+      "id": "cod-bites",
+      "categoryId": "appetizers",
+      "name": "Cod Bites",
+      "description": "Cod cut into bite-sized pieces, fried. Served with tartar sauce and lemon.",
+      "price": 1600,
+      "imageUrl": "/menu/cod-bites.jpg",
+      "available": true,
+      "modifierGroupIds": []
+    },
+    {
+      "id": "oysters",
+      "categoryId": "appetizers",
+      "name": "Oysters",
+      "description": "Ice-cold Brewster oysters on the half shell with house cocktail sauce and lemon.",
+      "price": null,
+      "imageUrl": "/menu/oysters.jpg",
+      "available": true,
+      "modifierGroupIds": []
+    },
+    {
+      "id": "quahog",
+      "categoryId": "appetizers",
+      "name": "Quahog",
+      "description": "A classic \"stuffie\"; chopped quahog, bell pepper, onion & linguica in a toasted shell crowned with Old Bay-butter crumbs.",
+      "price": 1000,
+      "imageUrl": "/menu/quahog.jpg",
+      "available": true,
+      "modifierGroupIds": []
+    },
+    {
+      "id": "chicken-wings",
+      "categoryId": "appetizers",
+      "name": "Chicken Wings",
+      "description": "Crispy wings, served with chilled blue-cheese dip and celery.",
+      "price": 1500,
+      "imageUrl": "/menu/chicken-wings.jpg",
+      "available": true,
+      "modifierGroupIds": [
+        "wings-sauce"
+      ]
+    },
+    {
+      "id": "garlic-bread",
+      "categoryId": "appetizers",
+      "name": "Garlic Bread",
+      "description": "Thick-cut homemade bread dressed with garlic butter.",
+      "price": 900,
+      "imageUrl": "/menu/garlic-bread.jpg",
+      "available": true,
+      "modifierGroupIds": [
+        "garlic-bread-style"
+      ]
+    },
+    {
+      "id": "fries",
+      "categoryId": "appetizers",
+      "name": "Fries",
+      "description": "Parmesan truffle option available.",
+      "price": 650,
+      "imageUrl": "/menu/fries.jpg",
+      "available": true,
+      "modifierGroupIds": [
+        "fries-size-app"
+      ]
+    },
+    {
+      "id": "sandbar-skins",
+      "categoryId": "appetizers",
+      "name": "Sandbar Skins",
+      "description": "Crispy potato halves loaded with sharp cheddar, bacon and a dollop of sour cream.",
+      "price": 1300,
+      "imageUrl": "/menu/sandbar-skins.jpg",
+      "available": true,
+      "modifierGroupIds": [
+        "sandbar-lobster"
+      ]
+    },
+    {
+      "id": "house-salad",
+      "categoryId": "soups-salads",
+      "name": "House Salad",
+      "description": "Mixed greens, red cabbage, carrots, cucumber, and a cherry tomato.",
+      "price": 1300,
+      "imageUrl": "/menu/house-salad.jpg",
+      "available": true,
+      "modifierGroupIds": [
+        "salad-protein"
+      ]
+    },
+    {
+      "id": "caesar-salad",
+      "categoryId": "soups-salads",
+      "name": "Caesar Salad",
+      "description": "Classic Caesar served with cheese and homemade croutons.",
+      "price": 1600,
+      "imageUrl": "/menu/caesar-salad.jpg",
+      "available": true,
+      "modifierGroupIds": [
+        "salad-protein"
+      ]
+    },
+    {
+      "id": "brewster-salad",
+      "categoryId": "soups-salads",
+      "name": "Brewster Salad",
+      "description": "Greens, craisins, blue cheese, cucumbers and candied pecans tossed in balsamic.",
+      "price": 1900,
+      "imageUrl": "/menu/brewster-salad.jpg",
+      "available": true,
+      "modifierGroupIds": [
+        "salad-protein"
+      ]
+    },
+    {
+      "id": "greek-salad",
+      "categoryId": "soups-salads",
+      "name": "Greek Salad",
+      "description": "Greens, pepperoncini, roasted red onions, tomatoes and feta.",
+      "price": 1800,
+      "imageUrl": "/menu/greek-salad.jpg",
+      "available": true,
+      "modifierGroupIds": [
+        "salad-protein"
+      ]
+    },
+    {
+      "id": "wedge-salad",
+      "categoryId": "soups-salads",
+      "name": "Wedge Salad",
+      "description": "Iceberg sliced in thirds, sliced boiled egg, blue cheese, dressing, bacon, tomatoes and balsamic.",
+      "price": 1900,
+      "imageUrl": "/menu/wedge-salad.jpg",
+      "available": true,
+      "modifierGroupIds": [
+        "salad-protein"
+      ]
+    },
+    {
+      "id": "homemade-clam-chowder",
+      "categoryId": "soups-salads",
+      "name": "Homemade Clam Chowder",
+      "description": "New England style.",
+      "price": 800,
+      "imageUrl": "/menu/homemade-clam-chowder.jpg",
+      "available": true,
+      "modifierGroupIds": [
+        "chowder-size"
+      ]
+    },
+    {
+      "id": "french-onion-soup",
+      "categoryId": "soups-salads",
+      "name": "French Onion Soup",
+      "description": "",
+      "price": 1000,
+      "imageUrl": "/menu/french-onion-soup.jpg",
+      "available": true,
+      "modifierGroupIds": []
+    },
+    {
+      "id": "lobster-roll",
+      "categoryId": "handhelds",
+      "name": "Lobster Roll",
+      "description": "Chilled knuckle-and-claw lobster lightly dressed in lemon-mayo with celery, piled into a butter-toasted split-top brioche.",
+      "price": 2400,
+      "imageUrl": "/menu/lobster-roll.jpg",
+      "available": true,
+      "modifierGroupIds": []
+    },
+    {
+      "id": "fish-sandwich",
+      "categoryId": "handhelds",
+      "name": "Fish Sandwich",
+      "description": "Crispy cod fillet, lettuce, onion & tomato with tangy tartar on a toasted brioche.",
+      "price": 1900,
+      "imageUrl": "/menu/fish-sandwich.jpg",
+      "available": true,
+      "modifierGroupIds": []
+    },
+    {
+      "id": "mimi-burger",
+      "categoryId": "handhelds",
+      "name": "Mimi Burger",
+      "description": "8 oz flame-grilled burger with lettuce, onion & tomato; choice of cheese and bacon; on a brioche.",
+      "price": 1700,
+      "imageUrl": "/menu/mimi-burger.jpg",
+      "available": true,
+      "modifierGroupIds": []
+    },
+    {
+      "id": "fish-tacos",
+      "categoryId": "handhelds",
+      "name": "Fish Tacos",
+      "description": "Fried cod, shredded lettuce, pico de gallo, topped with lemon mayo sauce.",
+      "price": 1800,
+      "imageUrl": "/menu/fish-tacos.jpg",
+      "available": true,
+      "modifierGroupIds": []
+    },
+    {
+      "id": "nashville-chicken-sandwich",
+      "categoryId": "handhelds",
+      "name": "Nashville Chicken Sandwich",
+      "description": "Buttermilk-fried chicken, pickles, lettuce, onion & tomato, provolone, bacon and coleslaw on brioche. Hot sauce on the side.",
+      "price": 1800,
+      "imageUrl": "/menu/nashville-chicken-sandwich.jpg",
+      "available": true,
+      "modifierGroupIds": []
+    },
+    {
+      "id": "italian-ground-sausage",
+      "categoryId": "sandwiches-more",
+      "name": "Italian Ground Sausage",
+      "description": "Sizzling crumbled Italian sausage in our homemade marinara, finished under a blanket of cheese.",
+      "price": 1600,
+      "imageUrl": "/menu/italian-ground-sausage.jpg",
+      "available": true,
+      "modifierGroupIds": [
+        "sandwich-side"
+      ]
+    },
+    {
+      "id": "sliced-meatball",
+      "categoryId": "sandwiches-more",
+      "name": "Sliced Meatball",
+      "description": "House meatballs sliced thick, simmered in rich marinara, layered with cheese, and baked in a crusty roll.",
+      "price": 1700,
+      "imageUrl": "/menu/sliced-meatball.jpg",
+      "available": true,
+      "modifierGroupIds": [
+        "sandwich-side"
+      ]
+    },
+    {
+      "id": "chicken-parmesan",
+      "categoryId": "sandwiches-more",
+      "name": "Chicken Parmesan",
+      "description": "Crispy chicken cutlet, hearty marinara and golden melted cheese in a warm grinder roll.",
+      "price": 1600,
+      "imageUrl": "/menu/chicken-parmesan.jpg",
+      "available": true,
+      "modifierGroupIds": [
+        "sandwich-side"
+      ]
+    },
+    {
+      "id": "eggplant-parmesan",
+      "categoryId": "sandwiches-more",
+      "name": "Eggplant Parmesan",
+      "description": "Lightly breaded eggplant slices with marinara and melted cheese.",
+      "price": 1500,
+      "imageUrl": "/menu/eggplant-parmesan.jpg",
+      "available": true,
+      "modifierGroupIds": [
+        "sandwich-side"
+      ]
+    },
+    {
+      "id": "philly-cheese-sub",
+      "categoryId": "sandwiches-more",
+      "name": "Philly Cheese Sub",
+      "description": "Sautéed onions, peppers & mushrooms with melty cheese on a soft hoagie.",
+      "price": 1700,
+      "imageUrl": "/menu/philly-cheese-sub.jpg",
+      "available": true,
+      "modifierGroupIds": [
+        "philly-protein",
+        "sandwich-side"
+      ]
+    },
+    {
+      "id": "italian-cold-cut",
+      "categoryId": "sandwiches-more",
+      "name": "Italian Cold Cut",
+      "description": "Salami, Genoa & Mortadella with provolone, shredded lettuce, ripe tomato, onion, and an oil-and-vinegar drizzle.",
+      "price": 1600,
+      "imageUrl": "/menu/italian-cold-cut.jpg",
+      "available": true,
+      "modifierGroupIds": [
+        "sandwich-side"
+      ]
+    },
+    {
+      "id": "blt",
+      "categoryId": "sandwiches-more",
+      "name": "BLT",
+      "description": "Crispy bacon, fresh lettuce, tomato and melted cheese on a toasted sub roll.",
+      "price": 1500,
+      "imageUrl": "/menu/blt.jpg",
+      "available": true,
+      "modifierGroupIds": [
+        "sandwich-side"
+      ]
+    },
+    {
+      "id": "roast-beef-grinder",
+      "categoryId": "sandwiches-more",
+      "name": "Roast Beef Grinder",
+      "description": "House roasted, sliced in-house with provolone.",
+      "price": 1600,
+      "imageUrl": "/menu/roast-beef-grinder.jpg",
+      "available": true,
+      "modifierGroupIds": [
+        "sandwich-side"
+      ]
+    },
+    {
+      "id": "fried-shrimp",
+      "categoryId": "fried-plates",
+      "name": "Fried Shrimp",
+      "description": "",
+      "price": 2300,
+      "imageUrl": "/menu/fried-shrimp.jpg",
+      "available": true,
+      "modifierGroupIds": []
+    },
+    {
+      "id": "fried-scallop-platter",
+      "categoryId": "fried-plates",
+      "name": "Fried Scallop Platter",
+      "description": "",
+      "price": null,
+      "imageUrl": "/menu/fried-scallop-platter.jpg",
+      "available": true,
+      "modifierGroupIds": []
+    },
+    {
+      "id": "fish-and-chips",
+      "categoryId": "fried-plates",
+      "name": "Fish & Chips",
+      "description": "",
+      "price": 2200,
+      "imageUrl": "/menu/fish-and-chips.jpg",
+      "available": true,
+      "modifierGroupIds": []
+    },
+    {
+      "id": "chicken-finger-platter",
+      "categoryId": "fried-plates",
+      "name": "Chicken Finger Platter",
+      "description": "",
+      "price": 1600,
+      "imageUrl": "/menu/chicken-finger-platter.jpg",
+      "available": true,
+      "modifierGroupIds": []
+    },
+    {
+      "id": "lobster-mac-and-cheese",
+      "categoryId": "entrees",
+      "name": "Lobster Mac and Cheese",
+      "description": "Famous New England lobster with ziti, cheddar-cream and Ritz baked.",
+      "price": 2600,
+      "imageUrl": "/menu/lobster-mac-and-cheese.jpg",
+      "available": true,
+      "modifierGroupIds": []
+    },
+    {
+      "id": "grilled-bourbon-steak-tips",
+      "categoryId": "entrees",
+      "name": "Grilled Bourbon on Steak Tips",
+      "description": "Marinated tips char-grilled; served with garlic mashed potatoes and seasonal vegetables.",
+      "price": 3100,
+      "imageUrl": "/menu/grilled-bourbon-steak-tips.jpg",
+      "available": true,
+      "modifierGroupIds": []
+    },
+    {
+      "id": "eggplant-or-chicken-parmesan",
+      "categoryId": "entrees",
+      "name": "Eggplant or Chicken Parmesan",
+      "description": "Crispy panko-breaded, baked with mozzarella & house marinara; over linguine.",
+      "price": 2400,
+      "imageUrl": "/menu/eggplant-or-chicken-parmesan.jpg",
+      "available": true,
+      "modifierGroupIds": [
+        "entree-parm-protein"
+      ]
+    },
+    {
+      "id": "chicken-carbonara",
+      "categoryId": "entrees",
+      "name": "Chicken Carbonara",
+      "description": "Pan-seared chicken over tortellini tossed in bacon, peas & Parmesan cream.",
+      "price": 2600,
+      "imageUrl": "/menu/chicken-carbonara.jpg",
+      "available": true,
+      "modifierGroupIds": []
+    },
+    {
+      "id": "chicken-piccata",
+      "categoryId": "entrees",
+      "name": "Chicken Piccata",
+      "description": "Lemon-caper white-wine butter sauce over chicken, rice and seasonal vegetables.",
+      "price": 2700,
+      "imageUrl": "/menu/chicken-piccata.jpg",
+      "available": true,
+      "modifierGroupIds": []
+    },
+    {
+      "id": "ribeye",
+      "categoryId": "entrees",
+      "name": "Ribeye",
+      "description": "Ribeye finished with garlic butter; served with mashed potatoes and vegetables of the day.",
+      "price": 3800,
+      "imageUrl": "/menu/ribeye.jpg",
+      "available": true,
+      "modifierGroupIds": []
+    },
+    {
+      "id": "shrimp-scampi",
+      "categoryId": "entrees",
+      "name": "Shrimp Scampi",
+      "description": "Jumbo shrimp sautéed with garlic, wine, butter, tomatoes & linguine, finished with lemon & basil.",
+      "price": 2600,
+      "imageUrl": "/menu/shrimp-scampi.jpg",
+      "available": true,
+      "modifierGroupIds": []
+    },
+    {
+      "id": "pan-seared-scallops",
+      "categoryId": "entrees",
+      "name": "Pan Seared Scallops",
+      "description": "Day boat scallop with homemade garlic butter crust; served with asparagus and mashed potato.",
+      "price": null,
+      "imageUrl": "/menu/pan-seared-scallops.jpg",
+      "available": true,
+      "modifierGroupIds": []
+    },
+    {
+      "id": "baked-cod",
+      "categoryId": "entrees",
+      "name": "Baked Cod",
+      "description": "Tender cod topped with a Ritz-cracker & roasted-garlic butter crust, baked until golden; served with rice and seasonal vegetables.",
+      "price": 2700,
+      "imageUrl": "/menu/baked-cod.jpg",
+      "available": true,
+      "modifierGroupIds": []
+    },
+    {
+      "id": "mussels-over-pasta",
+      "categoryId": "entrees",
+      "name": "Mussels over Pasta",
+      "description": "Mussels served with pesto cream, marinara, or creamy garlic sauce.",
+      "price": null,
+      "imageUrl": "/menu/mussels-over-pasta.jpg",
+      "available": true,
+      "modifierGroupIds": []
+    },
+    {
+      "id": "grilled-salmon",
+      "categoryId": "entrees",
+      "name": "Grilled Salmon",
+      "description": "Flaky salmon in a creamy lemon-ginger sauce with rice and seasonal vegetables.",
+      "price": 2800,
+      "imageUrl": "/menu/grilled-salmon.jpg",
+      "available": true,
+      "modifierGroupIds": []
+    },
+    {
+      "id": "cheese-pizza",
+      "categoryId": "pizzas",
+      "name": "Cheese",
+      "description": "Laurinos classic pizza sauce, cheddar blend.",
+      "price": 1400,
+      "imageUrl": "/menu/cheese-pizza.jpg",
+      "available": true,
+      "modifierGroupIds": [
+        "pizza-size-700"
+      ]
+    },
+    {
+      "id": "pesto-lovers-pizza",
+      "categoryId": "pizzas",
+      "name": "Pesto Lovers",
+      "description": "Fresh basil pesto base with diced tomatoes, onions, crumbled feta & melted cheddar.",
+      "price": 1600,
+      "imageUrl": "/menu/pesto-lovers-pizza.jpg",
+      "available": true,
+      "modifierGroupIds": [
+        "pizza-size-1200"
+      ]
+    },
+    {
+      "id": "meat-lovers-pizza",
+      "categoryId": "pizzas",
+      "name": "Meat Lovers",
+      "description": "Sausage, pepperoni, bacon, house meatballs, linguica & sliced ham and ground beef.",
+      "price": 1600,
+      "imageUrl": "/menu/meat-lovers-pizza.jpg",
+      "available": true,
+      "modifierGroupIds": [
+        "pizza-size-1300"
+      ]
+    },
+    {
+      "id": "big-mac-pizza",
+      "categoryId": "pizzas",
+      "name": "The Big Mac",
+      "description": "Seasoned ground beef, house big mac sauce, shredded lettuce, dill pickles & diced onion on a sesame-seed crust.",
+      "price": 1700,
+      "imageUrl": "/menu/big-mac-pizza.jpg",
+      "available": true,
+      "modifierGroupIds": [
+        "pizza-size-1300"
+      ]
+    },
+    {
+      "id": "greek-pizza",
+      "categoryId": "pizzas",
+      "name": "The Greek",
+      "description": "Garlic layered with baby spinach, roasted red peppers, briny black olives & tangy feta.",
+      "price": 1600,
+      "imageUrl": "/menu/greek-pizza.jpg",
+      "available": true,
+      "modifierGroupIds": [
+        "pizza-size-1300"
+      ]
+    },
+    {
+      "id": "vegetarian-pizza",
+      "categoryId": "pizzas",
+      "name": "Vegetarian",
+      "description": "A garden medley of our freshest veggies piled high.",
+      "price": 1600,
+      "imageUrl": "/menu/vegetarian-pizza.jpg",
+      "available": true,
+      "modifierGroupIds": [
+        "pizza-size-1200"
+      ]
+    },
+    {
+      "id": "buffalo-chicken-pizza",
+      "categoryId": "pizzas",
+      "name": "Buffalo Chicken",
+      "description": "Spicy buffalo-tossed chicken with sharp cheddar.",
+      "price": 1700,
+      "imageUrl": "/menu/buffalo-chicken-pizza.jpg",
+      "available": true,
+      "modifierGroupIds": [
+        "pizza-size-1200"
+      ]
+    },
+    {
+      "id": "kitchen-sink-pizza",
+      "categoryId": "pizzas",
+      "name": "Kitchen Sink",
+      "description": "An over-the-top mash-up of meats, veggies & cheeses—everything but the kitchen sink.",
+      "price": 1700,
+      "imageUrl": "/menu/kitchen-sink-pizza.jpg",
+      "available": true,
+      "modifierGroupIds": [
+        "pizza-size-1200"
+      ]
+    },
+    {
+      "id": "tubbys-pie",
+      "categoryId": "pizzas",
+      "name": "Tubby's Pie",
+      "description": "Tangy ranch base topped with roasted chicken, smoky bacon, melty cheddar & crumbled bleu cheese.",
+      "price": 1600,
+      "imageUrl": "/menu/tubbys-pie.jpg",
+      "available": true,
+      "modifierGroupIds": [
+        "pizza-size-1300"
+      ]
+    },
+    {
+      "id": "side-salad",
+      "categoryId": "sides",
+      "name": "Side Salad",
+      "description": "Mixed greens, tomatoes, cucumbers, shredded carrots and red cabbage.",
+      "price": 800,
+      "imageUrl": "/menu/side-salad.jpg",
+      "available": true,
+      "modifierGroupIds": [
+        "salad-protein"
+      ]
+    },
+    {
+      "id": "onion-rings",
+      "categoryId": "sides",
+      "name": "Onion Rings",
+      "description": "",
+      "price": 900,
+      "imageUrl": "/menu/onion-rings.jpg",
+      "available": true,
+      "modifierGroupIds": []
+    },
+    {
+      "id": "vegetable-of-the-day",
+      "categoryId": "sides",
+      "name": "Vegetable of the Day",
+      "description": "",
+      "price": 700,
+      "imageUrl": "/menu/vegetable-of-the-day.jpg",
+      "available": true,
+      "modifierGroupIds": []
+    },
+    {
+      "id": "lava-cake",
+      "categoryId": "desserts",
+      "name": "Lava Cake",
+      "description": "Warm chocolate cake with a molten center.",
+      "price": 1000,
+      "imageUrl": "/menu/lava-cake.jpg",
+      "available": true,
+      "modifierGroupIds": []
+    },
+    {
+      "id": "cheesecake",
+      "categoryId": "desserts",
+      "name": "Cheesecake",
+      "description": "Classic creamy cheesecake on a graham cracker crust.",
+      "price": 900,
+      "imageUrl": "/menu/cheesecake.jpg",
+      "available": true,
+      "modifierGroupIds": []
+    },
+    {
+      "id": "cookie-skillet",
+      "categoryId": "desserts",
+      "name": "Cookie Skillet",
+      "description": "Warm chocolate chip cookie baked in a skillet, ready to share.",
+      "price": 1100,
+      "imageUrl": "/menu/cookie-skillet.jpg",
+      "available": true,
+      "modifierGroupIds": []
+    },
+    {
+      "id": "fountain-soda",
+      "categoryId": "drinks",
+      "name": "Fountain Soda",
+      "description": "Cola, diet cola, lemon-lime, or ginger ale.",
+      "price": 350,
+      "imageUrl": "/menu/fountain-soda.jpg",
+      "available": true,
+      "modifierGroupIds": []
+    },
+    {
+      "id": "fresh-lemonade",
+      "categoryId": "drinks",
+      "name": "Fresh Lemonade",
+      "description": "Fresh-squeezed lemonade served over ice.",
+      "price": 400,
+      "imageUrl": "/menu/fresh-lemonade.jpg",
+      "available": true,
+      "modifierGroupIds": []
+    },
+    {
+      "id": "iced-tea",
+      "categoryId": "drinks",
+      "name": "Iced Tea",
+      "description": "Fresh-brewed black iced tea.",
+      "price": 350,
+      "imageUrl": "/menu/iced-tea.jpg",
+      "available": true,
+      "modifierGroupIds": []
+    },
+    {
+      "id": "coffee",
+      "categoryId": "drinks",
+      "name": "Coffee",
+      "description": "Freshly brewed hot coffee.",
+      "price": 300,
+      "imageUrl": "/menu/coffee.jpg",
+      "available": true,
+      "modifierGroupIds": []
+    },
+    {
+      "id": "hot-tea",
+      "categoryId": "drinks",
+      "name": "Hot Tea",
+      "description": "Assorted hot teas.",
+      "price": 300,
+      "imageUrl": "/menu/hot-tea.jpg",
+      "available": true,
+      "modifierGroupIds": []
+    },
+    {
+      "id": "bottled-water",
+      "categoryId": "drinks",
+      "name": "Bottled Water",
+      "description": "Still bottled water.",
+      "price": 250,
+      "imageUrl": "/menu/bottled-water.jpg",
+      "available": true,
+      "modifierGroupIds": []
+    }
+  ],
+  "modifierGroups": [
+    {
+      "id": "wings-sauce",
+      "name": "Choose your sauce",
+      "minRequired": 1,
+      "maxAllowed": 1,
+      "modifiers": [
+        {
+          "id": "wings-bbq",
+          "name": "BBQ",
+          "price": 0
+        },
+        {
+          "id": "wings-buffalo",
+          "name": "Buffalo",
+          "price": 0
+        },
+        {
+          "id": "wings-sriracha",
+          "name": "Sriracha",
+          "price": 0
+        }
+      ]
+    },
+    {
+      "id": "garlic-bread-style",
+      "name": "Garlic bread",
+      "minRequired": 1,
+      "maxAllowed": 1,
+      "modifiers": [
+        {
+          "id": "garlic-bread-classic",
+          "name": "Garlic Bread",
+          "price": 0
+        },
+        {
+          "id": "garlic-bread-cheese",
+          "name": "With Cheese",
+          "price": 200
+        }
+      ]
+    },
+    {
+      "id": "fries-size-app",
+      "name": "Size",
+      "minRequired": 1,
+      "maxAllowed": 1,
+      "modifiers": [
+        {
+          "id": "fries-app-small",
+          "name": "Small",
+          "price": 0
+        },
+        {
+          "id": "fries-app-large",
+          "name": "Large",
+          "price": 400
+        }
+      ]
+    },
+    {
+      "id": "sandbar-lobster",
+      "name": "Add a little surf",
+      "minRequired": 0,
+      "maxAllowed": 1,
+      "modifiers": [
+        {
+          "id": "sandbar-add-lobster",
+          "name": "Add lobster",
+          "price": 1200
+        }
+      ]
+    },
+    {
+      "id": "salad-protein",
+      "name": "Add protein",
+      "minRequired": 0,
+      "maxAllowed": 1,
+      "modifiers": [
+        {
+          "id": "protein-chicken",
+          "name": "Chicken",
+          "price": 800
+        },
+        {
+          "id": "protein-salmon",
+          "name": "Salmon",
+          "price": 1400
+        },
+        {
+          "id": "protein-steak-tips",
+          "name": "Steak Tips",
+          "price": 1500
+        },
+        {
+          "id": "protein-lobster",
+          "name": "Lobster",
+          "price": 1800
+        }
+      ]
+    },
+    {
+      "id": "chowder-size",
+      "name": "Size",
+      "minRequired": 1,
+      "maxAllowed": 1,
+      "modifiers": [
+        {
+          "id": "chowder-cup",
+          "name": "Cup",
+          "price": 0
+        },
+        {
+          "id": "chowder-bowl",
+          "name": "Bowl",
+          "price": 250
+        }
+      ]
+    },
+    {
+      "id": "sandwich-side",
+      "name": "Choose a side",
+      "minRequired": 1,
+      "maxAllowed": 1,
+      "modifiers": [
+        {
+          "id": "side-coleslaw",
+          "name": "Cole Slaw",
+          "price": 0
+        },
+        {
+          "id": "side-potato-salad",
+          "name": "Potato Salad",
+          "price": 0
+        }
+      ]
+    },
+    {
+      "id": "philly-protein",
+      "name": "Choose your protein",
+      "minRequired": 1,
+      "maxAllowed": 1,
+      "modifiers": [
+        {
+          "id": "philly-steak",
+          "name": "Sliced Steak",
+          "price": 0
+        },
+        {
+          "id": "philly-chicken",
+          "name": "Grilled Chicken",
+          "price": 0
+        }
+      ]
+    },
+    {
+      "id": "entree-parm-protein",
+      "name": "Choose your parmesan",
+      "minRequired": 1,
+      "maxAllowed": 1,
+      "modifiers": [
+        {
+          "id": "parm-eggplant",
+          "name": "Eggplant",
+          "price": 0
+        },
+        {
+          "id": "parm-chicken",
+          "name": "Chicken",
+          "price": 200
+        }
+      ]
+    },
+    {
+      "id": "pizza-size-700",
+      "name": "Size",
+      "minRequired": 1,
+      "maxAllowed": 1,
+      "modifiers": [
+        {
+          "id": "pizza-small-700",
+          "name": "Small",
+          "price": 0
+        },
+        {
+          "id": "pizza-large-700",
+          "name": "Large",
+          "price": 700
+        }
+      ]
+    },
+    {
+      "id": "pizza-size-1200",
+      "name": "Size",
+      "minRequired": 1,
+      "maxAllowed": 1,
+      "modifiers": [
+        {
+          "id": "pizza-small-1200",
+          "name": "Small",
+          "price": 0
+        },
+        {
+          "id": "pizza-large-1200",
+          "name": "Large",
+          "price": 1200
+        }
+      ]
+    },
+    {
+      "id": "pizza-size-1300",
+      "name": "Size",
+      "minRequired": 1,
+      "maxAllowed": 1,
+      "modifiers": [
+        {
+          "id": "pizza-small-1300",
+          "name": "Small",
+          "price": 0
+        },
+        {
+          "id": "pizza-large-1300",
+          "name": "Large",
+          "price": 1300
+        }
+      ]
+    }
+  ],
+  "offers": [
+    {
+      "id": "pizza-night",
+      "title": "Midweek Pizza Night",
+      "description": "15% off any large pizza, Sunday through Thursday. Pickup only.",
+      "imageUrl": "/offers/pizza-night.jpg",
+      "expiresAt": "2027-03-31T23:59:59.000Z",
+      "code": "PIZZA15"
+    },
+    {
+      "id": "chowder-lunch",
+      "title": "Chowder Lunch Combo",
+      "description": "A cup of homemade clam chowder and half a sandwich for $16, weekdays until 3 PM.",
+      "imageUrl": "/offers/chowder-lunch.jpg",
+      "expiresAt": "2027-02-28T23:59:59.000Z",
+      "code": "LUNCH16"
+    },
+    {
+      "id": "sweet-finish",
+      "title": "Sweet Finish",
+      "description": "A free Cookie Skillet with any two entrees, Sunday through Thursday.",
+      "imageUrl": "/offers/sweet-finish.jpg",
+      "expiresAt": "2027-04-30T23:59:59.000Z",
+      "code": "SWEETSKILLET"
+    }
+  ],
+  "profile": {
+    "id": "guest-nora",
+    "firstName": "Nora",
+    "phone": "(508) 555-0142",
+    "email": "nora.whitfield@example.com",
+    "birthday": "1988-12-18",
+    "marketingOptIn": true
+  },
+  "orders": [
+    {
+      "id": "LT-1042",
+      "items": [
+        {
+          "itemId": "lobster-roll",
+          "name": "Lobster Roll",
+          "imageUrl": "/menu/lobster-roll.jpg",
+          "quantity": 1,
+          "basePrice": 2400,
+          "unitPrice": 2400,
+          "lineTotal": 2400,
+          "modifiers": []
+        },
+        {
+          "itemId": "homemade-clam-chowder",
+          "name": "Homemade Clam Chowder",
+          "imageUrl": "/menu/homemade-clam-chowder.jpg",
+          "quantity": 1,
+          "basePrice": 800,
+          "unitPrice": 1050,
+          "lineTotal": 1050,
+          "modifiers": [
+            {
+              "id": "chowder-bowl",
+              "name": "Bowl",
+              "price": 250
+            }
+          ]
+        },
+        {
+          "itemId": "garlic-bread",
+          "name": "Garlic Bread",
+          "imageUrl": "/menu/garlic-bread.jpg",
+          "quantity": 1,
+          "basePrice": 900,
+          "unitPrice": 1100,
+          "lineTotal": 1100,
+          "modifiers": [
+            {
+              "id": "garlic-bread-cheese",
+              "name": "With Cheese",
+              "price": 200
+            }
+          ]
+        }
+      ],
+      "subtotal": 4550,
+      "tax": 284,
+      "tip": 900,
+      "total": 5734,
+      "pickupTime": "2026-12-12T18:30:00.000Z",
+      "status": "picked_up",
+      "createdAt": "2026-12-12T18:02:00.000Z"
+    },
+    {
+      "id": "LT-1018",
+      "items": [
+        {
+          "itemId": "cheese-pizza",
+          "name": "Cheese",
+          "imageUrl": "/menu/cheese-pizza.jpg",
+          "quantity": 1,
+          "basePrice": 1400,
+          "unitPrice": 1400,
+          "lineTotal": 1400,
+          "modifiers": [
+            {
+              "id": "pizza-small-700",
+              "name": "Small",
+              "price": 0
+            }
+          ]
+        },
+        {
+          "itemId": "chicken-wings",
+          "name": "Chicken Wings",
+          "imageUrl": "/menu/chicken-wings.jpg",
+          "quantity": 1,
+          "basePrice": 1500,
+          "unitPrice": 1500,
+          "lineTotal": 1500,
+          "modifiers": [
+            {
+              "id": "wings-buffalo",
+              "name": "Buffalo",
+              "price": 0
+            }
+          ]
+        },
+        {
+          "itemId": "caesar-salad",
+          "name": "Caesar Salad",
+          "imageUrl": "/menu/caesar-salad.jpg",
+          "quantity": 1,
+          "basePrice": 1600,
+          "unitPrice": 2400,
+          "lineTotal": 2400,
+          "modifiers": [
+            {
+              "id": "protein-chicken",
+              "name": "Chicken",
+              "price": 800
+            }
+          ]
+        }
+      ],
+      "subtotal": 5300,
+      "tax": 331,
+      "tip": 1000,
+      "total": 6631,
+      "pickupTime": "2026-11-21T19:00:00.000Z",
+      "status": "picked_up",
+      "createdAt": "2026-11-21T18:31:00.000Z"
+    }
+  ]
+}
