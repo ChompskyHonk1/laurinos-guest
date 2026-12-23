@@ -1,24 +1,12 @@
 @import "tailwindcss";
 
 @theme {
+  /* Laurino's five-colour brand palette — no other colours. */
   --color-navy: #3a5666;
   --color-gold: #c4a76c;
   --color-cream: #fafaf7;
   --color-greige: #c0ab9a;
   --color-taupe: #958a7b;
-  --color-burnt: #c46a20;
-
-  /* Bright brand extensions: Cape Cod sunset + tide */
-  --color-ink: #17313f;
-  --color-coral: #c24722;
-  --color-teal: #1f6f6a;
-  --color-berry: #b23b62;
-  --color-sunshine: #f4c95d;
-  --color-sun: #f6a13c;
-  --color-seafoam: #d9f0e8;
-  --color-peach: #fde4d8;
-  --color-sky: #dceef5;
-  --color-blush: #f9e0ea;
 
   --font-sans: "Lato", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
@@ -102,9 +90,8 @@
   }
 
   .btn-primary {
-    @apply inline-flex min-h-13 items-center justify-center gap-2 rounded-full px-6 text-[15px] font-bold tracking-[0.01em] text-cream transition-[transform,filter] duration-150 active:scale-[0.985] disabled:opacity-45 disabled:active:scale-100;
-    background: linear-gradient(135deg, #3a5666 0%, #1f6f6a 100%);
-    box-shadow: 0 12px 26px -18px rgba(23, 49, 63, 0.8);
+    @apply inline-flex min-h-13 items-center justify-center gap-2 rounded-full bg-navy px-6 text-[15px] font-bold tracking-[0.01em] text-cream transition-[transform,filter] duration-150 active:scale-[0.985] disabled:opacity-45 disabled:active:scale-100;
+    box-shadow: 0 12px 26px -18px rgba(58, 86, 102, 0.8);
   }
 
   .btn-primary:hover:not(:disabled) {
@@ -112,26 +99,13 @@
   }
 
   .btn-gold {
-    @apply inline-flex min-h-13 items-center justify-center gap-2 rounded-full border border-ink/10 px-6 text-[19px] font-black tracking-[0.01em] text-ink transition-[transform,filter] duration-150 hover:brightness-[0.97] active:scale-[0.985] disabled:opacity-50 disabled:active:scale-100;
-    background: linear-gradient(135deg, #f4c95d 0%, #e8b64b 100%);
-    box-shadow: 0 12px 24px -16px rgba(23, 49, 63, 0.65);
+    @apply inline-flex min-h-13 items-center justify-center gap-2 rounded-full border border-navy/15 bg-gold px-6 text-[19px] font-black tracking-[0.01em] text-navy transition-[transform,filter] duration-150 hover:brightness-[0.97] active:scale-[0.985] disabled:opacity-50 disabled:active:scale-100;
+    box-shadow: 0 12px 24px -16px rgba(58, 86, 102, 0.65);
   }
 
   .btn-pop {
     @apply inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-full px-6 text-[16px] font-bold text-cream transition-[transform,filter] duration-150 hover:brightness-110 active:scale-[0.985] disabled:opacity-45 disabled:hover:brightness-100 disabled:active:scale-100;
-    box-shadow: 0 14px 28px -18px rgba(23, 49, 63, 0.85);
-  }
-
-  .btn-coral {
-    @apply bg-coral text-cream;
-  }
-
-  .btn-teal {
-    @apply bg-teal text-cream;
-  }
-
-  .btn-berry {
-    @apply bg-berry text-cream;
+    box-shadow: 0 14px 28px -18px rgba(58, 86, 102, 0.85);
   }
 
   .btn-navy {
@@ -185,26 +159,12 @@
   }
 
   .brand-hero {
-    background:
-      radial-gradient(circle at 88% 10%, rgba(244, 201, 93, 0.96) 0 9%, rgba(246, 161, 60, 0.88) 9% 16%, rgba(246, 161, 60, 0) 16.5%),
-      radial-gradient(circle at 100% 100%, rgba(194, 71, 34, 0.6), rgba(194, 71, 34, 0) 56%),
-      linear-gradient(145deg, #17313f 0%, #2b5c70 48%, #1f6f6a 100%);
-  }
-
-  .brand-hero::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background-image: radial-gradient(rgba(250, 250, 247, 0.16) 1px, transparent 1px);
-    background-size: 14px 14px;
-    opacity: 0.5;
+    background-color: var(--color-navy);
+    color: var(--color-cream);
   }
 
   .brand-warm {
-    background:
-      radial-gradient(circle at 110% -10%, rgba(244, 201, 93, 0.5), rgba(244, 201, 93, 0) 46%),
-      linear-gradient(135deg, #fde4d8 0%, #fafaf7 48%, #d9f0e8 100%);
+    background-color: rgba(196, 167, 108, 0.16);
   }
 
   /* Opacity only: a transform on the page wrapper would trap fixed action bars. */

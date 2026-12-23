@@ -58,7 +58,6 @@
       "name": "Cod Bites",
       "description": "Cod cut into bite-sized pieces, fried. Served with tartar sauce and lemon.",
       "price": 1600,
-      "imageUrl": "/menu/cod-bites.jpg",
       "available": true,
       "modifierGroupIds": []
     },
@@ -68,7 +67,6 @@
       "name": "Oysters",
       "description": "Ice-cold Brewster oysters on the half shell with house cocktail sauce and lemon.",
       "price": null,
-      "imageUrl": "/menu/oysters.jpg",
       "available": true,
       "modifierGroupIds": []
     },
@@ -78,7 +76,6 @@
       "name": "Quahog",
       "description": "A classic \"stuffie\"; chopped quahog, bell pepper, onion & linguica in a toasted shell crowned with Old Bay-butter crumbs.",
       "price": 1000,
-      "imageUrl": "/menu/quahog.jpg",
       "available": true,
       "modifierGroupIds": []
     },
@@ -88,7 +85,6 @@
       "name": "Chicken Wings",
       "description": "Crispy wings, served with chilled blue-cheese dip and celery.",
       "price": 1500,
-      "imageUrl": "/menu/chicken-wings.jpg",
       "available": true,
       "modifierGroupIds": [
         "wings-sauce"
@@ -100,7 +96,6 @@
       "name": "Garlic Bread",
       "description": "Thick-cut homemade bread dressed with garlic butter.",
       "price": 900,
-      "imageUrl": "/menu/garlic-bread.jpg",
       "available": true,
       "modifierGroupIds": [
         "garlic-bread-style"
@@ -112,7 +107,6 @@
       "name": "Fries",
       "description": "Parmesan truffle option available.",
       "price": 650,
-      "imageUrl": "/menu/fries.jpg",
       "available": true,
       "modifierGroupIds": [
         "fries-size-app"
@@ -124,7 +118,6 @@
       "name": "Sandbar Skins",
       "description": "Crispy potato halves loaded with sharp cheddar, bacon and a dollop of sour cream.",
       "price": 1300,
-      "imageUrl": "/menu/sandbar-skins.jpg",
       "available": true,
       "modifierGroupIds": [
         "sandbar-lobster"
@@ -136,7 +129,6 @@
       "name": "House Salad",
       "description": "Mixed greens, red cabbage, carrots, cucumber, and a cherry tomato.",
       "price": 1300,
-      "imageUrl": "/menu/house-salad.jpg",
       "available": true,
       "modifierGroupIds": [
         "salad-protein"
@@ -148,7 +140,6 @@
       "name": "Caesar Salad",
       "description": "Classic Caesar served with cheese and homemade croutons.",
       "price": 1600,
-      "imageUrl": "/menu/caesar-salad.jpg",
       "available": true,
       "modifierGroupIds": [
         "salad-protein"
@@ -160,7 +151,6 @@
       "name": "Brewster Salad",
       "description": "Greens, craisins, blue cheese, cucumbers and candied pecans tossed in balsamic.",
       "price": 1900,
-      "imageUrl": "/menu/brewster-salad.jpg",
       "available": true,
       "modifierGroupIds": [
         "salad-protein"
@@ -172,7 +162,6 @@
       "name": "Greek Salad",
       "description": "Greens, pepperoncini, roasted red onions, tomatoes and feta.",
       "price": 1800,
-      "imageUrl": "/menu/greek-salad.jpg",
       "available": true,
       "modifierGroupIds": [
         "salad-protein"
@@ -184,7 +173,6 @@
       "name": "Wedge Salad",
       "description": "Iceberg sliced in thirds, sliced boiled egg, blue cheese, dressing, bacon, tomatoes and balsamic.",
       "price": 1900,
-      "imageUrl": "/menu/wedge-salad.jpg",
       "available": true,
       "modifierGroupIds": [
         "salad-protein"
@@ -196,7 +184,6 @@
       "name": "Homemade Clam Chowder",
       "description": "New England style.",
       "price": 800,
-      "imageUrl": "/menu/homemade-clam-chowder.jpg",
       "available": true,
       "modifierGroupIds": [
         "chowder-size"
@@ -208,7 +195,6 @@
       "name": "French Onion Soup",
       "description": "",
       "price": 1000,
-      "imageUrl": "/menu/french-onion-soup.jpg",
       "available": true,
       "modifierGroupIds": []
     },
@@ -218,7 +204,6 @@
       "name": "Lobster Roll",
       "description": "Chilled knuckle-and-claw lobster lightly dressed in lemon-mayo with celery, piled into a butter-toasted split-top brioche.",
       "price": 2400,
-      "imageUrl": "/menu/lobster-roll.jpg",
       "available": true,
       "modifierGroupIds": []
     },
@@ -228,7 +213,6 @@
       "name": "Fish Sandwich",
       "description": "Crispy cod fillet, lettuce, onion & tomato with tangy tartar on a toasted brioche.",
       "price": 1900,
-      "imageUrl": "/menu/fish-sandwich.jpg",
       "available": true,
       "modifierGroupIds": []
     },
@@ -238,7 +222,6 @@
       "name": "Mimi Burger",
       "description": "8 oz flame-grilled burger with lettuce, onion & tomato; choice of cheese and bacon; on a brioche.",
       "price": 1700,
-      "imageUrl": "/menu/mimi-burger.jpg",
       "available": true,
       "modifierGroupIds": []
     },
@@ -248,7 +231,6 @@
       "name": "Fish Tacos",
       "description": "Fried cod, shredded lettuce, pico de gallo, topped with lemon mayo sauce.",
       "price": 1800,
-      "imageUrl": "/menu/fish-tacos.jpg",
       "available": true,
       "modifierGroupIds": []
     },
@@ -258,7 +240,6 @@
       "name": "Nashville Chicken Sandwich",
       "description": "Buttermilk-fried chicken, pickles, lettuce, onion & tomato, provolone, bacon and coleslaw on brioche. Hot sauce on the side.",
       "price": 1800,
-      "imageUrl": "/menu/nashville-chicken-sandwich.jpg",
       "available": true,
       "modifierGroupIds": []
     },
@@ -268,7 +249,6 @@
       "name": "Italian Ground Sausage",
       "description": "Sizzling crumbled Italian sausage in our homemade marinara, finished under a blanket of cheese.",
       "price": 1600,
-      "imageUrl": "/menu/italian-ground-sausage.jpg",
       "available": true,
       "modifierGroupIds": [
         "sandwich-side"
@@ -280,7 +260,6 @@
       "name": "Sliced Meatball",
       "description": "House meatballs sliced thick, simmered in rich marinara, layered with cheese, and baked in a crusty roll.",
       "price": 1700,
-      "imageUrl": "/menu/sliced-meatball.jpg",
       "available": true,
       "modifierGroupIds": [
         "sandwich-side"
@@ -292,7 +271,6 @@
       "name": "Chicken Parmesan",
       "description": "Crispy chicken cutlet, hearty marinara and golden melted cheese in a warm grinder roll.",
       "price": 1600,
-      "imageUrl": "/menu/chicken-parmesan.jpg",
       "available": true,
       "modifierGroupIds": [
         "sandwich-side"
@@ -304,7 +282,6 @@
       "name": "Eggplant Parmesan",
       "description": "Lightly breaded eggplant slices with marinara and melted cheese.",
       "price": 1500,
-      "imageUrl": "/menu/eggplant-parmesan.jpg",
       "available": true,
       "modifierGroupIds": [
         "sandwich-side"
@@ -316,7 +293,6 @@
       "name": "Philly Cheese Sub",
       "description": "Sautéed onions, peppers & mushrooms with melty cheese on a soft hoagie.",
       "price": 1700,
-      "imageUrl": "/menu/philly-cheese-sub.jpg",
       "available": true,
       "modifierGroupIds": [
         "philly-protein",
@@ -329,7 +305,6 @@
       "name": "Italian Cold Cut",
       "description": "Salami, Genoa & Mortadella with provolone, shredded lettuce, ripe tomato, onion, and an oil-and-vinegar drizzle.",
       "price": 1600,
-      "imageUrl": "/menu/italian-cold-cut.jpg",
       "available": true,
       "modifierGroupIds": [
         "sandwich-side"
@@ -341,7 +316,6 @@
       "name": "BLT",
       "description": "Crispy bacon, fresh lettuce, tomato and melted cheese on a toasted sub roll.",
       "price": 1500,
-      "imageUrl": "/menu/blt.jpg",
       "available": true,
       "modifierGroupIds": [
         "sandwich-side"
@@ -353,7 +327,6 @@
       "name": "Roast Beef Grinder",
       "description": "House roasted, sliced in-house with provolone.",
       "price": 1600,
-      "imageUrl": "/menu/roast-beef-grinder.jpg",
       "available": true,
       "modifierGroupIds": [
         "sandwich-side"
@@ -365,7 +338,6 @@
       "name": "Fried Shrimp",
       "description": "",
       "price": 2300,
-      "imageUrl": "/menu/fried-shrimp.jpg",
       "available": true,
       "modifierGroupIds": []
     },
@@ -375,7 +347,6 @@
       "name": "Fried Scallop Platter",
       "description": "",
       "price": null,
-      "imageUrl": "/menu/fried-scallop-platter.jpg",
       "available": true,
       "modifierGroupIds": []
     },
@@ -385,7 +356,6 @@
       "name": "Fish & Chips",
       "description": "",
       "price": 2200,
-      "imageUrl": "/menu/fish-and-chips.jpg",
       "available": true,
       "modifierGroupIds": []
     },
@@ -395,7 +365,6 @@
       "name": "Chicken Finger Platter",
       "description": "",
       "price": 1600,
-      "imageUrl": "/menu/chicken-finger-platter.jpg",
       "available": true,
       "modifierGroupIds": []
     },
@@ -405,7 +374,6 @@
       "name": "Lobster Mac and Cheese",
       "description": "Famous New England lobster with ziti, cheddar-cream and Ritz baked.",
       "price": 2600,
-      "imageUrl": "/menu/lobster-mac-and-cheese.jpg",
       "available": true,
       "modifierGroupIds": []
     },
@@ -415,7 +383,6 @@
       "name": "Grilled Bourbon on Steak Tips",
       "description": "Marinated tips char-grilled; served with garlic mashed potatoes and seasonal vegetables.",
       "price": 3100,
-      "imageUrl": "/menu/grilled-bourbon-steak-tips.jpg",
       "available": true,
       "modifierGroupIds": []
     },
@@ -425,7 +392,6 @@
       "name": "Eggplant or Chicken Parmesan",
       "description": "Crispy panko-breaded, baked with mozzarella & house marinara; over linguine.",
       "price": 2400,
-      "imageUrl": "/menu/eggplant-or-chicken-parmesan.jpg",
       "available": true,
       "modifierGroupIds": [
         "entree-parm-protein"
@@ -437,7 +403,6 @@
       "name": "Chicken Carbonara",
       "description": "Pan-seared chicken over tortellini tossed in bacon, peas & Parmesan cream.",
       "price": 2600,
-      "imageUrl": "/menu/chicken-carbonara.jpg",
       "available": true,
       "modifierGroupIds": []
     },
@@ -447,7 +412,6 @@
       "name": "Chicken Piccata",
       "description": "Lemon-caper white-wine butter sauce over chicken, rice and seasonal vegetables.",
       "price": 2700,
-      "imageUrl": "/menu/chicken-piccata.jpg",
       "available": true,
       "modifierGroupIds": []
     },
@@ -457,7 +421,6 @@
       "name": "Ribeye",
       "description": "Ribeye finished with garlic butter; served with mashed potatoes and vegetables of the day.",
       "price": 3800,
-      "imageUrl": "/menu/ribeye.jpg",
       "available": true,
       "modifierGroupIds": []
     },
@@ -467,7 +430,6 @@
       "name": "Shrimp Scampi",
       "description": "Jumbo shrimp sautéed with garlic, wine, butter, tomatoes & linguine, finished with lemon & basil.",
       "price": 2600,
-      "imageUrl": "/menu/shrimp-scampi.jpg",
       "available": true,
       "modifierGroupIds": []
     },
@@ -477,7 +439,6 @@
       "name": "Pan Seared Scallops",
       "description": "Day boat scallop with homemade garlic butter crust; served with asparagus and mashed potato.",
       "price": null,
-      "imageUrl": "/menu/pan-seared-scallops.jpg",
       "available": true,
       "modifierGroupIds": []
     },
@@ -487,7 +448,6 @@
       "name": "Baked Cod",
       "description": "Tender cod topped with a Ritz-cracker & roasted-garlic butter crust, baked until golden; served with rice and seasonal vegetables.",
       "price": 2700,
-      "imageUrl": "/menu/baked-cod.jpg",
       "available": true,
       "modifierGroupIds": []
     },
@@ -497,7 +457,6 @@
       "name": "Mussels over Pasta",
       "description": "Mussels served with pesto cream, marinara, or creamy garlic sauce.",
       "price": null,
-      "imageUrl": "/menu/mussels-over-pasta.jpg",
       "available": true,
       "modifierGroupIds": []
     },
@@ -507,7 +466,6 @@
       "name": "Grilled Salmon",
       "description": "Flaky salmon in a creamy lemon-ginger sauce with rice and seasonal vegetables.",
       "price": 2800,
-      "imageUrl": "/menu/grilled-salmon.jpg",
       "available": true,
       "modifierGroupIds": []
     },
@@ -517,11 +475,13 @@
       "name": "Cheese",
       "description": "Laurinos classic pizza sauce, cheddar blend.",
       "price": 1400,
-      "imageUrl": "/menu/cheese-pizza.jpg",
       "available": true,
       "modifierGroupIds": [
         "pizza-size-700"
-      ]
+      ],
+      "pizza": {
+        "includedToppings": []
+      }
     },
     {
       "id": "pesto-lovers-pizza",
@@ -529,11 +489,18 @@
       "name": "Pesto Lovers",
       "description": "Fresh basil pesto base with diced tomatoes, onions, crumbled feta & melted cheddar.",
       "price": 1600,
-      "imageUrl": "/menu/pesto-lovers-pizza.jpg",
       "available": true,
       "modifierGroupIds": [
         "pizza-size-1200"
-      ]
+      ],
+      "pizza": {
+        "includedToppings": [
+          "pesto",
+          "diced-tomatoes",
+          "onions",
+          "feta"
+        ]
+      }
     },
     {
       "id": "meat-lovers-pizza",
@@ -541,11 +508,20 @@
       "name": "Meat Lovers",
       "description": "Sausage, pepperoni, bacon, house meatballs, linguica & sliced ham and ground beef.",
       "price": 1600,
-      "imageUrl": "/menu/meat-lovers-pizza.jpg",
       "available": true,
       "modifierGroupIds": [
         "pizza-size-1300"
-      ]
+      ],
+      "pizza": {
+        "includedToppings": [
+          "sausage",
+          "pepperoni",
+          "bacon",
+          "meatball",
+          "linguica",
+          "ham"
+        ]
+      }
     },
     {
       "id": "big-mac-pizza",
@@ -553,11 +529,15 @@
       "name": "The Big Mac",
       "description": "Seasoned ground beef, house big mac sauce, shredded lettuce, dill pickles & diced onion on a sesame-seed crust.",
       "price": 1700,
-      "imageUrl": "/menu/big-mac-pizza.jpg",
       "available": true,
       "modifierGroupIds": [
         "pizza-size-1300"
-      ]
+      ],
+      "pizza": {
+        "includedToppings": [
+          "onions"
+        ]
+      }
     },
     {
       "id": "greek-pizza",
@@ -565,11 +545,19 @@
       "name": "The Greek",
       "description": "Garlic layered with baby spinach, roasted red peppers, briny black olives & tangy feta.",
       "price": 1600,
-      "imageUrl": "/menu/greek-pizza.jpg",
       "available": true,
       "modifierGroupIds": [
         "pizza-size-1300"
-      ]
+      ],
+      "pizza": {
+        "includedToppings": [
+          "garlic",
+          "spinach",
+          "roasted-red-peppers",
+          "olives",
+          "feta"
+        ]
+      }
     },
     {
       "id": "vegetarian-pizza",
@@ -577,11 +565,20 @@
       "name": "Vegetarian",
       "description": "A garden medley of our freshest veggies piled high.",
       "price": 1600,
-      "imageUrl": "/menu/vegetarian-pizza.jpg",
       "available": true,
       "modifierGroupIds": [
         "pizza-size-1200"
-      ]
+      ],
+      "pizza": {
+        "includedToppings": [
+          "mushrooms",
+          "green-peppers",
+          "onions",
+          "olives",
+          "diced-tomatoes",
+          "broccoli"
+        ]
+      }
     },
     {
       "id": "buffalo-chicken-pizza",
@@ -589,11 +586,15 @@
       "name": "Buffalo Chicken",
       "description": "Spicy buffalo-tossed chicken with sharp cheddar.",
       "price": 1700,
-      "imageUrl": "/menu/buffalo-chicken-pizza.jpg",
       "available": true,
       "modifierGroupIds": [
         "pizza-size-1200"
-      ]
+      ],
+      "pizza": {
+        "includedToppings": [
+          "chicken"
+        ]
+      }
     },
     {
       "id": "kitchen-sink-pizza",
@@ -601,11 +602,20 @@
       "name": "Kitchen Sink",
       "description": "An over-the-top mash-up of meats, veggies & cheeses—everything but the kitchen sink.",
       "price": 1700,
-      "imageUrl": "/menu/kitchen-sink-pizza.jpg",
       "available": true,
       "modifierGroupIds": [
         "pizza-size-1200"
-      ]
+      ],
+      "pizza": {
+        "includedToppings": [
+          "pepperoni",
+          "sausage",
+          "bacon",
+          "mushrooms",
+          "onions",
+          "green-peppers"
+        ]
+      }
     },
     {
       "id": "tubbys-pie",
@@ -613,11 +623,16 @@
       "name": "Tubby's Pie",
       "description": "Tangy ranch base topped with roasted chicken, smoky bacon, melty cheddar & crumbled bleu cheese.",
       "price": 1600,
-      "imageUrl": "/menu/tubbys-pie.jpg",
       "available": true,
       "modifierGroupIds": [
         "pizza-size-1300"
-      ]
+      ],
+      "pizza": {
+        "includedToppings": [
+          "chicken",
+          "bacon"
+        ]
+      }
     },
     {
       "id": "side-salad",
@@ -625,7 +640,6 @@
       "name": "Side Salad",
       "description": "Mixed greens, tomatoes, cucumbers, shredded carrots and red cabbage.",
       "price": 800,
-      "imageUrl": "/menu/side-salad.jpg",
       "available": true,
       "modifierGroupIds": [
         "salad-protein"
@@ -637,7 +651,6 @@
       "name": "Onion Rings",
       "description": "",
       "price": 900,
-      "imageUrl": "/menu/onion-rings.jpg",
       "available": true,
       "modifierGroupIds": []
     },
@@ -647,7 +660,6 @@
       "name": "Vegetable of the Day",
       "description": "",
       "price": 700,
-      "imageUrl": "/menu/vegetable-of-the-day.jpg",
       "available": true,
       "modifierGroupIds": []
     },
@@ -657,7 +669,6 @@
       "name": "Lava Cake",
       "description": "Warm chocolate cake with a molten center.",
       "price": 1000,
-      "imageUrl": "/menu/lava-cake.jpg",
       "available": true,
       "modifierGroupIds": []
     },
@@ -667,7 +678,6 @@
       "name": "Cheesecake",
       "description": "Classic creamy cheesecake on a graham cracker crust.",
       "price": 900,
-      "imageUrl": "/menu/cheesecake.jpg",
       "available": true,
       "modifierGroupIds": []
     },
@@ -677,7 +687,6 @@
       "name": "Cookie Skillet",
       "description": "Warm chocolate chip cookie baked in a skillet, ready to share.",
       "price": 1100,
-      "imageUrl": "/menu/cookie-skillet.jpg",
       "available": true,
       "modifierGroupIds": []
     },
@@ -687,9 +696,10 @@
       "name": "Fountain Soda",
       "description": "Cola, diet cola, lemon-lime, or ginger ale.",
       "price": 350,
-      "imageUrl": "/menu/fountain-soda.jpg",
       "available": true,
-      "modifierGroupIds": []
+      "modifierGroupIds": [
+        "fountain-soda-flavor"
+      ]
     },
     {
       "id": "fresh-lemonade",
@@ -697,7 +707,6 @@
       "name": "Fresh Lemonade",
       "description": "Fresh-squeezed lemonade served over ice.",
       "price": 400,
-      "imageUrl": "/menu/fresh-lemonade.jpg",
       "available": true,
       "modifierGroupIds": []
     },
@@ -707,7 +716,6 @@
       "name": "Iced Tea",
       "description": "Fresh-brewed black iced tea.",
       "price": 350,
-      "imageUrl": "/menu/iced-tea.jpg",
       "available": true,
       "modifierGroupIds": []
     },
@@ -717,7 +725,6 @@
       "name": "Coffee",
       "description": "Freshly brewed hot coffee.",
       "price": 300,
-      "imageUrl": "/menu/coffee.jpg",
       "available": true,
       "modifierGroupIds": []
     },
@@ -727,7 +734,6 @@
       "name": "Hot Tea",
       "description": "Assorted hot teas.",
       "price": 300,
-      "imageUrl": "/menu/hot-tea.jpg",
       "available": true,
       "modifierGroupIds": []
     },
@@ -737,7 +743,6 @@
       "name": "Bottled Water",
       "description": "Still bottled water.",
       "price": 250,
-      "imageUrl": "/menu/bottled-water.jpg",
       "available": true,
       "modifierGroupIds": []
     }
@@ -968,14 +973,46 @@
           "price": 1300
         }
       ]
+    },
+    {
+      "id": "fountain-soda-flavor",
+      "name": "Choose your flavor",
+      "minRequired": 1,
+      "maxAllowed": 1,
+      "modifiers": [
+        {
+          "id": "soda-cola",
+          "name": "Cola",
+          "price": 0
+        },
+        {
+          "id": "soda-diet-cola",
+          "name": "Diet Cola",
+          "price": 0
+        },
+        {
+          "id": "soda-lemonade",
+          "name": "Lemonade",
+          "price": 0
+        },
+        {
+          "id": "soda-lemon-lime",
+          "name": "Lemon-Lime",
+          "price": 0
+        },
+        {
+          "id": "soda-ginger-ale",
+          "name": "Ginger Ale",
+          "price": 0
+        }
+      ]
     }
   ],
   "offers": [
     {
       "id": "pizza-night",
-      "title": "Midweek Pizza Night",
+      "title": "Pizza Night",
       "description": "15% off any large pizza, Sunday through Thursday. Pickup only.",
-      "imageUrl": "/offers/pizza-night.jpg",
       "expiresAt": "2027-03-31T23:59:59.000Z",
       "code": "PIZZA15"
     },
@@ -983,7 +1020,6 @@
       "id": "chowder-lunch",
       "title": "Chowder Lunch Combo",
       "description": "A cup of homemade clam chowder and half a sandwich for $16, weekdays until 3 PM.",
-      "imageUrl": "/offers/chowder-lunch.jpg",
       "expiresAt": "2027-02-28T23:59:59.000Z",
       "code": "LUNCH16"
     },
@@ -991,7 +1027,6 @@
       "id": "sweet-finish",
       "title": "Sweet Finish",
       "description": "A free Cookie Skillet with any two entrees, Sunday through Thursday.",
-      "imageUrl": "/offers/sweet-finish.jpg",
       "expiresAt": "2027-04-30T23:59:59.000Z",
       "code": "SWEETSKILLET"
     }
@@ -1011,7 +1046,6 @@
         {
           "itemId": "lobster-roll",
           "name": "Lobster Roll",
-          "imageUrl": "/menu/lobster-roll.jpg",
           "quantity": 1,
           "basePrice": 2400,
           "unitPrice": 2400,
@@ -1021,7 +1055,6 @@
         {
           "itemId": "homemade-clam-chowder",
           "name": "Homemade Clam Chowder",
-          "imageUrl": "/menu/homemade-clam-chowder.jpg",
           "quantity": 1,
           "basePrice": 800,
           "unitPrice": 1050,
@@ -1037,7 +1070,6 @@
         {
           "itemId": "garlic-bread",
           "name": "Garlic Bread",
-          "imageUrl": "/menu/garlic-bread.jpg",
           "quantity": 1,
           "basePrice": 900,
           "unitPrice": 1100,
@@ -1065,7 +1097,6 @@
         {
           "itemId": "cheese-pizza",
           "name": "Cheese",
-          "imageUrl": "/menu/cheese-pizza.jpg",
           "quantity": 1,
           "basePrice": 1400,
           "unitPrice": 1400,
@@ -1081,7 +1112,6 @@
         {
           "itemId": "chicken-wings",
           "name": "Chicken Wings",
-          "imageUrl": "/menu/chicken-wings.jpg",
           "quantity": 1,
           "basePrice": 1500,
           "unitPrice": 1500,
@@ -1097,7 +1127,6 @@
         {
           "itemId": "caesar-salad",
           "name": "Caesar Salad",
-          "imageUrl": "/menu/caesar-salad.jpg",
           "quantity": 1,
           "basePrice": 1600,
           "unitPrice": 2400,

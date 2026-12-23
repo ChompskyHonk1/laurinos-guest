@@ -65,7 +65,7 @@ export function ConfirmDialog({
       {open && (
         <div className="p-6">
           {tone === 'danger' && (
-            <div className="mb-4 flex size-11 items-center justify-center rounded-full border border-burnt/45 bg-burnt/[0.07] text-burnt">
+            <div className="mb-4 flex size-11 items-center justify-center rounded-full border border-navy/45 bg-navy/[0.07] text-navy">
               <CircleAlert aria-hidden="true" className="size-5" strokeWidth={2.1} />
             </div>
           )}
@@ -97,7 +97,7 @@ export function ConfirmDialog({
               disabled={busy}
               className={
                 tone === 'danger'
-                  ? 'inline-flex min-h-13 w-full items-center justify-center gap-2 rounded-full border border-burnt bg-burnt px-6 text-[19px] font-black text-cream transition-[transform,filter] duration-150 hover:brightness-[0.96] active:scale-[0.985] disabled:opacity-60 disabled:active:scale-100'
+                  ? 'inline-flex min-h-13 w-full items-center justify-center gap-2 rounded-full border border-navy bg-navy px-6 text-[19px] font-black text-cream transition-[transform,filter] duration-150 hover:brightness-[0.96] active:scale-[0.985] disabled:opacity-60 disabled:active:scale-100'
                   : 'btn-primary w-full'
               }
             >

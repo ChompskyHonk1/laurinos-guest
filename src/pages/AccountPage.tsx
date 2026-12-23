@@ -25,7 +25,7 @@ import type { Order, Profile, ProfileUpdate, SignInInput } from '../lib/api';
 import { useToast } from '../context/ToastContext';
 import { useCart } from '../context/CartContext';
 import { formatMoney, formatOrderDate, pluralize } from '../lib/format';
-import { orderItemCount } from '../lib/menu';
+import { lineSummary, orderItemCount } from '../lib/menu';
 import { ORDER_STATUS_STEPS } from '../lib/site';
 import { PrimaryHeader } from '../components/PrimaryHeader';
 import { ConfirmDialog } from '../components/ConfirmDialog';
@@ -188,9 +188,9 @@ function SignInPanel({ onSignedIn }: { onSignedIn: (profile: Profile) => void })
             <p
               id="sign-in-error"
               role="alert"
-              className="mt-3 flex items-start gap-2 rounded-2xl border border-burnt/45 bg-burnt/[0.05] p-3 text-[13px] font-bold leading-relaxed text-navy"
+              className="mt-3 flex items-start gap-2 rounded-2xl border border-navy/45 bg-navy/[0.05] p-3 text-[13px] font-bold leading-relaxed text-navy"
             >
-              <CircleAlert aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-burnt" />
+              <CircleAlert aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-navy" />
               {error}
             </p>
           )}
@@ -241,9 +241,9 @@ function SignInPanel({ onSignedIn }: { onSignedIn: (profile: Profile) => void })
             <p
               id="sign-in-code-error"
               role="alert"
-              className="mt-3 flex items-start gap-2 rounded-2xl border border-burnt/45 bg-burnt/[0.05] p-3 text-[13px] font-bold leading-relaxed text-navy"
+              className="mt-3 flex items-start gap-2 rounded-2xl border border-navy/45 bg-navy/[0.05] p-3 text-[13px] font-bold leading-relaxed text-navy"
             >
-              <CircleAlert aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-burnt" />
+              <CircleAlert aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-navy" />
               {error}
             </p>
           )}
@@ -417,9 +417,9 @@ function ProfileForm({ profile, onSaved }: ProfileFormProps) {
       {error && (
         <p
           role="alert"
-          className="mt-4 flex items-start gap-2 rounded-2xl border border-burnt/45 bg-burnt/[0.05] p-3 text-[13px] font-bold leading-relaxed text-navy"
+          className="mt-4 flex items-start gap-2 rounded-2xl border border-navy/45 bg-navy/[0.05] p-3 text-[13px] font-bold leading-relaxed text-navy"
         >
-          <CircleAlert aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-burnt" />
+          <CircleAlert aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-navy" />
           {error}
         </p>
       )}
@@ -569,16 +569,12 @@ export function AccountPage() {
 
       <div className="px-5">
         <section className="brand-warm relative mx-[-0.25rem] mt-3 overflow-hidden rounded-[28px] border border-navy/10 p-5">
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute -right-8 -top-10 size-32 rounded-full bg-teal/20 blur-2xl"
-          />
           <div className="relative">
-          <p className="eyebrow text-teal">Account</p>
-          <h1 className="mt-1.5 font-display text-[32px] font-semibold leading-tight tracking-[-0.015em] text-ink">
+          <p className="eyebrow text-navy">Account</p>
+          <h1 className="mt-1.5 font-display text-[32px] font-semibold leading-tight tracking-[-0.015em] text-navy">
             {profile ? `Hi, ${profile.firstName}` : 'Your account'}
           </h1>
-          <p className="mt-2 max-w-[340px] text-[14px] leading-relaxed text-ink/75">
+          <p className="mt-2 max-w-[340px] text-[14px] leading-relaxed text-navy/75">
             {profile
               ? 'Keep your details fresh, check past orders, and manage your birthday treat.'
               : 'Sign in to see your order history and unlock your birthday reward.'}
@@ -589,9 +585,9 @@ export function AccountPage() {
         {error && (
           <div
             role="alert"
-            className="mt-6 flex items-start gap-3 rounded-[22px] border border-burnt/45 bg-burnt/[0.05] p-4"
+            className="mt-6 flex items-start gap-3 rounded-[22px] border border-navy/45 bg-navy/[0.05] p-4"
           >
-            <CircleAlert aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-burnt" />
+            <CircleAlert aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-navy" />
             <div className="min-w-0 flex-1">
               <p className="text-[14px] font-bold text-navy">We couldn&apos;t load your account.</p>
               <p className="mt-0.5 text-[13px] text-navy/85">{error}</p>
@@ -697,9 +693,9 @@ export function AccountPage() {
               {optInError && (
                 <p
                   role="alert"
-                  className="mt-3 flex items-start gap-2 rounded-2xl border border-burnt/45 bg-burnt/[0.05] p-3 text-[13px] font-bold leading-relaxed text-navy"
+                  className="mt-3 flex items-start gap-2 rounded-2xl border border-navy/45 bg-navy/[0.05] p-3 text-[13px] font-bold leading-relaxed text-navy"
                 >
-                  <CircleAlert aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-burnt" />
+                  <CircleAlert aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-navy" />
                   {optInError}
                 </p>
               )}
@@ -709,16 +705,16 @@ export function AccountPage() {
             <section aria-labelledby="order-history-heading" className="rise rise-2">
               <div className="mb-3.5 flex items-end justify-between gap-3">
                 <div>
-                  <p className="eyebrow text-coral">Order history</p>
+                  <p className="eyebrow text-navy">Order history</p>
                   <h2
                     id="order-history-heading"
-                    className="mt-0.5 font-display text-[24px] font-semibold leading-tight text-ink"
+                    className="mt-0.5 font-display text-[24px] font-semibold leading-tight text-navy"
                   >
                     Past orders
                   </h2>
                 </div>
                 {orders.length > 0 && (
-                  <span className="shrink-0 rounded-full bg-peach px-2.5 py-1 text-[11px] font-black text-coral">
+                  <span className="shrink-0 rounded-full bg-gold/20 px-2.5 py-1 text-[11px] font-black text-navy">
                     {orders.length} {pluralize(orders.length, 'order')}
                   </span>
                 )}
@@ -733,37 +729,37 @@ export function AccountPage() {
                       <li key={order.id}>
                         <Link
                           to={`/orders/${order.id}`}
-                          className="block rounded-[24px] border border-navy/10 bg-cream px-4 py-3.5 shadow-card transition-[border-color,transform] duration-150 hover:border-coral/35 active:scale-[0.995]"
+                          className="block rounded-[24px] border border-navy/10 bg-cream px-4 py-3.5 shadow-card transition-[border-color,transform] duration-150 hover:border-navy/35 active:scale-[0.995]"
                         >
                           <div className="flex items-start justify-between gap-3">
                             <div className="min-w-0">
                               <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                                <span className="font-display text-[17px] font-semibold text-ink">
+                                <span className="font-display text-[17px] font-semibold text-navy">
                                   {order.id}
                                 </span>
                                 <span
                                   className={[
                                     'rounded-full px-2 py-0.5 text-[10px] font-black uppercase tracking-[0.1em]',
                                     activeOrder
-                                      ? 'bg-sunshine text-ink'
-                                      : 'bg-seafoam text-teal',
+                                      ? 'bg-gold text-navy'
+                                      : 'bg-greige/30 text-navy',
                                   ].join(' ')}
                                 >
                                   {statusLabel(order.status)}
                                 </span>
                               </div>
-                              <p className="mt-1 text-[12px] font-bold text-ink/65">
+                              <p className="mt-1 text-[12px] font-bold text-navy/65">
                                 {formatOrderDate(order.createdAt)} · {count}{' '}
                                 {pluralize(count, 'item')}
                               </p>
                             </div>
                             <div className="flex shrink-0 items-center gap-1.5 pt-0.5">
-                              <span className="font-display text-[18px] font-semibold text-ink">
+                              <span className="font-display text-[18px] font-semibold text-navy">
                                 {formatMoney(order.total)}
                               </span>
                               <ChevronRight
                                 aria-hidden="true"
-                                className="size-4 text-ink/45"
+                                className="size-4 text-navy/45"
                                 strokeWidth={2.2}
                               />
                             </div>
@@ -775,18 +771,21 @@ export function AccountPage() {
                                 src={line.imageUrl}
                                 alt=""
                                 name={line.name}
-                                className="size-10 shrink-0 rounded-[11px] border border-ink/10"
+                                className="size-10 shrink-0 rounded-[11px] border border-navy/10"
                                 fallbackTextClassName="text-[7px]"
                               />
                             ))}
                             {order.items.length > 4 && (
-                              <span className="flex size-10 shrink-0 items-center justify-center rounded-[11px] bg-peach text-[11px] font-black text-coral">
+                              <span className="flex size-10 shrink-0 items-center justify-center rounded-[11px] bg-gold/20 text-[11px] font-black text-navy">
                                 +{order.items.length - 4}
                               </span>
                             )}
-                            <span className="ml-1 min-w-0 flex-1 truncate text-[11.5px] leading-snug text-ink/55">
+                            <span className="ml-1 min-w-0 flex-1 truncate text-[11.5px] leading-snug text-navy/55">
                               {order.items
-                                .map((line) => `${line.quantity}× ${line.name}`)
+                                .map((line) => {
+                                  const summary = lineSummary(line);
+                                  return `${line.quantity}× ${line.name}${summary ? ` (${summary})` : ''}`;
+                                })
                                 .join(' · ')}
                             </span>
                           </div>
@@ -797,10 +796,10 @@ export function AccountPage() {
                 </ul>
               ) : (
                 <div className="rounded-[24px] border border-navy/10 bg-cream p-5 text-center shadow-card">
-                  <p className="font-display text-[20px] font-semibold text-ink">
+                  <p className="font-display text-[20px] font-semibold text-navy">
                     No orders yet
                   </p>
-                  <p className="mt-1.5 text-[13px] leading-relaxed text-ink/70">
+                  <p className="mt-1.5 text-[13px] leading-relaxed text-navy/70">
                     Your first order is waiting on the menu.
                   </p>
                   <Link to="/menu" className="btn-outline mt-4 min-h-11 px-5 text-[13px]">
@@ -833,9 +832,9 @@ export function AccountPage() {
               {signOutError && (
                 <p
                   role="alert"
-                  className="mt-3 flex items-start gap-2 rounded-2xl border border-burnt/45 bg-burnt/[0.05] p-3 text-[13px] font-bold leading-relaxed text-navy"
+                  className="mt-3 flex items-start gap-2 rounded-2xl border border-navy/45 bg-navy/[0.05] p-3 text-[13px] font-bold leading-relaxed text-navy"
                 >
-                  <CircleAlert aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-burnt" />
+                  <CircleAlert aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-navy" />
                   {signOutError}
                 </p>
               )}
@@ -844,7 +843,7 @@ export function AccountPage() {
             {/* Delete account */}
             <section
               aria-labelledby="delete-account-heading"
-              className="rise rise-3 rounded-[24px] border border-burnt/35 bg-burnt/[0.035] p-5"
+              className="rise rise-3 rounded-[24px] border border-navy/35 bg-navy/[0.035] p-5"
             >
               <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-navy/85">
                 Privacy
@@ -862,9 +861,9 @@ export function AccountPage() {
               {deleteError && (
                 <p
                   role="alert"
-                  className="mt-3 flex items-start gap-2 rounded-2xl border border-burnt/45 bg-cream p-3 text-[13px] font-bold leading-relaxed text-navy"
+                  className="mt-3 flex items-start gap-2 rounded-2xl border border-navy/45 bg-cream p-3 text-[13px] font-bold leading-relaxed text-navy"
                 >
-                  <CircleAlert aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-burnt" />
+                  <CircleAlert aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-navy" />
                   {deleteError}
                 </p>
               )}
@@ -874,7 +873,7 @@ export function AccountPage() {
                   setDeleteError(null);
                   setConfirmOpen(true);
                 }}
-                className="mt-4 inline-flex min-h-13 w-full items-center justify-center gap-2 rounded-full border border-burnt bg-burnt px-5 text-[19px] font-black text-cream transition-[filter,transform] duration-150 hover:brightness-[0.96] active:scale-[0.985]"
+                className="mt-4 inline-flex min-h-13 w-full items-center justify-center gap-2 rounded-full border border-navy bg-navy px-5 text-[19px] font-black text-cream transition-[filter,transform] duration-150 hover:brightness-[0.96] active:scale-[0.985]"
               >
                 <Trash2 aria-hidden="true" className="size-4" strokeWidth={2.2} />
                 Delete my account

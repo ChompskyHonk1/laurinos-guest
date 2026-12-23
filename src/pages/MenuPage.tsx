@@ -42,11 +42,11 @@ function MenuCard({ item, groups, onQuickAdd }: MenuCardProps) {
           fallbackTextClassName="text-[14px]"
         />
         <div className="flex min-w-0 flex-1 flex-col py-0.5">
-          <h3 className="font-display text-[19px] font-semibold leading-snug text-ink">
+          <h3 className="font-display text-[19px] font-semibold leading-snug text-navy">
             {item.name}
           </h3>
           {item.description && (
-            <p className="mt-1 line-clamp-2 text-[13px] leading-relaxed text-ink/70">
+            <p className="mt-1 line-clamp-2 text-[13px] leading-relaxed text-navy/70">
               {item.description}
             </p>
           )}
@@ -58,12 +58,12 @@ function MenuCard({ item, groups, onQuickAdd }: MenuCardProps) {
                 Market price — call to order
               </span>
             ) : (
-              <span className="font-display text-[17px] font-semibold leading-none text-ink">
+              <span className="font-display text-[17px] font-semibold leading-none text-navy">
                 {priceLabel}
               </span>
             )}
             {!item.available && (
-              <span className="text-[11px] font-bold text-ink/60">Currently unavailable</span>
+              <span className="text-[11px] font-bold text-navy/60">Currently unavailable</span>
             )}
           </div>
         </div>
@@ -75,7 +75,7 @@ function MenuCard({ item, groups, onQuickAdd }: MenuCardProps) {
             to={`/menu/${item.id}`}
             state={{ fromMenu: true }}
             aria-label={`Choose options for ${item.name}`}
-            className="absolute right-3 bottom-3 z-10 flex size-10 items-center justify-center rounded-full border border-navy/15 bg-cream text-ink shadow-[0_8px_16px_-10px_rgba(23,49,63,0.5)] transition-[background-color,transform] duration-150 hover:bg-peach active:scale-95"
+            className="absolute right-3 bottom-3 z-10 flex size-10 items-center justify-center rounded-full border border-navy/15 bg-cream text-navy shadow-[0_8px_16px_-10px_rgba(58,86,102,0.5)] transition-[background-color,transform] duration-150 hover:bg-gold/15 active:scale-95"
           >
             <Plus aria-hidden="true" className="size-[18px]" strokeWidth={2.3} />
           </Link>
@@ -84,7 +84,7 @@ function MenuCard({ item, groups, onQuickAdd }: MenuCardProps) {
             type="button"
             onClick={() => onQuickAdd(item, groups)}
             aria-label={`Add ${item.name} to order`}
-            className={`absolute right-3 bottom-3 z-10 flex size-10 items-center justify-center rounded-full ${accent.solid} ${accent.onSolid} shadow-[0_8px_16px_-10px_rgba(23,49,63,0.7)] transition-[transform,filter] duration-150 hover:brightness-105 active:scale-95`}
+            className={`absolute right-3 bottom-3 z-10 flex size-10 items-center justify-center rounded-full ${accent.solid} ${accent.onSolid} shadow-[0_8px_16px_-10px_rgba(58,86,102,0.7)] transition-[transform,filter] duration-150 hover:brightness-105 active:scale-95`}
           >
             <Plus aria-hidden="true" className="size-[18px]" strokeWidth={2.5} />
           </button>
@@ -185,16 +185,12 @@ export function MenuPage() {
       <PrimaryHeader size="sm" />
 
       <section className="brand-warm relative mx-5 mt-3 overflow-hidden rounded-[28px] border border-navy/10 p-5">
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute -right-8 -top-10 size-32 rounded-full bg-sunshine/50 blur-2xl"
-        />
         <div className="relative">
-          <p className="eyebrow text-coral">Pickup menu</p>
-          <h1 className="mt-1.5 font-display text-[32px] font-semibold leading-tight tracking-[-0.015em] text-ink">
+          <p className="eyebrow text-navy">Pickup menu</p>
+          <h1 className="mt-1.5 font-display text-[32px] font-semibold leading-tight tracking-[-0.015em] text-navy">
             The Menu
           </h1>
-          <p className="mt-2 max-w-[340px] text-[14px] leading-relaxed text-ink/75">
+          <p className="mt-2 max-w-[340px] text-[14px] leading-relaxed text-navy/75">
             Cape Cod seafood, hand-tossed pizza, and tavern favorites. Tap a dish to make it yours.
           </p>
         </div>
@@ -227,7 +223,7 @@ export function MenuPage() {
                   className={[
                     'inline-flex min-h-10 shrink-0 items-center gap-2 rounded-full border px-4 text-[13px] font-bold transition-[background-color,color,transform] duration-150 active:scale-[0.97]',
                     active
-                      ? `${accent.solid} ${accent.onSolid} border-transparent shadow-[0_8px_16px_-10px_rgba(23,49,63,0.7)]`
+                      ? `${accent.solid} ${accent.onSolid} border-transparent shadow-[0_8px_16px_-10px_rgba(58,86,102,0.7)]`
                       : `${accent.soft} ${accent.text} ${accent.border} hover:brightness-[0.98]`,
                   ].join(' ')}
                 >
@@ -244,16 +240,16 @@ export function MenuPage() {
         {error && (
           <div
             role="alert"
-            className="flex items-start gap-3 rounded-[22px] border border-coral/40 bg-peach/70 p-4"
+            className="flex items-start gap-3 rounded-[22px] border border-navy/40 bg-gold/15 p-4"
           >
-            <CircleAlert aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-coral" />
+            <CircleAlert aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-navy" />
             <div className="min-w-0 flex-1">
-              <p className="text-[14px] font-bold text-ink">We couldn&apos;t load the menu.</p>
-              <p className="mt-0.5 text-[13px] text-ink/75">{error}</p>
+              <p className="text-[14px] font-bold text-navy">We couldn&apos;t load the menu.</p>
+              <p className="mt-0.5 text-[13px] text-navy/75">{error}</p>
               <button
                 type="button"
                 onClick={() => setReloadKey((value) => value + 1)}
-                className="btn-quiet mt-1 -ml-2 min-h-9 px-2 text-[13px] text-ink underline decoration-coral decoration-2 underline-offset-4"
+                className="btn-quiet mt-1 -ml-2 min-h-9 px-2 text-[13px] text-navy underline decoration-navy decoration-2 underline-offset-4"
               >
                 Try again
               </button>
@@ -293,7 +289,7 @@ export function MenuPage() {
                   aria-hidden="true"
                   className={`h-6 w-1.5 rounded-full ${categoryAccent(activeCategory.id).solid}`}
                 />
-                <h2 className="font-display text-[26px] font-semibold leading-tight text-ink">
+                <h2 className="font-display text-[26px] font-semibold leading-tight text-navy">
                   {activeCategory.name}
                 </h2>
               </div>
@@ -321,16 +317,19 @@ export function MenuPage() {
                 })}
               </div>
             ) : (
-              <p className="rounded-[22px] border border-navy/10 bg-cream p-5 text-center text-[14px] text-ink/70">
+              <p className="rounded-[22px] border border-navy/10 bg-cream p-5 text-center text-[14px] text-navy/70">
                 Nothing in this section right now. Try another category.
               </p>
             )}
 
-            <p className="mt-6 text-center text-[12px] leading-relaxed text-ink/60">
+            <p className="mt-5 text-center text-[11.5px] leading-relaxed text-navy/55">
+              Photos are for illustration. Our own are coming soon.
+            </p>
+            <p className="mt-3 text-center text-[12px] leading-relaxed text-navy/60">
               Market price items are ordered by phone at{' '}
               <a
                 href="tel:+15088966135"
-                className="font-bold text-ink underline decoration-coral decoration-2 underline-offset-4"
+                className="font-bold text-navy underline decoration-navy decoration-2 underline-offset-4"
               >
                 (508) 896-6135
               </a>

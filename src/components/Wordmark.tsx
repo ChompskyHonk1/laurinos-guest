@@ -31,10 +31,10 @@ export function Wordmark({ size = 'md', asLink = true }: WordmarkProps) {
   const classes = SIZE_CLASSES[size];
   const content = (
     <span className="inline-flex select-none flex-col items-center">
-      <span className={`font-wordmark text-ink ${classes.script}`}>Laurino&apos;s</span>
+      <span className={`font-wordmark text-navy ${classes.script}`}>Laurino&apos;s</span>
       <span
         aria-hidden="true"
-        className={`font-sans font-bold uppercase text-coral after:content-['TAVERN'] ${classes.tavern}`}
+        className={`font-sans font-bold uppercase text-navy after:content-['TAVERN'] ${classes.tavern}`}
       />
       <span className="sr-only">Tavern</span>
     </span>

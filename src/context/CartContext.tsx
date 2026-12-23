@@ -10,6 +10,14 @@ import {
 import type { Cart, Item, ModifierGroup, Order, OrderLine, SelectedModifier } from '../lib/api';
 import { MAX_QUANTITY } from '../lib/api';
 import { toCartRequest } from '../lib/menu';
+import { PIZZA_EXTRA_CHEESE_CENTS, PIZZA_GLUTEN_FREE_CENTS } from '../config/pizza';
+import {
+  computePizzaExtras,
+  findPizzaSizeModifier,
+  isPizzaSelection,
+  normalizePizzaPlacements,
+  type PizzaSelection,
+} from '../lib/pizza';
 
 export interface CartLine extends OrderLine {
   /** Client-only key used for editing the line in the cart. */
@@ -22,6 +30,7 @@ export interface AddToCartInput {
   selectedModifierIds: string[];
   quantity: number;
   specialInstructions: string;
+  pizza?: PizzaSelection;
 }
 
 interface CartContextValue {
@@ -40,8 +49,22 @@ const CART_STORAGE_KEY = 'laurinos.cart.v1';
 
 const CartContext = createContext<CartContextValue | null>(null);
 
-function makeLineId(itemId: string, modifierIds: string[], specialInstructions: string): string {
-  return `${itemId}|${modifierIds.join(',')}|${specialInstructions.trim().toLowerCase()}`;
+function pizzaKey(pizza: PizzaSelection | undefined): string {
+  if (!pizza) return '';
+  const placements = Object.entries(pizza.placements)
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([id, placement]) => `${id}:${placement}`)
+    .join(',');
+  return `|${pizza.size}|${placements}|${pizza.extraCheese ? 'cheese' : ''}|${pizza.glutenFree ? 'gf' : ''}`;
+}
+
+function makeLineId(
+  itemId: string,
+  modifierIds: string[],
+  specialInstructions: string,
+  pizza?: PizzaSelection,
+): string {
+  return `${itemId}|${modifierIds.join(',')}|${specialInstructions.trim().toLowerCase()}${pizzaKey(pizza)}`;
 }
 
 function makeLineIdFromLine(line: OrderLine): string {
@@ -49,6 +72,7 @@ function makeLineIdFromLine(line: OrderLine): string {
     line.itemId,
     line.modifiers.map((modifier) => modifier.id),
     line.specialInstructions ?? '',
+    line.pizza,
   );
 }
 
@@ -79,7 +103,8 @@ function isCartLine(value: unknown): value is CartLine {
     typeof candidate.lineTotal === 'number' &&
     Array.isArray(candidate.modifiers) &&
     candidate.modifiers.every(isSelectedModifier) &&
-    (candidate.specialInstructions === undefined || typeof candidate.specialInstructions === 'string')
+    (candidate.specialInstructions === undefined || typeof candidate.specialInstructions === 'string') &&
+    (candidate.pizza === undefined || isPizzaSelection(candidate.pizza))
   );
 }
 
@@ -126,26 +151,61 @@ export function CartProvider({ children }: { children: ReactNode }) {
   }, [lines]);
 
   const addItem = useCallback((input: AddToCartInput) => {
-    const { item, modifierGroups, selectedModifierIds, quantity, specialInstructions } = input;
+    const { item, modifierGroups, selectedModifierIds, quantity, specialInstructions, pizza } = input;
     if (item.price === null) return;
 
     const selected = new Set(selectedModifierIds);
-    const modifiers: SelectedModifier[] = [];
-    for (const group of modifierGroups) {
-      for (const modifier of group.modifiers) {
-        if (selected.has(modifier.id)) {
-          modifiers.push({ id: modifier.id, name: modifier.name, price: modifier.price });
-        }
-      }
-    }
-
     const safeQuantity = Math.max(1, Math.min(MAX_QUANTITY, Math.round(quantity)));
     const trimmedInstructions = specialInstructions.trim().slice(0, 240);
-    const unitPrice = item.price + modifiers.reduce((sum, modifier) => sum + modifier.price, 0);
+
+    let modifiers: SelectedModifier[] = [];
+    let unitPrice = item.price;
+    let normalizedPizza: PizzaSelection | undefined;
+
+    if (pizza) {
+      const sizeModifier = findPizzaSizeModifier(modifierGroups, pizza.size);
+      normalizedPizza = {
+        size: pizza.size,
+        placements: normalizePizzaPlacements(pizza.placements),
+        extraCheese: pizza.extraCheese,
+        glutenFree: pizza.glutenFree,
+      };
+      if (sizeModifier) {
+        modifiers.push({ id: sizeModifier.id, name: sizeModifier.name, price: sizeModifier.price });
+      }
+      if (normalizedPizza.extraCheese) {
+        modifiers.push({
+          id: 'pizza-extra-cheese',
+          name: 'Extra Cheese',
+          price: PIZZA_EXTRA_CHEESE_CENTS[normalizedPizza.size],
+        });
+      }
+      if (normalizedPizza.glutenFree) {
+        modifiers.push({
+          id: 'pizza-gluten-free',
+          name: 'Gluten-Free',
+          price: PIZZA_GLUTEN_FREE_CENTS,
+        });
+      }
+      const extras = computePizzaExtras(normalizedPizza, item.pizza?.includedToppings ?? []);
+      unitPrice =
+        item.price + (sizeModifier?.price ?? 0) + extras.total;
+    } else {
+      for (const group of modifierGroups) {
+        for (const modifier of group.modifiers) {
+          if (selected.has(modifier.id)) {
+            modifiers.push({ id: modifier.id, name: modifier.name, price: modifier.price });
+          }
+        }
+      }
+      unitPrice = item.price + modifiers.reduce((sum, modifier) => sum + modifier.price, 0);
+    }
+
     const lineId = makeLineId(
       item.id,
       modifiers.map((modifier) => modifier.id),
       trimmedInstructions,
+      normalizedPizza,
     );
 
     const incoming: CartLine = {
@@ -159,6 +219,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
       lineTotal: unitPrice * safeQuantity,
       modifiers,
       ...(trimmedInstructions ? { specialInstructions: trimmedInstructions } : {}),
+      ...(normalizedPizza ? { pizza: normalizedPizza } : {}),
     };
 
     setLines((current) => appendOrMerge(current, incoming));

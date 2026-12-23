@@ -43,24 +43,24 @@ export function BackHeader({
           type="button"
           onClick={handleBack}
           aria-label={backLabel}
-          className="flex size-10 shrink-0 items-center justify-center rounded-full border border-navy/15 bg-cream text-ink transition-colors hover:bg-peach active:scale-95"
+          className="flex size-10 shrink-0 items-center justify-center rounded-full border border-navy/15 bg-cream text-navy transition-colors hover:bg-gold/15 active:scale-95"
         >
           <ArrowLeft aria-hidden="true" className="size-[18px]" strokeWidth={2.2} />
         </button>
         <div className="min-w-0 flex-1 py-2">
           {eyebrow && (
-            <p className="truncate text-[10px] font-black uppercase tracking-[0.2em] text-coral">
+            <p className="truncate text-[10px] font-black uppercase tracking-[0.2em] text-navy">
               {eyebrow}
             </p>
           )}
-          <h1 className="truncate font-display text-[21px] font-semibold leading-tight text-ink">
+          <h1 className="truncate font-display text-[21px] font-semibold leading-tight text-navy">
             {title}
           </h1>
         </div>
         {right}
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-[-1px] h-[2px] bg-gradient-to-r from-coral via-sun to-teal opacity-55"
+          className="pointer-events-none absolute inset-x-0 bottom-[-1px] h-[2px] bg-gold opacity-55"
         />
       </div>
     </header>

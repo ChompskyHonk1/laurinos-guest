@@ -41,14 +41,14 @@ export function MenuImage({
     <div className={`relative overflow-hidden bg-gold/15 ${className}`}>
       {showFallback ? (
         <div
-          className="flex h-full w-full flex-col items-center justify-center gap-1.5 bg-gradient-to-br from-peach via-cream to-seafoam px-3 text-center"
+          className="flex h-full w-full flex-col items-center justify-center gap-1.5 bg-cream px-3 text-center"
           {...fallbackLabelProps}
         >
-          <span aria-hidden="true" className="block h-0.5 w-5 rounded-full bg-coral/60" />
-          <span className={`font-display font-semibold leading-tight text-ink ${fallbackTextClassName}`}>
+          <span aria-hidden="true" className="block h-0.5 w-5 rounded-full bg-navy/60" />
+          <span className={`font-display font-semibold leading-tight text-navy ${fallbackTextClassName}`}>
             {name}
           </span>
-          <span aria-hidden="true" className="block h-0.5 w-5 rounded-full bg-teal/60" />
+          <span aria-hidden="true" className="block h-0.5 w-5 rounded-full bg-navy/60" />
         </div>
       ) : (
         <img

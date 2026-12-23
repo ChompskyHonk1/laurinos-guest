@@ -1,4 +1,25 @@
 import seedJson from '../data/seed.json';
+import { menuPhoto, offerPhoto } from '../data/photos';
+import { TAX_RATE } from '../config/tax';
+import {
+  PIZZA_EXTRA_CHEESE_CENTS,
+  PIZZA_GLUTEN_FREE_CENTS,
+  PIZZA_TOPPING_NAMES,
+  PIZZA_TOPPINGS,
+} from '../config/pizza';
+import { evaluateBirthdayDessertDiscount, evaluatePromo } from './promos';
+import { validatePickupTime } from './pickup';
+import { getZonedParts } from './time';
+import {
+  computePizzaExtras,
+  findPizzaSizeModifier,
+  isPizzaSelection,
+  pizzaPlacementIssue,
+  type PizzaPlacement,
+  type PizzaSelection,
+} from './pizza';
+
+export { TAX_RATE } from '../config/tax';
 
 /* -------------------------------------------------------------------------- */
 /*  Domain types — shaped to mirror Clover so this file can be swapped later.  */
@@ -25,6 +46,11 @@ export interface ModifierGroup {
   modifiers: Modifier[];
 }
 
+export interface PizzaItemConfig {
+  /** Toppings that come on a specialty pizza by default (no extra charge). */
+  includedToppings: string[];
+}
+
 export interface Item {
   id: string;
   categoryId: string;
@@ -35,6 +61,8 @@ export interface Item {
   imageUrl: string;
   available: boolean;
   modifierGroupIds: string[];
+  /** Present on pizzas; included toppings can be removed without a refund. */
+  pizza?: PizzaItemConfig;
 }
 
 export type OrderStatus = 'received' | 'in_kitchen' | 'ready' | 'picked_up';
@@ -57,12 +85,20 @@ export interface OrderLine {
   lineTotal: number;
   modifiers: SelectedModifier[];
   specialInstructions?: string;
+  /** Pizza builder selections (size, per-half toppings, extras). */
+  pizza?: PizzaSelection;
 }
 
 export interface Order {
   id: string;
   items: OrderLine[];
   subtotal: number;
+  /** Total discount (promo + birthday) in cents; absent on legacy orders. */
+  discount?: number;
+  promoCode?: string;
+  promoDiscount?: number;
+  birthdayDiscount?: number;
+  discountLabel?: string;
   tax: number;
   tip: number;
   total: number;
@@ -93,6 +129,22 @@ export interface Profile {
   marketingOptIn: boolean;
 }
 
+/**
+ * Account-bound birthday reward state. The opaque `rewardId` is issued by the
+ * account layer (never derived from the birthday) and redeemed once per year.
+ */
+export interface BirthdayReward {
+  /** Opaque, account-bound token. Backend must issue and verify this. */
+  rewardId: string;
+  year: number;
+  /** True only during the guest's birthday month and before redemption. */
+  active: boolean;
+  redeemed: boolean;
+  redeemedAt: string | null;
+  birthday: string;
+  monthName: string;
+}
+
 /* ----------------------------- Function payloads ---------------------------- */
 
 export interface MenuResponse {
@@ -113,6 +165,7 @@ export interface CartItemRequest {
   quantity: number;
   modifierIds: string[];
   specialInstructions?: string;
+  pizza?: PizzaSelection;
 }
 
 export interface Cart {
@@ -122,10 +175,17 @@ export interface Cart {
 export interface OrderQuote {
   lines: OrderLine[];
   subtotal: number;
+  /** Combined discount (promo + birthday) applied before tax. */
+  discount: number;
+  promoCode?: string;
+  promoDiscount: number;
+  birthdayRewardId?: string;
+  birthdayDiscount: number;
+  discountLabel?: string;
   tax: number;
   tip: number;
   total: number;
-  /** 0.0625 for the 6.25% Massachusetts meals tax. */
+  /** Configured rate, e.g. 0.0625 for the Massachusetts meals tax. */
   taxRate: number;
 }
 
@@ -144,6 +204,8 @@ export type ApiErrorCode =
   | 'item_unavailable'
   | 'invalid_pickup_time'
   | 'payment_required'
+  | 'invalid_promo'
+  | 'invalid_reward'
   | 'unauthorized'
   | 'not_found';
 
@@ -161,7 +223,6 @@ export class ApiError extends Error {
 /*  Mock implementation details                                               */
 /* -------------------------------------------------------------------------- */
 
-export const TAX_RATE = 0.0625;
 export const MAX_SPECIAL_INSTRUCTIONS = 240;
 export const MAX_QUANTITY = 20;
 
@@ -179,6 +240,7 @@ const STORAGE_KEYS = {
   orders: 'laurinos.orders.v1',
   session: 'laurinos.session.v1',
   liveOrders: 'laurinos.live-orders.v1',
+  birthdayRewards: 'laurinos.birthday-rewards.v1',
 } as const;
 
 interface SeedData {
@@ -263,6 +325,14 @@ function writeLiveOrderIds(ids: string[]): void {
   writeStorage(STORAGE_KEYS.liveOrders, ids);
 }
 
+function itemImage(item: Item): string {
+  return menuPhoto(item.id) || item.imageUrl || '';
+}
+
+function withItemPhoto(item: Item): Item {
+  return { ...item, imageUrl: itemImage(item) };
+}
+
 function mockLiveStatus(createdAt: string): OrderStatus {
   const elapsed = Date.now() - new Date(createdAt).getTime();
   for (const step of LIVE_STATUS_STEPS) {
@@ -278,7 +348,14 @@ function mockLiveStatus(createdAt: string): OrderStatus {
  */
 function loadOrders(advanceLive: boolean): Order[] {
   const stored = readStorage<Order[] | null>(STORAGE_KEYS.orders, null);
-  const orders = stored ?? clone(seed.orders);
+  const seedOrders = clone(seed.orders).map((order) => ({
+    ...order,
+    items: order.items.map((line) => ({
+      ...line,
+      imageUrl: menuPhoto(line.itemId) || line.imageUrl || '',
+    })),
+  }));
+  const orders = stored ?? seedOrders;
   if (!advanceLive) return orders;
 
   const liveIds = readLiveOrderIds();
@@ -348,7 +425,158 @@ function assertValidBirthday(birthday: string): void {
   }
 }
 
-function quoteCartSync(cart: Cart, tip = 0): OrderQuote {
+/* --------------------------- Birthday reward mock -------------------------- */
+
+interface StoredBirthdayReward {
+  rewardId: string;
+  year: number;
+  redeemedAt: string | null;
+}
+
+type BirthdayRewardStore = Record<string, StoredBirthdayReward>;
+
+function readBirthdayRewards(): BirthdayRewardStore {
+  return readStorage<BirthdayRewardStore>(STORAGE_KEYS.birthdayRewards, {});
+}
+
+function writeBirthdayRewards(store: BirthdayRewardStore): void {
+  writeStorage(STORAGE_KEYS.birthdayRewards, store);
+}
+
+function rewardStorageKey(profileId: string, year: number): string {
+  return `${profileId}:${year}`;
+}
+
+/** Opaque, non-guessable reward ID. Backend should issue equivalent random ID. */
+function makeOpaqueRewardId(): string {
+  const bytes = new Uint8Array(16);
+  if (typeof crypto !== 'undefined' && typeof crypto.getRandomValues === 'function') {
+    crypto.getRandomValues(bytes);
+  } else {
+    for (let index = 0; index < bytes.length; index += 1) {
+      bytes[index] = Math.floor(Math.random() * 256);
+    }
+  }
+  return Array.from(bytes, (byte) => byte.toString(16).padStart(2, '0')).join('');
+}
+
+function currentYearNY(now = new Date()): number {
+  return getZonedParts(now).year;
+}
+
+function birthdayMonthActive(profile: Profile, now = new Date()): boolean {
+  if (!profile.birthday) return false;
+  const [, month] = profile.birthday.split('-').map(Number);
+  return month === getZonedParts(now).month;
+}
+
+function ensureBirthdayRewardRecord(
+  profile: Profile,
+  now = new Date(),
+): StoredBirthdayReward | null {
+  if (!profile.birthday) return null;
+  const year = currentYearNY(now);
+  const key = rewardStorageKey(profile.id, year);
+  const store = readBirthdayRewards();
+  const existing = store[key];
+  if (existing) return existing;
+  const created: StoredBirthdayReward = {
+    rewardId: makeOpaqueRewardId(),
+    year,
+    redeemedAt: null,
+  };
+  store[key] = created;
+  writeBirthdayRewards(store);
+  return created;
+}
+
+interface ValidatedReward {
+  profile: Profile;
+  key: string;
+  record: StoredBirthdayReward;
+}
+
+/**
+ * Validates an opaque birthday reward token against the signed-in account.
+ * The real backend must verify the session, account, month, and annual usage.
+ */
+function validateBirthdayReward(rewardId: string, now: Date): ValidatedReward {
+  if (!isSignedIn()) {
+    throw new ApiError('invalid_reward', 'Sign in to use your birthday reward.');
+  }
+  const profile = getStoredProfile() ?? seed.profile;
+  if (!profile.birthday) {
+    throw new ApiError('invalid_reward', 'Add your birthday to your account first.');
+  }
+  if (!birthdayMonthActive(profile, now)) {
+    throw new ApiError(
+      'invalid_reward',
+      'Your birthday reward is available during your birthday month.',
+    );
+  }
+  const record = ensureBirthdayRewardRecord(profile, now);
+  if (!record || record.rewardId !== rewardId) {
+    throw new ApiError('invalid_reward', "That birthday reward isn't available for this account.");
+  }
+  if (record.redeemedAt) {
+    throw new ApiError('invalid_reward', 'Your birthday reward has already been used this year.');
+  }
+  const year = currentYearNY(now);
+  return { profile, key: rewardStorageKey(profile.id, year), record };
+}
+
+function redeemBirthdayReward(rewardId: string, now: Date): void {
+  const validated = validateBirthdayReward(rewardId, now);
+  const store = readBirthdayRewards();
+  const existing = store[validated.key] ?? validated.record;
+  store[validated.key] = { ...existing, redeemedAt: now.toISOString() };
+  writeBirthdayRewards(store);
+}
+
+/* --------------------------------- Pricing --------------------------------- */
+
+interface QuoteExtras {
+  promoCode?: string;
+  birthdayRewardId?: string;
+  now?: Date;
+}
+
+function parsePizzaRequest(
+  raw: unknown,
+  item: Item,
+): PizzaSelection | null {
+  if (raw === undefined || raw === null) return null;
+  if (!isPizzaSelection(raw)) {
+    throw new ApiError('invalid_modifiers', `${item.name}: pizza selections could not be read.`);
+  }
+  if (!item.pizza && item.categoryId !== 'pizzas') {
+    throw new ApiError('invalid_modifiers', `${item.name} is not a build-your-own pizza.`);
+  }
+  if (!raw.placements || typeof raw.placements !== 'object') {
+    throw new ApiError('invalid_modifiers', `${item.name}: choose your toppings again.`);
+  }
+  const placements: Record<string, PizzaPlacement> = {};
+  for (const [toppingId, placement] of Object.entries(raw.placements as Record<string, unknown>)) {
+    if (!(toppingId in PIZZA_TOPPING_NAMES)) {
+      throw new ApiError('invalid_modifiers', `${item.name}: one of your toppings is unavailable.`);
+    }
+    if (placement !== 'whole' && placement !== 'left' && placement !== 'right') {
+      throw new ApiError('invalid_modifiers', `${item.name}: invalid topping placement.`);
+    }
+    placements[toppingId] = placement;
+  }
+  const selection: PizzaSelection = {
+    size: raw.size,
+    placements,
+    extraCheese: Boolean(raw.extraCheese),
+    glutenFree: Boolean(raw.glutenFree),
+  };
+  const issue = pizzaPlacementIssue(selection.placements);
+  if (issue) throw new ApiError('invalid_modifiers', `${item.name}: ${issue}`);
+  return selection;
+}
+
+function quoteCartSync(cart: Cart, tip = 0, extras: QuoteExtras = {}): OrderQuote {
   if (!cart || !Array.isArray(cart.items)) {
     throw new ApiError('invalid_cart', 'Your order could not be read. Please start again.');
   }
@@ -356,10 +584,21 @@ function quoteCartSync(cart: Cart, tip = 0): OrderQuote {
     throw new ApiError('invalid_input', 'Tip must be zero or more.');
   }
   const tipCents = Math.round(tip);
+  const now = extras.now ?? new Date();
 
-  if (cart.items.length === 0) {
-    return { lines: [], subtotal: 0, tax: 0, tip: 0, total: 0, taxRate: TAX_RATE };
-  }
+  const emptyQuote = (): OrderQuote => ({
+    lines: [],
+    subtotal: 0,
+    discount: 0,
+    promoDiscount: 0,
+    birthdayDiscount: 0,
+    tax: 0,
+    tip: 0,
+    total: 0,
+    taxRate: TAX_RATE,
+  });
+
+  if (cart.items.length === 0) return emptyQuote();
 
   const lines: OrderLine[] = cart.items.map((line) => {
     if (!line || typeof line.itemId !== 'string') {
@@ -380,16 +619,83 @@ function quoteCartSync(cart: Cart, tip = 0): OrderQuote {
       throw new ApiError('item_unavailable', `${item.name} is market price — call to order.`);
     }
 
+    const specialInstructions =
+      typeof line.specialInstructions === 'string' ? line.specialInstructions.trim() : '';
+    if (specialInstructions.length > MAX_SPECIAL_INSTRUCTIONS) {
+      throw new ApiError(
+        'invalid_cart',
+        `Special instructions for ${item.name} are limited to ${MAX_SPECIAL_INSTRUCTIONS} characters.`,
+      );
+    }
+
     const modifierIds = Array.isArray(line.modifierIds) ? line.modifierIds : [];
     const selectedIds = new Set(modifierIds);
     if (selectedIds.size !== modifierIds.length) {
       throw new ApiError('invalid_modifiers', `${item.name}: each option can only be selected once.`);
     }
 
+    const itemGroups = item.modifierGroupIds
+      .map((groupId) => modifierGroupsById.get(groupId))
+      .filter((group): group is ModifierGroup => Boolean(group));
+
+    const pizzaSelection = parsePizzaRequest(line.pizza, item);
+
+    let modifiers: SelectedModifier[] = [];
+    let unitPrice = item.price;
+
+    if (pizzaSelection) {
+      const sizeModifier = findPizzaSizeModifier(itemGroups, pizzaSelection.size);
+      if (!sizeModifier) {
+        throw new ApiError('invalid_modifiers', `${item.name}: size is not available.`);
+      }
+      if (selectedIds.size > 0) {
+        for (const modifierId of selectedIds) {
+          if (modifierId !== sizeModifier.id) {
+            throw new ApiError(
+              'invalid_modifiers',
+              `${item.name}: one of your selections is no longer available. Please choose again.`,
+            );
+          }
+        }
+      }
+      const included = item.pizza?.includedToppings ?? [];
+      const pizzaExtras = computePizzaExtras(pizzaSelection, included);
+      modifiers = [
+        { id: sizeModifier.id, name: sizeModifier.name, price: sizeModifier.price },
+      ];
+      if (pizzaSelection.extraCheese) {
+        modifiers.push({
+          id: 'pizza-extra-cheese',
+          name: 'Extra Cheese',
+          price: PIZZA_EXTRA_CHEESE_CENTS[pizzaSelection.size],
+        });
+      }
+      if (pizzaSelection.glutenFree) {
+        modifiers.push({
+          id: 'pizza-gluten-free',
+          name: 'Gluten-Free',
+          price: PIZZA_GLUTEN_FREE_CENTS,
+        });
+      }
+      unitPrice = item.price + sizeModifier.price + pizzaExtras.total;
+      const orderLine: OrderLine = {
+        itemId: item.id,
+        name: item.name,
+        imageUrl: itemImage(item),
+        quantity: line.quantity,
+        basePrice: item.price,
+        unitPrice,
+        lineTotal: unitPrice * line.quantity,
+        modifiers,
+        pizza: pizzaSelection,
+      };
+      if (specialInstructions) orderLine.specialInstructions = specialInstructions;
+      return orderLine;
+    }
+
+    // Non-pizza / legacy modifier path.
     const validModifierIds = new Set<string>();
-    for (const groupId of item.modifierGroupIds) {
-      const group = modifierGroupsById.get(groupId);
-      if (!group) continue;
+    for (const group of itemGroups) {
       for (const modifier of group.modifiers) validModifierIds.add(modifier.id);
     }
     for (const modifierId of selectedIds) {
@@ -401,10 +707,7 @@ function quoteCartSync(cart: Cart, tip = 0): OrderQuote {
       }
     }
 
-    const modifiers: SelectedModifier[] = [];
-    for (const groupId of item.modifierGroupIds) {
-      const group = modifierGroupsById.get(groupId);
-      if (!group) continue;
+    for (const group of itemGroups) {
       const chosen = group.modifiers.filter((modifier) => selectedIds.has(modifier.id));
       if (chosen.length < group.minRequired) {
         throw new ApiError(
@@ -423,20 +726,11 @@ function quoteCartSync(cart: Cart, tip = 0): OrderQuote {
       }
     }
 
-    const specialInstructions =
-      typeof line.specialInstructions === 'string' ? line.specialInstructions.trim() : '';
-    if (specialInstructions.length > MAX_SPECIAL_INSTRUCTIONS) {
-      throw new ApiError(
-        'invalid_cart',
-        `Special instructions for ${item.name} are limited to ${MAX_SPECIAL_INSTRUCTIONS} characters.`,
-      );
-    }
-
-    const unitPrice = item.price + modifiers.reduce((sum, modifier) => sum + modifier.price, 0);
+    unitPrice = item.price + modifiers.reduce((sum, modifier) => sum + modifier.price, 0);
     const orderLine: OrderLine = {
       itemId: item.id,
       name: item.name,
-      imageUrl: item.imageUrl,
+      imageUrl: itemImage(item),
       quantity: line.quantity,
       basePrice: item.price,
       unitPrice,
@@ -448,9 +742,55 @@ function quoteCartSync(cart: Cart, tip = 0): OrderQuote {
   });
 
   const subtotal = lines.reduce((sum, line) => sum + line.lineTotal, 0);
-  const tax = Math.round(subtotal * TAX_RATE);
-  const total = subtotal + tax + tipCents;
-  return { lines, subtotal, tax, tip: tipCents, total, taxRate: TAX_RATE };
+  const promoContext = {
+    getItem: (itemId: string) => itemsById.get(itemId),
+  };
+
+  let promoCode: string | undefined;
+  let promoDiscount = 0;
+  let promoLabel: string | undefined;
+  const rawPromoCode = extras.promoCode?.trim();
+  if (rawPromoCode) {
+    const promo = evaluatePromo(rawPromoCode, lines, promoContext, now);
+    if (!promo.ok) throw new ApiError('invalid_promo', promo.message);
+    promoCode = promo.code;
+    promoDiscount = Math.min(promo.discount, subtotal);
+    promoLabel = promo.label;
+  }
+
+  let birthdayRewardId: string | undefined;
+  let birthdayDiscount = 0;
+  let birthdayLabel: string | undefined;
+  if (extras.birthdayRewardId) {
+    validateBirthdayReward(extras.birthdayRewardId, now);
+    const reward = evaluateBirthdayDessertDiscount(lines, promoContext);
+    if (!reward.ok) throw new ApiError('invalid_reward', reward.message);
+    birthdayRewardId = extras.birthdayRewardId;
+    birthdayDiscount = Math.min(reward.discount, Math.max(0, subtotal - promoDiscount));
+    birthdayLabel = reward.label;
+  }
+
+  const discount = promoDiscount + birthdayDiscount;
+  const discountLabel = [promoLabel, birthdayLabel].filter(Boolean).join(' + ') || undefined;
+  const taxable = Math.max(0, subtotal - discount);
+  const tax = Math.round(taxable * TAX_RATE);
+  const total = taxable + tax + tipCents;
+
+  const quote: OrderQuote = {
+    lines,
+    subtotal,
+    discount,
+    promoDiscount,
+    birthdayDiscount,
+    tax,
+    tip: tipCents,
+    total,
+    taxRate: TAX_RATE,
+  };
+  if (promoCode) quote.promoCode = promoCode;
+  if (birthdayRewardId) quote.birthdayRewardId = birthdayRewardId;
+  if (discountLabel) quote.discountLabel = discountLabel;
+  return quote;
 }
 
 /* -------------------------------------------------------------------------- */
@@ -470,7 +810,7 @@ export async function getMenu(): Promise<MenuResponse> {
   });
   return {
     categories: clone([...seed.categories].sort((a, b) => a.sortOrder - b.sortOrder)),
-    items: clone(items),
+    items: clone(items.map(withItemPhoto)),
     modifierGroups: clone(seed.modifierGroups),
   };
 }
@@ -490,7 +830,7 @@ export async function getItem(id: string): Promise<ItemDetail> {
     .map((groupId) => modifierGroupsById.get(groupId))
     .filter((group): group is ModifierGroup => Boolean(group));
   return {
-    item: clone(item),
+    item: clone(withItemPhoto(item)),
     category: clone(category),
     modifierGroups: clone(modifierGroups),
   };
@@ -499,7 +839,11 @@ export async function getItem(id: string): Promise<ItemDetail> {
 /** Current offers, soonest expiry first. */
 export async function getOffers(): Promise<Offer[]> {
   await wait(90);
-  return clone([...seed.offers].sort((a, b) => a.expiresAt.localeCompare(b.expiresAt)));
+  return clone(
+    [...seed.offers]
+      .map((offer) => ({ ...offer, imageUrl: offerPhoto(offer.id) || offer.imageUrl || '' }))
+      .sort((a, b) => a.expiresAt.localeCompare(b.expiresAt)),
+  );
 }
 
 /** Signed-in guest profile, or `null` when signed out / after account deletion. */
@@ -507,6 +851,35 @@ export async function getProfile(): Promise<Profile | null> {
   await wait(90);
   if (!isSignedIn()) return null;
   return clone(getStoredProfile() ?? seed.profile);
+}
+
+/**
+ * Returns the signed-in account's birthday reward state, issuing the opaque
+ * account-bound reward token for the current year on first read.
+ * Backend: issue/redeem reward server-side and enforce one redemption per
+ * calendar year per account (never derive a code from the birthday).
+ */
+export async function getBirthdayReward(now = new Date()): Promise<BirthdayReward | null> {
+  await wait(80);
+  if (!isSignedIn()) return null;
+  const profile = getStoredProfile() ?? seed.profile;
+  if (!profile.birthday) return null;
+  const record = ensureBirthdayRewardRecord(profile, now);
+  if (!record) return null;
+  const [, month] = profile.birthday.split('-').map(Number);
+  const monthName = new Intl.DateTimeFormat('en-US', { month: 'long' }).format(
+    new Date(2000, month - 1, 1),
+  );
+  const active = birthdayMonthActive(profile, now) && !record.redeemedAt;
+  return {
+    rewardId: record.rewardId,
+    year: record.year,
+    active,
+    redeemed: Boolean(record.redeemedAt),
+    redeemedAt: record.redeemedAt,
+    birthday: profile.birthday,
+    monthName,
+  };
 }
 
 /** Patch the signed-in guest's profile. Returns the saved profile. */
@@ -568,44 +941,52 @@ export async function getOrder(id: string): Promise<Order> {
 
 /**
  * Recalculates an order from menu data: validates items, availability,
- * modifier minimums/maximums, then returns lines plus subtotal, 6.25% tax,
- * tip, and total (all cents). `tip` is in cents and optional.
+ * modifiers/pizza selections, promo rules, and birthday reward eligibility,
+ * then returns lines plus subtotal, discount, tax, tip, and total (all cents).
+ * `tip` is in cents. Discount is applied before tax.
  */
-export async function quoteOrder(cart: Cart, tip = 0): Promise<OrderQuote> {
+export async function quoteOrder(
+  cart: Cart,
+  tip = 0,
+  promoCode?: string,
+  birthdayRewardId?: string,
+): Promise<OrderQuote> {
   await wait(120);
-  return quoteCartSync(cart, tip);
+  return quoteCartSync(cart, tip, { promoCode, birthdayRewardId });
 }
 
 /**
- * Places a pickup order. Validate and price the cart through quoteOrder, then
- * create the order. `pickupTime` is an ISO timestamp; `tip` is cents;
- * `paymentToken` is a non-empty token from the Clover payment form (never
- * stored on the order in this mock). Returns the created Order.
+ * Places a pickup order. Validates and prices the cart, checks a non-empty
+ * payment token, validates the pickup timestamp against America/New_York
+ * opening hours (last order 30 minutes before close), and applies/redeems any
+ * promo code or opaque birthday reward. Returns the created Order.
  */
 export async function submitOrder(
   cart: Cart,
   pickupTime: string,
   tip: number,
   paymentToken: string,
+  promoCode?: string,
+  birthdayRewardId?: string,
 ): Promise<Order> {
   if (typeof paymentToken !== 'string' || paymentToken.trim() === '') {
     throw new ApiError('payment_required', 'Payment details are missing. Please try again.');
   }
+  const now = new Date();
   const pickup = new Date(pickupTime);
-  if (Number.isNaN(pickup.getTime())) {
-    throw new ApiError('invalid_pickup_time', 'Choose a valid pickup time.');
-  }
-  const now = Date.now();
-  if (pickup.getTime() < now - 60_000) {
-    throw new ApiError('invalid_pickup_time', 'That pickup time has passed. Choose a new time.');
-  }
-  if (pickup.getTime() > now + 7 * 24 * 60 * 60 * 1000) {
-    throw new ApiError('invalid_pickup_time', 'Pickup times can be scheduled up to 7 days ahead.');
+  const pickupCheck = validatePickupTime(pickupTime, now);
+  if (!pickupCheck.ok) {
+    throw new ApiError('invalid_pickup_time', pickupCheck.message ?? 'Choose a valid pickup time.');
   }
 
-  const quote = quoteCartSync(cart, tip);
+  const quote = quoteCartSync(cart, tip, { promoCode, birthdayRewardId, now });
   if (quote.lines.length === 0 || quote.subtotal <= 0) {
     throw new ApiError('invalid_cart', 'Your order is empty.');
+  }
+
+  if (birthdayRewardId) {
+    // Validate once more before consuming the once-per-year reward.
+    redeemBirthdayReward(birthdayRewardId, now);
   }
 
   await wait(450);
@@ -621,6 +1002,11 @@ export async function submitOrder(
     status: 'received',
     createdAt: new Date().toISOString(),
   };
+  if (quote.discount > 0) order.discount = quote.discount;
+  if (quote.promoCode) order.promoCode = quote.promoCode;
+  if (quote.promoDiscount > 0) order.promoDiscount = quote.promoDiscount;
+  if (quote.birthdayDiscount > 0) order.birthdayDiscount = quote.birthdayDiscount;
+  if (quote.discountLabel) order.discountLabel = quote.discountLabel;
 
   saveOrders([order, ...orders]);
   const liveIds = readLiveOrderIds();
@@ -694,14 +1080,18 @@ export async function signOut(): Promise<void> {
 }
 
 /**
- * Deletes the guest's profile, birthday, notification preference, and local
- * order history, then signs out. In production this must also delete the
- * server-side account and revoke sessions.
+ * Deletes the guest's profile, birthday, notification preference, birthday
+ * reward state, and local order history, then signs out. In production this
+ * must also delete the server-side account and revoke sessions.
  */
 export async function deleteAccount(): Promise<void> {
   await wait(320);
   removeStorage(STORAGE_KEYS.profile);
+  removeStorage(STORAGE_KEYS.birthdayRewards);
   saveOrders([]);
   removeStorage(STORAGE_KEYS.liveOrders);
   writeStorage(STORAGE_KEYS.session, 'signed_out');
 }
+
+// Re-exported for callers that build pizza summaries from menu data.
+export { PIZZA_TOPPINGS };

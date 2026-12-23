@@ -1,5 +1,6 @@
 import type { Cart, Item, ModifierGroup, Order, OrderLine, OrderQuote } from './api';
 import { formatPrice } from './format';
+import { formatPizzaLineSummary } from './pizza';
 
 export function isMarketPrice(item: Item): boolean {
   return item.price === null;
@@ -88,13 +89,22 @@ export function toCartRequest(lines: OrderLine[]): Cart {
     items: lines.map((line) => ({
       itemId: line.itemId,
       quantity: line.quantity,
-      modifierIds: line.modifiers.map((modifier) => modifier.id),
+      modifierIds: line.pizza
+        ? line.modifiers
+            .filter(
+              (modifier) =>
+                modifier.id !== 'pizza-extra-cheese' && modifier.id !== 'pizza-gluten-free',
+            )
+            .map((modifier) => modifier.id)
+        : line.modifiers.map((modifier) => modifier.id),
       ...(line.specialInstructions ? { specialInstructions: line.specialInstructions } : {}),
+      ...(line.pizza ? { pizza: line.pizza } : {}),
     })),
   };
 }
 
 export function lineSummary(line: OrderLine): string {
+  if (line.pizza) return formatPizzaLineSummary(line.pizza);
   return line.modifiers.map((modifier) => modifier.name).join(' · ');
 }
 

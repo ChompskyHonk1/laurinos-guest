@@ -91,7 +91,7 @@ export function PastOrdersDeck({ orders, onReorder }: PastOrdersDeckProps) {
                 </span>
                 <Link
                   to={`/orders/${order.id}`}
-                  className="inline-flex min-h-8 shrink-0 items-center gap-0.5 rounded-full px-2 text-[11px] font-bold text-ink/60 transition-colors hover:bg-navy/[0.05] hover:text-ink"
+                  className="inline-flex min-h-8 shrink-0 items-center gap-0.5 rounded-full px-2 text-[11px] font-bold text-navy/60 transition-colors hover:bg-navy/[0.05] hover:text-navy"
                 >
                   {order.id}
                   <ChevronRight aria-hidden="true" className="size-3.5" strokeWidth={2.2} />
@@ -100,10 +100,10 @@ export function PastOrdersDeck({ orders, onReorder }: PastOrdersDeckProps) {
 
               <div className="mt-3 flex items-start justify-between gap-3">
                 <div className="min-w-0">
-                  <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-ink/55">
+                  <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-navy/55">
                     {formatOrderDate(order.createdAt)} · Pickup
                   </p>
-                  <h3 className="mt-1 font-display text-[23px] font-semibold leading-tight text-ink">
+                  <h3 className="mt-1 font-display text-[23px] font-semibold leading-tight text-navy">
                     {headline}
                   </h3>
                 </div>
@@ -123,14 +123,14 @@ export function PastOrdersDeck({ orders, onReorder }: PastOrdersDeckProps) {
                       <Link
                         to={`/menu/${line.itemId}`}
                         state={{ fromMenu: false }}
-                        className="group flex items-center gap-3 rounded-2xl border border-navy/[0.08] bg-white/70 p-2 pr-3 transition-[border-color,background-color,transform] duration-150 hover:border-navy/20 hover:bg-white active:scale-[0.99]"
+                        className="group flex items-center gap-3 rounded-2xl border border-navy/[0.08] bg-cream p-2 pr-3 transition-[border-color,background-color,transform] duration-150 hover:border-navy/20 hover:bg-cream active:scale-[0.99]"
                       >
                         <span className="relative shrink-0">
                           <MenuImage
                             src={line.imageUrl}
                             alt=""
                             name={line.name}
-                            className="size-[54px] rounded-[14px] border border-ink/10"
+                            className="size-[54px] rounded-[14px] border border-navy/10"
                             fallbackTextClassName="text-[10px]"
                           />
                           {line.quantity > 1 && (
@@ -142,14 +142,14 @@ export function PastOrdersDeck({ orders, onReorder }: PastOrdersDeckProps) {
                           )}
                         </span>
                         <span className="min-w-0 flex-1">
-                          <span className="block truncate text-[13.5px] font-bold leading-snug text-ink">
+                          <span className="block truncate text-[13.5px] font-bold leading-snug text-navy">
                             {line.name}
                           </span>
-                          <span className="mt-0.5 block truncate text-[11.5px] leading-snug text-ink/60">
+                          <span className="mt-0.5 block truncate text-[11.5px] leading-snug text-navy/60">
                             {detail || 'Tap to customize'}
                           </span>
                         </span>
-                        <span className="shrink-0 font-display text-[14px] font-semibold text-ink">
+                        <span className="shrink-0 font-display text-[14px] font-semibold text-navy">
                           {formatPrice(line.lineTotal)}
                         </span>
                       </Link>
@@ -159,21 +159,21 @@ export function PastOrdersDeck({ orders, onReorder }: PastOrdersDeckProps) {
               </ul>
 
               {extraLines > 0 && (
-                <p className="mt-2 pl-1 text-[11.5px] font-bold text-ink/60">
+                <p className="mt-2 pl-1 text-[11.5px] font-bold text-navy/60">
                   + {extraLines} more {pluralize(extraLines, 'item')}
                 </p>
               )}
 
               <div className="mt-4 flex items-end justify-between gap-3">
                 <div>
-                  <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-ink/55">
+                  <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-navy/55">
                     Order total
                   </p>
-                  <p className="mt-0.5 font-display text-[27px] font-semibold leading-none text-ink">
+                  <p className="mt-0.5 font-display text-[27px] font-semibold leading-none text-navy">
                     {formatMoney(order.total)}
                   </p>
                 </div>
-                <p className="max-w-[150px] pb-0.5 text-right text-[11px] leading-snug text-ink/55">
+                <p className="max-w-[150px] pb-0.5 text-right text-[11px] leading-snug text-navy/55">
                   Tap a dish to tweak it, or reorder the whole ticket.
                 </p>
               </div>
@@ -223,7 +223,7 @@ export function PastOrdersDeck({ orders, onReorder }: PastOrdersDeckProps) {
           </div>
 
           <div className="flex items-center gap-1.5">
-            <span className="mr-1 text-[11px] font-bold uppercase tracking-[0.14em] text-ink/55">
+            <span className="mr-1 text-[11px] font-bold uppercase tracking-[0.14em] text-navy/55">
               Swipe
             </span>
             <button
@@ -231,7 +231,7 @@ export function PastOrdersDeck({ orders, onReorder }: PastOrdersDeckProps) {
               onClick={() => scrollToOrder(activeIndex - 1)}
               disabled={activeIndex === 0}
               aria-label="Previous order"
-              className="flex size-9 items-center justify-center rounded-full border border-navy/15 bg-cream text-ink transition-colors hover:bg-peach disabled:opacity-35"
+              className="flex size-9 items-center justify-center rounded-full border border-navy/15 bg-cream text-navy transition-colors hover:bg-gold/15 disabled:opacity-35"
             >
               <ChevronLeft aria-hidden="true" className="size-4" strokeWidth={2.3} />
             </button>
@@ -240,7 +240,7 @@ export function PastOrdersDeck({ orders, onReorder }: PastOrdersDeckProps) {
               onClick={() => scrollToOrder(activeIndex + 1)}
               disabled={activeIndex === orders.length - 1}
               aria-label="Next order"
-              className="flex size-9 items-center justify-center rounded-full border border-navy/15 bg-cream text-ink transition-colors hover:bg-peach disabled:opacity-35"
+              className="flex size-9 items-center justify-center rounded-full border border-navy/15 bg-cream text-navy transition-colors hover:bg-gold/15 disabled:opacity-35"
             >
               <ChevronRight aria-hidden="true" className="size-4" strokeWidth={2.3} />
             </button>

@@ -1,6 +1,6 @@
 {
   "license": "Pexels License \u2014 free to use, no attribution required (https://www.pexels.com/license/)",
-  "note": "Menu photos for items covered by the catering menu are copied from LaurinosTavern-main/public/parties/food (see its SOURCES.md); the rest are Pexels stock placeholders. Replace any /public/menu/<item-id>.jpg or /public/offers/<id>.jpg with a real photo; no code changes needed.",
+  "note": "Photos are centralized in src/data/photos.ts. Menu photos are free-license placeholders: Pexels (Pexels License, https://www.pexels.com/license/) and Wikimedia Commons files credited above (CC0 / CC BY / CC BY-SA). Replace any photo by editing its URL in src/data/photos.ts \u2014 no other code changes needed. Photos are for illustration; the tavern's own photos are coming soon.",
   "menu": {
     "cod-bites": {
       "pexelsId": 39122376,
@@ -47,16 +47,18 @@
       "url": "https://www.pexels.com/photo/1211887/"
     },
     "wedge-salad": {
-      "pexelsId": 1213710,
-      "url": "https://www.pexels.com/photo/1213710/"
+      "source": "Wikimedia Commons",
+      "title": "File:Wedge salad - Cambridge, MA.jpg",
+      "license": "CC0",
+      "url": "https://commons.wikimedia.org/wiki/File:Wedge_salad_-_Cambridge,_MA.jpg"
     },
     "lobster-roll": {
-      "pexelsId": 1633526,
-      "url": "https://www.pexels.com/photo/1633526/"
+      "pexelsId": 20143890,
+      "url": "https://www.pexels.com/photo/20143890/"
     },
     "fish-sandwich": {
-      "pexelsId": 1600711,
-      "url": "https://www.pexels.com/photo/1600711/"
+      "pexelsId": 39042551,
+      "url": "https://www.pexels.com/photo/39042551/"
     },
     "mimi-burger": {
       "pexelsId": 1633578,
@@ -71,12 +73,14 @@
       "url": "https://www.pexels.com/photo/6896379/"
     },
     "italian-ground-sausage": {
-      "pexelsId": 1600712,
-      "url": "https://www.pexels.com/photo/1600712/"
+      "pexelsId": 38644480,
+      "url": "https://www.pexels.com/photo/38644480/"
     },
     "sliced-meatball": {
-      "pexelsId": 36958915,
-      "url": "https://www.pexels.com/photo/36958915/"
+      "source": "Wikimedia Commons",
+      "title": "File:Meatball sandwich.jpg",
+      "license": "CC BY-SA 2.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Meatball_sandwich.jpg"
     },
     "chicken-parmesan": {
       "pexelsId": 9207184,
@@ -95,8 +99,10 @@
       "url": "https://www.pexels.com/photo/7140429/"
     },
     "blt": {
-      "pexelsId": 5639682,
-      "url": "https://www.pexels.com/photo/5639682/"
+      "source": "Wikimedia Commons",
+      "title": "File:Bacon, Lettuce, Tomato (BLT) sandwich in Brisbane.jpg",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Bacon,_Lettuce,_Tomato_(BLT)_sandwich_in_Brisbane.jpg"
     },
     "roast-beef-grinder": {
       "pexelsId": 24796900,
@@ -175,8 +181,8 @@
       "url": "https://www.pexels.com/photo/315755/"
     },
     "vegetarian-pizza": {
-      "pexelsId": 2706066,
-      "url": "https://www.pexels.com/photo/2706066/"
+      "pexelsId": 5419285,
+      "url": "https://www.pexels.com/photo/5419285/"
     },
     "buffalo-chicken-pizza": {
       "pexelsId": 6068717,
@@ -203,16 +209,16 @@
       "url": "https://www.pexels.com/photo/1580466/"
     },
     "lava-cake": {
-      "pexelsId": 291528,
-      "url": "https://www.pexels.com/photo/291528/"
+      "pexelsId": 36183209,
+      "url": "https://www.pexels.com/photo/36183209/"
     },
     "cheesecake": {
-      "pexelsId": 28835210,
-      "url": "https://www.pexels.com/photo/28835210/"
+      "pexelsId": 18416957,
+      "url": "https://www.pexels.com/photo/18416957/"
     },
     "cookie-skillet": {
-      "pexelsId": 230325,
-      "url": "https://www.pexels.com/photo/230325/"
+      "pexelsId": 6773053,
+      "url": "https://www.pexels.com/photo/6773053/"
     },
     "fountain-soda": {
       "pexelsId": 2775860,
@@ -223,16 +229,20 @@
       "url": "https://www.pexels.com/photo/27551844/"
     },
     "iced-tea": {
-      "pexelsId": 41417478,
-      "url": "https://www.pexels.com/photo/41417478/"
+      "pexelsId": 11009228,
+      "url": "https://www.pexels.com/photo/11009228/"
     },
     "coffee": {
       "pexelsId": 312418,
       "url": "https://www.pexels.com/photo/312418/"
     },
     "bottled-water": {
-      "pexelsId": 10482146,
-      "url": "https://www.pexels.com/photo/10482146/"
+      "pexelsId": 7765745,
+      "url": "https://www.pexels.com/photo/7765745/"
+    },
+    "hot-tea": {
+      "pexelsId": 32993269,
+      "url": "https://www.pexels.com/photo/32993269/"
     }
   },
   "offers": {
@@ -245,11 +255,8 @@
       "url": "https://www.pexels.com/photo/1600711/"
     },
     "sweet-finish": {
-      "pexelsId": 230325,
-      "url": "https://www.pexels.com/photo/230325/"
+      "pexelsId": 6773053,
+      "url": "https://www.pexels.com/photo/6773053/"
     }
-  },
-  "fallbackCards": [
-    "hot-tea"
-  ]
+  }
 }

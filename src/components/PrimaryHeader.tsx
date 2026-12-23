@@ -19,10 +19,10 @@ export function PrimaryHeader({ size = 'sm', caption }: PrimaryHeaderProps) {
     >
       <Wordmark size={size} />
       {caption && (
-        <p className="mt-2 flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.24em] text-ink/70">
-          <span aria-hidden="true" className="h-px w-4 bg-coral/70" />
+        <p className="mt-2 flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.24em] text-navy/70">
+          <span aria-hidden="true" className="h-px w-4 bg-navy/70" />
           {caption}
-          <span aria-hidden="true" className="h-px w-4 bg-teal/70" />
+          <span aria-hidden="true" className="h-px w-4 bg-navy/70" />
         </p>
       )}
     </header>

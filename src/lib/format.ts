@@ -1,3 +1,6 @@
+import { TIME_ZONE } from '../config/hours';
+import { getZonedParts } from './time';
+
 /** Formats cents for prices on cards/menus: whole dollars drop ".00". */
 export function formatPrice(cents: number): string {
   const value = cents / 100;
@@ -9,26 +12,39 @@ export function formatMoney(cents: number): string {
   return `$${(cents / 100).toFixed(2)}`;
 }
 
+/** Always renders in America/New_York, regardless of the device timezone. */
 export function formatClockTime(date: Date | string): string {
   const value = typeof date === 'string' ? new Date(date) : date;
   return new Intl.DateTimeFormat('en-US', {
     hour: 'numeric',
     minute: '2-digit',
+    timeZone: TIME_ZONE,
   }).format(value);
 }
 
-function startOfLocalDay(date: Date): number {
-  return new Date(date.getFullYear(), date.getMonth(), date.getDate()).getTime();
+function ymdUtc(year: number, month: number, day: number): number {
+  return Date.UTC(year, month - 1, day);
 }
 
-/** "Today at 4:35 PM", "Tomorrow at 12:15 PM", or "Mar 4 at 5:00 PM". */
+/** "Today at 4:35 PM", "Tomorrow at 12:15 PM", or "Mar 4 at 5:00 PM" in NY time. */
 export function formatPickupTime(iso: string, now = new Date()): string {
   const date = new Date(iso);
-  const dayDelta = Math.round((startOfLocalDay(date) - startOfLocalDay(now)) / 86_400_000);
+  const target = getZonedParts(date);
+  const current = getZonedParts(now);
+  const dayDelta = Math.round(
+    (ymdUtc(target.year, target.month, target.day) -
+      ymdUtc(current.year, current.month, current.day)) /
+      86_400_000,
+  );
   const time = formatClockTime(date);
   if (dayDelta === 0) return `Today at ${time}`;
   if (dayDelta === 1) return `Tomorrow at ${time}`;
-  return `${new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric' }).format(date)} at ${time}`;
+  const dayLabel = new Intl.DateTimeFormat('en-US', {
+    month: 'short',
+    day: 'numeric',
+    timeZone: TIME_ZONE,
+  }).format(date);
+  return `${dayLabel} at ${time}`;
 }
 
 export function formatOrderDate(iso: string): string {
@@ -36,6 +52,7 @@ export function formatOrderDate(iso: string): string {
     month: 'short',
     day: 'numeric',
     year: 'numeric',
+    timeZone: TIME_ZONE,
   }).format(new Date(iso));
 }
 
@@ -44,6 +61,7 @@ export function formatExpiry(iso: string): string {
     month: 'short',
     day: 'numeric',
     year: 'numeric',
+    timeZone: TIME_ZONE,
   }).format(new Date(iso));
 }
 
@@ -70,7 +88,7 @@ export function toTitleCase(value: string): string {
 }
 
 export function getGreeting(date = new Date()): string {
-  const hour = date.getHours();
+  const hour = getZonedParts(date).hour;
   if (hour < 11) return 'Good morning';
   if (hour < 17) return 'Good afternoon';
   return 'Good evening';
@@ -96,11 +114,5 @@ export function getBirthdayMonthName(birthday: string): string {
 export function isBirthdayMonth(birthday: string, now = new Date()): boolean {
   if (!birthday) return false;
   const [, month] = birthday.split('-').map(Number);
-  return month === now.getMonth() + 1;
-}
-
-export function birthdayRewardCode(birthday: string): string {
-  const [, month, day] = birthday.split('-').map(Number);
-  if (!month || !day) return 'BIRTHDAY';
-  return `BIRTHDAY-${String(month).padStart(2, '0')}${String(day).padStart(2, '0')}`;
+  return month === getZonedParts(now).month;
 }

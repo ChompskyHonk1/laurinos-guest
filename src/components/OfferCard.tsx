@@ -17,7 +17,7 @@ function CompactOfferCard({ offer }: { offer: Offer }) {
   return (
     <Link
       to="/offers"
-      className="group relative w-[270px] shrink-0 snap-start overflow-hidden rounded-[26px] border border-navy/10 bg-cream text-left shadow-card transition-[transform,border-color] duration-200 hover:-translate-y-0.5 hover:border-coral/40 active:scale-[0.99]"
+      className="group relative w-[270px] shrink-0 snap-start overflow-hidden rounded-[26px] border border-navy/10 bg-cream text-left shadow-card transition-[transform,border-color] duration-200 hover:-translate-y-0.5 hover:border-gold active:scale-[0.99]"
     >
       <div className="relative">
         <MenuImage
@@ -27,34 +27,31 @@ function CompactOfferCard({ offer }: { offer: Offer }) {
           className="h-[142px] w-full border-b border-navy/10"
           fallbackTextClassName="text-[19px]"
         />
-        <span className="absolute left-3 top-3 rounded-full bg-sunshine px-2.5 py-1 text-[10px] font-black uppercase tracking-[0.14em] text-ink shadow-sm">
+        <span className="absolute left-3 top-3 rounded-full bg-gold px-2.5 py-1 text-[10px] font-black uppercase tracking-[0.14em] text-navy">
           Deal
         </span>
       </div>
       <div className="p-4 pb-5">
-        <p className="text-[10px] font-black uppercase tracking-[0.18em] text-coral">
+        <p className="text-[10px] font-black uppercase tracking-[0.18em] text-navy/70">
           Current offer
         </p>
-        <h3 className="mt-1 font-display text-[21px] font-semibold leading-snug text-ink">
+        <h3 className="mt-1 font-display text-[21px] font-semibold leading-snug text-navy">
           {offer.title}
         </h3>
-        <p className="mt-1.5 line-clamp-2 text-[13px] leading-relaxed text-ink/70">
+        <p className="mt-1.5 line-clamp-2 text-[13px] leading-relaxed text-navy/70">
           {offer.description}
         </p>
         <div className="mt-3.5 flex items-center justify-between gap-2">
-          <span className="rounded-full border border-coral/25 bg-peach px-2.5 py-1 text-[11px] font-black uppercase tracking-[0.12em] text-coral">
+          <span className="rounded-full border border-gold/60 bg-gold/20 px-2.5 py-1 text-[11px] font-black uppercase tracking-[0.12em] text-navy">
             {offer.code}
           </span>
-          <span className="flex size-8 items-center justify-center rounded-full bg-navy text-cream transition-transform duration-150 group-hover:-translate-y-0.5 group-hover:bg-coral">
+          <span className="flex size-8 items-center justify-center rounded-full bg-navy text-cream transition-transform duration-150 group-hover:-translate-y-0.5 group-hover:bg-taupe">
             <ArrowUpRight aria-hidden="true" className="size-4" strokeWidth={2.4} />
             <span className="sr-only">View offer</span>
           </span>
         </div>
       </div>
-      <span
-        aria-hidden="true"
-        className="absolute inset-x-0 bottom-0 h-1.5 bg-gradient-to-r from-coral via-sun to-teal"
-      />
+      <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1.5 bg-gold" />
     </Link>
   );
 }
@@ -87,10 +84,7 @@ function FullOfferCard({
 
   return (
     <article className="relative overflow-hidden rounded-[30px] border border-navy/10 bg-cream shadow-card">
-      <span
-        aria-hidden="true"
-        className="absolute inset-x-0 top-0 z-10 h-1.5 bg-gradient-to-r from-coral via-sun to-teal"
-      />
+      <span aria-hidden="true" className="absolute inset-x-0 top-0 z-10 h-1.5 bg-gold" />
       <MenuImage
         src={offer.imageUrl}
         alt=""
@@ -100,32 +94,32 @@ function FullOfferCard({
       />
       <div className="p-5 pb-6">
         <div className="flex items-start justify-between gap-3">
-          <h2 className="font-display text-[25px] font-semibold leading-tight text-ink">
+          <h2 className="font-display text-[25px] font-semibold leading-tight text-navy">
             {offer.title}
           </h2>
           <span
             className={`mt-1 shrink-0 rounded-full px-2.5 py-1 text-[10px] font-black uppercase tracking-[0.14em] ${
-              expired ? 'bg-navy/10 text-ink/60' : 'bg-sunshine text-ink'
+              expired ? 'bg-navy/10 text-navy/60' : 'bg-gold text-navy'
             }`}
           >
             {expired ? 'Expired' : 'Offer'}
           </span>
         </div>
-        <p className="mt-2 text-[14px] leading-relaxed text-ink/75">{offer.description}</p>
+        <p className="mt-2 text-[14px] leading-relaxed text-navy/75">{offer.description}</p>
 
         <div className="mt-4 flex flex-wrap items-center gap-2.5">
-          <span className="inline-flex min-h-11 items-center rounded-full border border-dashed border-coral/50 bg-peach px-4 font-display text-[16px] font-bold tracking-[0.08em] text-coral">
+          <span className="inline-flex min-h-11 items-center rounded-full border border-dashed border-gold/70 bg-gold/20 px-4 font-display text-[16px] font-bold tracking-[0.08em] text-navy">
             {offer.code}
           </span>
           <button
             type="button"
             onClick={handleCopy}
             disabled={expired}
-            className="inline-flex min-h-11 items-center gap-2 rounded-full border border-navy/20 bg-cream px-4 text-[13px] font-bold text-ink transition-[transform,background-color] duration-150 hover:bg-sky active:scale-[0.985] disabled:opacity-50"
+            className="inline-flex min-h-11 items-center gap-2 rounded-full border border-navy/20 bg-cream px-4 text-[13px] font-bold text-navy transition-[transform,background-color] duration-150 hover:bg-gold/15 active:scale-[0.985] disabled:opacity-50"
           >
             {copied ? (
               <>
-                <Check aria-hidden="true" className="size-4 text-teal" strokeWidth={2.4} />
+                <Check aria-hidden="true" className="size-4 text-navy" strokeWidth={2.4} />
                 Copied
               </>
             ) : (
@@ -137,13 +131,12 @@ function FullOfferCard({
           </button>
         </div>
 
-        <div className="mt-4 flex items-start gap-2 text-[12px] font-bold leading-relaxed text-ink/70">
-          <CalendarDays aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-teal" />
+        <div className="mt-4 flex items-start gap-2 text-[12px] font-bold leading-relaxed text-navy/70">
+          <CalendarDays aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-navy/60" />
           <span>
             {expired
               ? `Expired ${formatExpiry(offer.expiresAt)}`
-              : `Valid through ${formatExpiry(offer.expiresAt)}`}{' '}
-            · Show this code at pickup
+              : `Valid through ${formatExpiry(offer.expiresAt)} · Apply at checkout`}
           </span>
         </div>
       </div>

@@ -20,14 +20,14 @@ export function QuantityStepper({
 }: QuantityStepperProps) {
   const buttonClass =
     tone === 'compact'
-      ? 'flex size-8 items-center justify-center rounded-full text-ink transition-colors hover:bg-peach active:bg-peach disabled:opacity-30 disabled:hover:bg-transparent'
-      : 'flex size-9 items-center justify-center rounded-full text-ink transition-colors hover:bg-peach active:bg-peach disabled:opacity-30 disabled:hover:bg-transparent';
+      ? 'flex size-8 items-center justify-center rounded-full text-navy transition-colors hover:bg-gold/15 active:bg-gold/20 disabled:opacity-30 disabled:hover:bg-transparent'
+      : 'flex size-9 items-center justify-center rounded-full text-navy transition-colors hover:bg-gold/15 active:bg-gold/20 disabled:opacity-30 disabled:hover:bg-transparent';
 
   return (
     <div
       role="group"
       aria-label={`Quantity for ${label}`}
-      className="inline-flex items-center rounded-full border border-coral/25 bg-cream p-0.5 shadow-[0_6px_14px_-12px_rgba(23,49,63,0.55)]"
+      className="inline-flex items-center rounded-full border border-navy/25 bg-cream p-0.5 shadow-[0_6px_14px_-12px_rgba(58,86,102,0.55)]"
     >
       <button
         type="button"
@@ -40,7 +40,7 @@ export function QuantityStepper({
       </button>
       <span
         aria-live="polite"
-        className={`${tone === 'compact' ? 'min-w-6 text-[16px]' : 'min-w-7 text-[18px]'} text-center font-display font-semibold leading-none text-ink`}
+        className={`${tone === 'compact' ? 'min-w-6 text-[16px]' : 'min-w-7 text-[18px]'} text-center font-display font-semibold leading-none text-navy`}
       >
         {value}
       </span>

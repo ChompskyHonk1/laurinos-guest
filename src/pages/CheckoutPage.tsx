@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import {
+  Check,
   CircleAlert,
   Clock,
   CreditCard,
@@ -8,8 +9,8 @@ import {
   LockKeyhole,
   ShieldCheck,
 } from 'lucide-react';
-import { quoteOrder, submitOrder } from '../lib/api';
-import type { OrderQuote } from '../lib/api';
+import { ApiError, getBirthdayReward, quoteOrder, submitOrder } from '../lib/api';
+import type { BirthdayReward, OrderQuote } from '../lib/api';
 import { useCart } from '../context/CartContext';
 import {
   formatMoney,
@@ -44,12 +45,37 @@ export function CheckoutPage() {
 
   const pickupOptions = useMemo(() => buildPickupOptions(), []);
   const allPickups = useMemo<PickupSlot[]>(
-    () => [pickupOptions.asap, ...pickupOptions.slots],
+    () => [...(pickupOptions.asap ? [pickupOptions.asap] : []), ...pickupOptions.slots],
     [pickupOptions],
   );
-  const [selectedPickupId, setSelectedPickupId] = useState<string>(pickupOptions.asap.id);
+  const [selectedPickupId, setSelectedPickupId] = useState<string>(
+    pickupOptions.asap?.id ?? pickupOptions.slots[0]?.id ?? '',
+  );
   const selectedPickup =
-    allPickups.find((option) => option.id === selectedPickupId) ?? pickupOptions.asap;
+    allPickups.find((option) => option.id === selectedPickupId) ?? allPickups[0] ?? null;
+
+  const [promoInput, setPromoInput] = useState('');
+  const [appliedPromo, setAppliedPromo] = useState<string | null>(null);
+  const [promoApplying, setPromoApplying] = useState(false);
+  const [promoError, setPromoError] = useState<string | null>(null);
+
+  const [birthdayReward, setBirthdayReward] = useState<BirthdayReward | null>(null);
+  const [useBirthday, setUseBirthday] = useState(false);
+  const [rewardError, setRewardError] = useState<string | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    getBirthdayReward()
+      .then((reward) => {
+        if (active) setBirthdayReward(reward);
+      })
+      .catch(() => {
+        if (active) setBirthdayReward(null);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const [tipMode, setTipMode] = useState<TipMode>('20');
   const [customTipInput, setCustomTipInput] = useState('');
@@ -79,6 +105,8 @@ export function CheckoutPage() {
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
 
+  const rewardId = useBirthday && birthdayReward?.active ? birthdayReward.rewardId : undefined;
+
   useEffect(() => {
     if (lines.length === 0) {
       setQuote(null);
@@ -94,12 +122,23 @@ export function CheckoutPage() {
 
     const timer = window.setTimeout(async () => {
       try {
-        const nextQuote = await quoteOrder(getCartRequest(), tipCents);
+        const nextQuote = await quoteOrder(
+          getCartRequest(),
+          tipCents,
+          appliedPromo ?? undefined,
+          rewardId,
+        );
         if (cancelled) return;
         setQuote(nextQuote);
         setQuoteError(null);
+        if (rewardId) setRewardError(null);
       } catch (caught) {
         if (cancelled) return;
+        if (rewardId && caught instanceof ApiError && caught.code === 'invalid_reward') {
+          setRewardError(caught.message);
+          setUseBirthday(false);
+          return;
+        }
         setQuote(null);
         setQuoteError(
           caught instanceof Error ? caught.message : 'We could not price your order.',
@@ -113,7 +152,27 @@ export function CheckoutPage() {
       cancelled = true;
       window.clearTimeout(timer);
     };
-  }, [lines, tipCents, getCartRequest]);
+  }, [lines, tipCents, getCartRequest, appliedPromo, rewardId]);
+
+  async function handleApplyPromo() {
+    const code = promoInput.trim().toUpperCase();
+    if (!code) {
+      setPromoError('Enter a promo code.');
+      return;
+    }
+    if (promoApplying) return;
+    setPromoApplying(true);
+    setPromoError(null);
+    try {
+      await quoteOrder(getCartRequest(), tipCents, code);
+      setAppliedPromo(code);
+      setPromoInput('');
+    } catch (caught) {
+      setPromoError(caught instanceof Error ? caught.message : 'That promo code could not be applied.');
+    } finally {
+      setPromoApplying(false);
+    }
+  }
 
   function handleCustomTipChange(value: string) {
     // Digits plus an optional decimal and up to two cents.
@@ -123,7 +182,15 @@ export function CheckoutPage() {
   }
 
   async function handlePlaceOrder() {
-    if (submitting || quoting || !quote || quoteError || customTipError || lines.length === 0) {
+    if (
+      submitting ||
+      quoting ||
+      !quote ||
+      quoteError ||
+      customTipError ||
+      lines.length === 0 ||
+      !selectedPickup
+    ) {
       return;
     }
     const now = new Date();
@@ -143,6 +210,8 @@ export function CheckoutPage() {
         pickupIso,
         tipCents,
         DEMO_PAYMENT_TOKEN,
+        quote.promoCode,
+        quote.birthdayRewardId,
       );
       clearCart();
       navigate(`/orders/${order.id}`, { replace: true });
@@ -162,6 +231,7 @@ export function CheckoutPage() {
     Boolean(quote) &&
     !quoteError &&
     !customTipError &&
+    Boolean(selectedPickup) &&
     lines.length > 0;
 
   const buttonDisabled = submitting || quoting || !canPlaceOrder;
@@ -174,6 +244,13 @@ export function CheckoutPage() {
         backTo="/cart"
         backLabel="Back to cart"
       />
+
+      <div className="mx-5 mt-4 flex items-start gap-2.5 rounded-2xl border border-gold/50 bg-gold/10 px-4 py-3 text-[12px] leading-relaxed text-navy">
+        <span className="shrink-0 rounded-full bg-navy px-2 py-0.5 text-[10px] font-black uppercase tracking-[0.14em] text-cream">
+          Demo
+        </span>
+        <span>Test payments only — no real orders are placed.</span>
+      </div>
 
       {lines.length === 0 ? (
         <div className="flex flex-col items-center px-5 pt-16 pb-16 text-center">
@@ -202,14 +279,14 @@ export function CheckoutPage() {
                 <p className="eyebrow text-[10px]">Order review</p>
                 <h2
                   id="checkout-order-heading"
-                  className="mt-0.5 font-display text-[22px] font-semibold leading-tight text-ink"
+                  className="mt-0.5 font-display text-[22px] font-semibold leading-tight text-navy"
                 >
                   Your order
                 </h2>
               </div>
               <Link
                 to="/cart"
-                className="inline-flex min-h-9 items-center rounded-full px-2 text-[12px] font-bold text-ink underline decoration-coral decoration-2 underline-offset-4 hover:text-ink/75"
+                className="inline-flex min-h-9 items-center rounded-full px-2 text-[12px] font-bold text-navy underline decoration-navy decoration-2 underline-offset-4 hover:text-navy/75"
               >
                 Edit
               </Link>
@@ -221,34 +298,34 @@ export function CheckoutPage() {
                 return (
                   <li
                     key={line.lineId}
-                    className="flex items-center gap-3 rounded-2xl border border-navy/[0.08] bg-white/70 p-2 pr-3"
+                    className="flex items-center gap-3 rounded-2xl border border-navy/[0.08] bg-cream p-2 pr-3"
                   >
                     <span className="relative shrink-0">
                       <MenuImage
                         src={line.imageUrl}
                         alt=""
                         name={line.name}
-                        className="size-[50px] rounded-[14px] border border-ink/10"
+                        className="size-[50px] rounded-[14px] border border-navy/10"
                         fallbackTextClassName="text-[9px]"
                       />
                       {line.quantity > 1 && (
-                        <span className="absolute -top-1.5 -right-1.5 flex min-w-5 items-center justify-center rounded-full bg-coral px-1 text-[10px] font-black leading-5 text-cream ring-2 ring-cream">
+                        <span className="absolute -top-1.5 -right-1.5 flex min-w-5 items-center justify-center rounded-full bg-navy px-1 text-[10px] font-black leading-5 text-cream ring-2 ring-cream">
                           {line.quantity}×
                         </span>
                       )}
                     </span>
                     <div className="min-w-0 flex-1">
-                      <p className="text-[13.5px] font-bold leading-snug text-ink">{line.name}</p>
+                      <p className="text-[13.5px] font-bold leading-snug text-navy">{line.name}</p>
                       {summary && (
-                        <p className="mt-0.5 text-[11.5px] leading-snug text-ink/60">{summary}</p>
+                        <p className="mt-0.5 text-[11.5px] leading-snug text-navy/60">{summary}</p>
                       )}
                       {line.specialInstructions && (
-                        <p className="mt-0.5 text-[11.5px] leading-snug text-ink/60">
+                        <p className="mt-0.5 text-[11.5px] leading-snug text-navy/60">
                           Note: {line.specialInstructions}
                         </p>
                       )}
                     </div>
-                    <span className="shrink-0 font-display text-[15px] font-semibold leading-snug text-ink">
+                    <span className="shrink-0 font-display text-[15px] font-semibold leading-snug text-navy">
                       {formatPrice(line.lineTotal)}
                     </span>
                   </li>
@@ -271,86 +348,271 @@ export function CheckoutPage() {
               </div>
             </div>
 
-            <button
-              type="button"
-              aria-pressed={selectedPickup.isAsap}
-              onClick={() => setSelectedPickupId(pickupOptions.asap.id)}
-              className={[
-                'mt-4 flex min-h-16 w-full items-center gap-3.5 rounded-2xl border px-4 py-3 text-left transition-[border-color,background-color] duration-150',
-                selectedPickup.isAsap
-                  ? 'border-navy bg-navy/[0.055]'
-                  : 'border-gold/45 bg-cream hover:border-gold',
-              ].join(' ')}
-            >
-              <span className="flex size-10 shrink-0 items-center justify-center rounded-full border border-gold/55 bg-cream text-navy">
-                <Clock aria-hidden="true" className="size-[18px]" strokeWidth={2} />
-              </span>
-              <span className="min-w-0 flex-1">
-                <span className="block font-display text-[18px] font-semibold leading-tight text-navy">
-                  ASAP
+            {!pickupOptions.isOpenNow && pickupOptions.closedMessage && (
+              <div
+                role="status"
+                className="mt-4 flex items-start gap-3 rounded-2xl border border-gold/50 bg-gold/10 px-4 py-3"
+              >
+                <span className="flex size-10 shrink-0 items-center justify-center rounded-full border border-gold/55 bg-cream text-navy">
+                  <Clock aria-hidden="true" className="size-[18px]" strokeWidth={2} />
                 </span>
-                <span className="mt-0.5 block text-[12px] leading-relaxed text-navy/85">
-                  Ready in about 20 minutes
+                <div className="min-w-0">
+                  <p className="font-display text-[19px] font-semibold leading-tight text-navy">
+                    {pickupOptions.closedMessage}
+                  </p>
+                  <p className="mt-0.5 text-[12px] leading-relaxed text-navy/75">
+                    {pickupOptions.nextOpenDayLabel
+                      ? `Next open day: ${pickupOptions.nextOpenDayLabel}. Choose a pickup time below.`
+                      : 'Choose the next available pickup time below.'}
+                  </p>
+                </div>
+              </div>
+            )}
+
+            {pickupOptions.asap && selectedPickup && (
+              <button
+                type="button"
+                aria-pressed={selectedPickup.isAsap}
+                onClick={() => pickupOptions.asap && setSelectedPickupId(pickupOptions.asap.id)}
+                className={[
+                  'mt-4 flex min-h-16 w-full items-center gap-3.5 rounded-2xl border px-4 py-3 text-left transition-[border-color,background-color] duration-150',
+                  selectedPickup.isAsap
+                    ? 'border-navy bg-navy/[0.055]'
+                    : 'border-gold/45 bg-cream hover:border-gold',
+                ].join(' ')}
+              >
+                <span className="flex size-10 shrink-0 items-center justify-center rounded-full border border-gold/55 bg-cream text-navy">
+                  <Clock aria-hidden="true" className="size-[18px]" strokeWidth={2} />
                 </span>
-              </span>
-              <span className="shrink-0 text-right">
-                <span className="block text-[11px] font-bold uppercase tracking-[0.12em] text-navy/85">
-                  Around
+                <span className="min-w-0 flex-1">
+                  <span className="block font-display text-[18px] font-semibold leading-tight text-navy">
+                    ASAP
+                  </span>
+                  <span className="mt-0.5 block text-[12px] leading-relaxed text-navy/85">
+                    Ready in about 20 minutes
+                  </span>
                 </span>
-                <span className="block font-display text-[15px] font-semibold text-navy">
-                  {pickupOptions.asap.dayLabel}
+                <span className="shrink-0 text-right">
+                  <span className="block text-[11px] font-bold uppercase tracking-[0.12em] text-navy/85">
+                    Around
+                  </span>
+                  <span className="block font-display text-[15px] font-semibold text-navy">
+                    {pickupOptions.asap.dayLabel}
+                  </span>
                 </span>
-              </span>
-              <span
-                aria-hidden="true"
-                className={`size-4 shrink-0 rounded-full border-2 ${
-                  selectedPickup.isAsap ? 'border-navy bg-navy' : 'border-gold/70 bg-cream'
-                }`}
-              />
-            </button>
+                <span
+                  aria-hidden="true"
+                  className={`size-4 shrink-0 rounded-full border-2 ${
+                    selectedPickup.isAsap ? 'border-navy bg-navy' : 'border-gold/70 bg-cream'
+                  }`}
+                />
+              </button>
+            )}
 
             <div className="mt-4 flex items-baseline justify-between gap-3">
-              <p className="text-[12px] font-bold text-navy/85">Or choose a 15-minute slot</p>
-              {!selectedPickup.isAsap && (
+              <p className="text-[12px] font-bold text-navy/85">
+                {pickupOptions.isOpenNow ? 'Or choose a 15-minute slot' : 'Choose a pickup time'}
+              </p>
+              {selectedPickup && !selectedPickup.isAsap && (
                 <p className="text-[12px] font-bold text-navy">
                   {selectedPickup.dayLabel} at {selectedPickup.label}
                 </p>
               )}
             </div>
-            <div
-              role="group"
-              aria-label="Scheduled pickup times"
-              className="no-scrollbar -mx-5 mt-2.5 flex gap-2 overflow-x-auto px-5 pb-2"
-            >
-              {pickupOptions.slots.map((slot) => {
-                const selected = slot.id === selectedPickupId;
-                return (
-                  <button
-                    key={slot.id}
-                    type="button"
-                    aria-pressed={selected}
-                    onClick={() => setSelectedPickupId(slot.id)}
-                    className={[
-                      'min-h-14 min-w-[84px] shrink-0 rounded-2xl border px-3 py-2 text-center transition-[border-color,background-color] duration-150',
-                      selected
-                        ? 'border-navy bg-navy text-cream'
-                        : 'border-gold/45 bg-cream text-navy hover:border-gold',
-                    ].join(' ')}
-                  >
-                    <span
-                      className={`block text-[10px] font-bold uppercase tracking-[0.12em] ${
-                        selected ? 'text-cream/90' : 'text-navy/85'
-                      }`}
+            {pickupOptions.slots.length === 0 ? (
+              <p className="mt-2 rounded-2xl border border-navy/10 bg-cream p-4 text-[13px] text-navy/75">
+                No pickup times are available in the next 7 days. Please call the tavern.
+              </p>
+            ) : (
+              <div
+                role="group"
+                aria-label="Scheduled pickup times"
+                className="no-scrollbar -mx-5 mt-2.5 flex gap-2 overflow-x-auto px-5 pb-2"
+              >
+                {pickupOptions.slots.map((slot) => {
+                  const selected = slot.id === selectedPickupId;
+                  return (
+                    <button
+                      key={slot.id}
+                      type="button"
+                      aria-pressed={selected}
+                      onClick={() => setSelectedPickupId(slot.id)}
+                      className={[
+                        'min-h-14 min-w-[84px] shrink-0 rounded-2xl border px-3 py-2 text-center transition-[border-color,background-color] duration-150',
+                        selected
+                          ? 'border-navy bg-navy text-cream'
+                          : 'border-gold/45 bg-cream text-navy hover:border-gold',
+                      ].join(' ')}
                     >
-                      {slot.dayLabel}
-                    </span>
-                    <span className="mt-0.5 block font-display text-[16px] font-semibold leading-tight whitespace-nowrap">
-                      {slot.label}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
+                      <span
+                        className={`block text-[10px] font-bold uppercase tracking-[0.12em] ${
+                          selected ? 'text-cream/90' : 'text-navy/85'
+                        }`}
+                      >
+                        {slot.dayLabel}
+                      </span>
+                      <span className="mt-0.5 block font-display text-[16px] font-semibold leading-tight whitespace-nowrap">
+                        {slot.label}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+            <p className="mt-1 text-[11.5px] leading-relaxed text-navy/60">
+              Pickup times are shown in Eastern Time (America/New_York). Last order is 30 minutes
+              before close.
+            </p>
+          </section>
+
+          {/* Rewards & promo */}
+          {birthdayReward && (
+            <section aria-labelledby="birthday-reward-checkout-heading" className="mt-7">
+              <p className="eyebrow">Rewards</p>
+              <h2
+                id="birthday-reward-checkout-heading"
+                className="mt-0.5 font-display text-[23px] font-semibold leading-tight text-navy"
+              >
+                Birthday reward
+              </h2>
+              <div className="mt-4 rounded-[22px] border border-gold/45 bg-cream p-4 shadow-card">
+                {birthdayReward.redeemed ? (
+                  <p className="text-[13px] leading-relaxed text-navy/75">
+                    Your birthday reward has already been used this year ({birthdayReward.year}).
+                  </p>
+                ) : birthdayReward.active ? (
+                  <>
+                    <button
+                      type="button"
+                      aria-pressed={useBirthday}
+                      onClick={() => {
+                        setRewardError(null);
+                        setUseBirthday((value) => !value);
+                      }}
+                      className={[
+                        'flex min-h-13 w-full items-center justify-between gap-3 rounded-2xl border px-4 py-3 text-left transition-colors',
+                        useBirthday
+                          ? 'border-navy bg-navy/[0.06]'
+                          : 'border-navy/15 bg-cream hover:border-navy/35',
+                      ].join(' ')}
+                    >
+                      <span>
+                        <span className="block text-[14px] font-bold text-navy">
+                          Apply birthday reward
+                        </span>
+                        <span className="mt-0.5 block text-[12px] text-navy/65">
+                          One complimentary dessert
+                        </span>
+                      </span>
+                      <span
+                        className={`flex size-5 shrink-0 items-center justify-center rounded-md border ${
+                          useBirthday
+                            ? 'border-navy bg-navy text-cream'
+                            : 'border-navy/25 bg-cream'
+                        }`}
+                      >
+                        {useBirthday && <Check aria-hidden="true" className="size-3" strokeWidth={3} />}
+                      </span>
+                    </button>
+                    <p className="mt-2.5 text-[12px] leading-relaxed text-navy/70">
+                      Tied to your signed-in account and valid once per year. Add a dessert to your
+                      order to use it.
+                    </p>
+                  </>
+                ) : (
+                  <p className="text-[13px] leading-relaxed text-navy/75">
+                    Your birthday reward is available during your birthday month (
+                    {birthdayReward.monthName}).
+                  </p>
+                )}
+                {rewardError && (
+                  <p
+                    role="alert"
+                    className="mt-3 flex items-start gap-2 rounded-2xl border border-navy/20 bg-navy/[0.04] p-3 text-[12.5px] font-bold leading-relaxed text-navy"
+                  >
+                    <CircleAlert aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-navy" />
+                    {rewardError}
+                  </p>
+                )}
+              </div>
+            </section>
+          )}
+
+          <section aria-labelledby="promo-heading" className="mt-7">
+            <p className="eyebrow">Savings</p>
+            <h2
+              id="promo-heading"
+              className="mt-0.5 font-display text-[23px] font-semibold leading-tight text-navy"
+            >
+              Promo code
+            </h2>
+            {appliedPromo ? (
+              <div className="mt-4 flex items-center justify-between gap-3 rounded-2xl border border-navy/15 bg-cream px-4 py-3 shadow-card">
+                <div className="min-w-0">
+                  <p className="font-display text-[17px] font-semibold text-navy">{appliedPromo}</p>
+                  <p className="mt-0.5 text-[12px] text-navy/65">
+                    Applied at checkout · discount is taken before tax
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setAppliedPromo(null);
+                    setPromoError(null);
+                  }}
+                  className="inline-flex min-h-10 shrink-0 items-center rounded-full border border-navy/20 px-3 text-[12px] font-bold text-navy"
+                >
+                  Remove
+                </button>
+              </div>
+            ) : (
+              <form
+                onSubmit={(event) => {
+                  event.preventDefault();
+                  void handleApplyPromo();
+                }}
+                className="mt-4 flex gap-2"
+              >
+                <label htmlFor="promo-code" className="sr-only">
+                  Promo code
+                </label>
+                <input
+                  id="promo-code"
+                  name="promo-code"
+                  type="text"
+                  autoComplete="off"
+                  autoCapitalize="characters"
+                  spellCheck={false}
+                  placeholder="Enter code"
+                  value={promoInput}
+                  onChange={(event) => {
+                    setPromoInput(event.target.value.toUpperCase());
+                    if (promoError) setPromoError(null);
+                  }}
+                  className="field-input min-w-0 flex-1 uppercase tracking-[0.06em]"
+                />
+                <button
+                  type="submit"
+                  disabled={promoApplying || lines.length === 0}
+                  className="btn-primary min-h-12 shrink-0 px-5 text-[13px]"
+                >
+                  {promoApplying ? 'Checking…' : 'Apply'}
+                </button>
+              </form>
+            )}
+            {promoError && (
+              <p
+                role="alert"
+                className="mt-3 flex items-start gap-2 rounded-2xl border border-navy/20 bg-navy/[0.04] p-3 text-[12.5px] font-bold leading-relaxed text-navy"
+              >
+                <CircleAlert aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-navy" />
+                {promoError}
+              </p>
+            )}
+            <p className="mt-2 text-[12px] leading-relaxed text-navy/65">
+              Each deal checks its valid days, valid times, and required items. Discounts apply
+              before tax.
+            </p>
           </section>
 
           {/* Tip */}
@@ -414,7 +676,7 @@ export function CheckoutPage() {
                     role="alert"
                     className="mt-2 flex items-center gap-1.5 text-[12px] font-bold text-navy/85"
                   >
-                    <CircleAlert aria-hidden="true" className="size-3.5 shrink-0 text-burnt" />
+                    <CircleAlert aria-hidden="true" className="size-3.5 shrink-0 text-navy" />
                     {customTipError}
                   </p>
                 )}
@@ -463,12 +725,12 @@ export function CheckoutPage() {
             <div className="flex items-center justify-between gap-3">
               <h2
                 id="totals-heading"
-                className="font-display text-[21px] font-semibold leading-tight text-ink"
+                className="font-display text-[21px] font-semibold leading-tight text-navy"
               >
                 Totals
               </h2>
-              <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-ink/65">
-                <ShieldCheck aria-hidden="true" className="size-3.5 text-teal" />
+              <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-navy/65">
+                <ShieldCheck aria-hidden="true" className="size-3.5 text-navy" />
                 {itemCount} {pluralize(itemCount, 'item')}
               </span>
             </div>
@@ -482,26 +744,44 @@ export function CheckoutPage() {
               {quote ? (
                 <>
                   <div className="flex items-center justify-between gap-3 text-[14px]">
-                    <span className="text-ink/70">Subtotal</span>
-                    <span className="font-bold text-ink">{formatMoney(quote.subtotal)}</span>
+                    <span className="text-navy/70">Subtotal</span>
+                    <span className="font-bold text-navy">{formatMoney(quote.subtotal)}</span>
                   </div>
+                  {quote.promoDiscount > 0 && (
+                    <div className="flex items-center justify-between gap-3 text-[14px]">
+                      <span className="text-navy/70">
+                        Promo{quote.promoCode ? ` (${quote.promoCode})` : ''}
+                      </span>
+                      <span className="font-bold text-navy">
+                        −{formatMoney(quote.promoDiscount)}
+                      </span>
+                    </div>
+                  )}
+                  {quote.birthdayDiscount > 0 && (
+                    <div className="flex items-center justify-between gap-3 text-[14px]">
+                      <span className="text-navy/70">Birthday reward</span>
+                      <span className="font-bold text-navy">
+                        −{formatMoney(quote.birthdayDiscount)}
+                      </span>
+                    </div>
+                  )}
                   <div className="flex items-center justify-between gap-3 text-[14px]">
-                    <span className="text-ink/70">
-                      Tax <span className="text-[12px] text-ink/60">({RESTAURANT.taxLabel})</span>
+                    <span className="text-navy/70">
+                      Tax <span className="text-[12px] text-navy/60">({RESTAURANT.taxLabel})</span>
                     </span>
-                    <span className="font-bold text-ink">{formatMoney(quote.tax)}</span>
+                    <span className="font-bold text-navy">{formatMoney(quote.tax)}</span>
                   </div>
                   <div className="flex items-center justify-between gap-3 text-[14px]">
-                    <span className="text-ink/70">
+                    <span className="text-navy/70">
                       Tip
                       {tipMode !== 'none' && tipMode !== 'custom' ? ` (${tipMode}%)` : ''}
                     </span>
-                    <span className="font-bold text-ink">{formatMoney(quote.tip)}</span>
+                    <span className="font-bold text-navy">{formatMoney(quote.tip)}</span>
                   </div>
                   <div className="border-t border-dashed border-navy/20 pt-3">
                     <div className="flex items-baseline justify-between gap-3">
-                      <span className="font-display text-[21px] font-semibold text-ink">Total</span>
-                      <span className="font-display text-[26px] font-semibold leading-none text-ink">
+                      <span className="font-display text-[21px] font-semibold text-navy">Total</span>
+                      <span className="font-display text-[26px] font-semibold leading-none text-navy">
                         {formatMoney(quote.total)}
                       </span>
                     </div>
@@ -520,9 +800,9 @@ export function CheckoutPage() {
             {quoteError && (
               <p
                 role="alert"
-                className="mt-3 flex items-start gap-2 rounded-2xl border border-burnt/45 bg-burnt/[0.05] p-3 text-[13px] font-bold leading-relaxed text-navy"
+                className="mt-3 flex items-start gap-2 rounded-2xl border border-navy/45 bg-navy/[0.05] p-3 text-[13px] font-bold leading-relaxed text-navy"
               >
-                <CircleAlert aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-burnt" />
+                <CircleAlert aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-navy" />
                 {quoteError}
               </p>
             )}
@@ -531,9 +811,9 @@ export function CheckoutPage() {
           {submitError && (
             <p
               role="alert"
-              className="mt-4 flex items-start gap-2 rounded-[20px] border border-burnt/45 bg-burnt/[0.05] p-4 text-[13px] font-bold leading-relaxed text-navy"
+              className="mt-4 flex items-start gap-2 rounded-[20px] border border-navy/45 bg-navy/[0.05] p-4 text-[13px] font-bold leading-relaxed text-navy"
             >
-              <CircleAlert aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-burnt" />
+              <CircleAlert aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-navy" />
               {submitError}
             </p>
           )}
@@ -547,15 +827,12 @@ export function CheckoutPage() {
 
       {lines.length > 0 && (
         <div className="fixed bottom-0 left-1/2 z-40 w-full max-w-[480px] -translate-x-1/2 border-t border-navy/10 bg-cream/95 px-5 pt-4 pb-[max(0.85rem,env(safe-area-inset-bottom))] backdrop-blur-md">
-          <span
-            aria-hidden="true"
-            className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-coral via-sun to-teal"
-          />
+          <span aria-hidden="true" className="absolute inset-x-0 top-0 h-[3px] bg-gold" />
           <button
             type="button"
             onClick={handlePlaceOrder}
             disabled={buttonDisabled}
-            className="btn-pop btn-coral focus-visible:outline-gold"
+            className="btn-pop btn-navy focus-visible:outline-gold"
           >
             {submitting ? (
               <>

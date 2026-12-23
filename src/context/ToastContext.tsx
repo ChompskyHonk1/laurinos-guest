@@ -62,16 +62,16 @@ export function ToastProvider({ children }: { children: ReactNode }) {
             key={toast.id}
             role="status"
             className={[
-              'toast-enter flex max-w-full items-center gap-2.5 rounded-full px-4 py-3 text-sm font-bold shadow-[0_16px_36px_-18px_rgba(23,49,63,0.7)]',
+              'toast-enter flex max-w-full items-center gap-2.5 rounded-full px-4 py-3 text-sm font-bold shadow-[0_16px_36px_-18px_rgba(58,86,102,0.7)]',
               toast.tone === 'alert'
-                ? 'border border-coral/40 bg-peach text-ink'
-                : 'border border-teal/30 bg-gradient-to-r from-navy to-teal text-cream',
+                ? 'border border-navy/40 bg-gold/20 text-navy'
+                : 'border border-navy/30 bg-navy text-cream',
             ].join(' ')}
           >
             {toast.tone === 'alert' ? (
-              <CircleAlert aria-hidden="true" className="size-4 shrink-0 text-coral" strokeWidth={2.2} />
+              <CircleAlert aria-hidden="true" className="size-4 shrink-0 text-navy" strokeWidth={2.2} />
             ) : (
-              <Check aria-hidden="true" className="size-4 shrink-0 text-sunshine" strokeWidth={2.5} />
+              <Check aria-hidden="true" className="size-4 shrink-0 text-gold" strokeWidth={2.5} />
             )}
             <span className="leading-snug">{toast.message}</span>
           </div>

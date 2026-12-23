@@ -102,7 +102,7 @@ export function HomePage() {
       <div className="px-5">
         <section className="brand-hero relative overflow-hidden rounded-[32px] p-6 text-cream shadow-float">
           <div className="relative z-10">
-            <p className="inline-flex items-center gap-1.5 rounded-full bg-cream/12 px-3 py-1 text-[10px] font-black uppercase tracking-[0.2em] text-sunshine">
+            <p className="inline-flex items-center gap-1.5 rounded-full bg-cream/12 px-3 py-1 text-[10px] font-black uppercase tracking-[0.2em] text-gold">
               <Sparkles aria-hidden="true" className="size-3.5" strokeWidth={2.2} />
               {heroEyebrow}
             </p>
@@ -115,10 +115,10 @@ export function HomePage() {
 
             <div className="mt-4 flex flex-wrap gap-2">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-cream/12 px-3 py-1.5 text-[11px] font-bold text-cream">
-                <MapPin aria-hidden="true" className="size-3.5 text-sunshine" strokeWidth={2.2} />
+                <MapPin aria-hidden="true" className="size-3.5 text-gold" strokeWidth={2.2} />
                 Pickup · {RESTAURANT.city}
               </span>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-sunshine px-3 py-1.5 text-[11px] font-black text-ink">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-gold px-3 py-1.5 text-[11px] font-black text-navy">
                 Made fresh to order
               </span>
             </div>
@@ -138,16 +138,16 @@ export function HomePage() {
         {error && (
           <div
             role="alert"
-            className="mt-6 flex items-start gap-3 rounded-[22px] border border-burnt/45 bg-peach/70 p-4"
+            className="mt-6 flex items-start gap-3 rounded-[22px] border border-navy/45 bg-gold/15 p-4"
           >
-            <CircleAlert aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-coral" />
+            <CircleAlert aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-navy" />
             <div className="min-w-0 flex-1">
-              <p className="text-[14px] font-bold text-ink">We couldn&apos;t load your home screen.</p>
-              <p className="mt-0.5 text-[13px] text-ink/75">{error}</p>
+              <p className="text-[14px] font-bold text-navy">We couldn&apos;t load your home screen.</p>
+              <p className="mt-0.5 text-[13px] text-navy/75">{error}</p>
               <button
                 type="button"
                 onClick={() => setReloadKey((value) => value + 1)}
-                className="btn-quiet mt-1 -ml-2 min-h-9 px-2 text-[13px] text-ink underline decoration-coral decoration-2 underline-offset-4"
+                className="btn-quiet mt-1 -ml-2 min-h-9 px-2 text-[13px] text-navy underline decoration-navy decoration-2 underline-offset-4"
               >
                 Try again
               </button>
@@ -177,16 +177,16 @@ export function HomePage() {
             <section className="rise rise-1 mt-8" aria-labelledby="past-orders-heading">
               <div className="mb-3 flex items-end justify-between gap-3">
                 <div>
-                  <p className="eyebrow text-coral">One tap away</p>
+                  <p className="eyebrow text-navy">One tap away</p>
                   <h2
                     id="past-orders-heading"
-                    className="mt-0.5 font-display text-[26px] font-semibold leading-tight text-ink"
+                    className="mt-0.5 font-display text-[26px] font-semibold leading-tight text-navy"
                   >
                     Past orders
                   </h2>
                 </div>
                 {data.orders.length > 0 && (
-                  <span className="shrink-0 rounded-full bg-peach px-3 py-1 pb-1.5 text-[11px] font-black uppercase tracking-[0.12em] text-coral">
+                  <span className="shrink-0 rounded-full bg-gold/20 px-3 py-1 pb-1.5 text-[11px] font-black uppercase tracking-[0.12em] text-navy">
                     Swipe the deck
                   </span>
                 )}
@@ -196,11 +196,11 @@ export function HomePage() {
                 <PastOrdersDeck orders={data.orders} onReorder={handleReorder} />
               ) : (
                 <div className="brand-warm relative overflow-hidden rounded-[28px] border border-navy/10 p-6">
-                  <p className="eyebrow text-coral">Welcome in</p>
-                  <h2 className="mt-1 font-display text-[27px] font-semibold leading-tight text-ink">
+                  <p className="eyebrow text-navy">Welcome in</p>
+                  <h2 className="mt-1 font-display text-[27px] font-semibold leading-tight text-navy">
                     Your first order is waiting
                   </h2>
-                  <p className="mt-2 text-[14px] leading-relaxed text-ink/75">
+                  <p className="mt-2 text-[14px] leading-relaxed text-navy/75">
                     Start with a bowl of chowder, a lobster roll, or a pie from the oven.
                   </p>
                   <Link to="/menu" className="btn-primary mt-5 px-6">
@@ -215,17 +215,17 @@ export function HomePage() {
               <section className="rise rise-2 mt-7" aria-labelledby="cravings-heading">
                 <div className="mb-3 flex items-end justify-between gap-3">
                   <div>
-                    <p className="eyebrow text-teal">Pick a craving</p>
+                    <p className="eyebrow text-navy">Pick a craving</p>
                     <h2
                       id="cravings-heading"
-                      className="mt-0.5 font-display text-[24px] font-semibold leading-tight text-ink"
+                      className="mt-0.5 font-display text-[24px] font-semibold leading-tight text-navy"
                     >
                       Browse the menu
                     </h2>
                   </div>
                   <Link
                     to="/menu"
-                    className="inline-flex shrink-0 items-center gap-0.5 rounded-lg pb-1 text-[13px] font-bold text-ink underline decoration-teal decoration-2 underline-offset-4 hover:text-ink/80"
+                    className="inline-flex shrink-0 items-center gap-0.5 rounded-lg pb-1 text-[13px] font-bold text-navy underline decoration-navy decoration-2 underline-offset-4 hover:text-navy/80"
                   >
                     Full menu
                     <ChevronRight aria-hidden="true" className="size-4" strokeWidth={2.3} />
@@ -247,7 +247,7 @@ export function HomePage() {
                         >
                           <Icon aria-hidden="true" className="size-[18px]" strokeWidth={2} />
                         </span>
-                        <span className="text-[12.5px] font-bold leading-tight text-ink">
+                        <span className="text-[12.5px] font-bold leading-tight text-navy">
                           {category.name}
                         </span>
                       </Link>
@@ -260,17 +260,17 @@ export function HomePage() {
             <section className="rise rise-3 mt-6" aria-labelledby="home-offers-heading">
               <div className="mb-3.5 flex items-end justify-between gap-3">
                 <div>
-                  <p className="eyebrow text-berry">On right now</p>
+                  <p className="eyebrow text-navy">On right now</p>
                   <h2
                     id="home-offers-heading"
-                    className="mt-0.5 font-display text-[24px] font-semibold leading-tight text-ink"
+                    className="mt-0.5 font-display text-[24px] font-semibold leading-tight text-navy"
                   >
                     Current offers
                   </h2>
                 </div>
                 <Link
                   to="/offers"
-                  className="shrink-0 rounded-lg pb-1 text-[13px] font-bold text-ink underline decoration-berry decoration-2 underline-offset-4 hover:text-ink/80"
+                  className="shrink-0 rounded-lg pb-1 text-[13px] font-bold text-navy underline decoration-navy decoration-2 underline-offset-4 hover:text-navy/80"
                 >
                   See all
                 </Link>
@@ -284,7 +284,7 @@ export function HomePage() {
                   <span aria-hidden="true" className="w-1.5 shrink-0" />
                 </div>
               ) : (
-                <p className="rounded-[22px] border border-navy/10 bg-cream p-4 text-[14px] text-ink/75">
+                <p className="rounded-[22px] border border-navy/10 bg-cream p-4 text-[14px] text-navy/75">
                   No offers right now. Check back soon for something good.
                 </p>
               )}
@@ -292,14 +292,14 @@ export function HomePage() {
 
             <footer className="mt-6 flex flex-col items-center gap-2 rounded-[26px] bg-navy p-5 text-center">
               <p className="inline-flex items-center gap-1.5 text-[12px] font-bold text-cream/90">
-                <MapPin aria-hidden="true" className="size-3.5 text-sunshine" />
+                <MapPin aria-hidden="true" className="size-3.5 text-gold" />
                 Pickup at {RESTAURANT.name}, {RESTAURANT.city}
               </p>
               <a
                 href={RESTAURANT.phoneHref}
-                className="inline-flex min-h-10 items-center gap-1.5 rounded-full px-3 text-[12px] font-bold text-cream underline decoration-sunshine decoration-2 underline-offset-4 hover:text-sunshine"
+                className="inline-flex min-h-10 items-center gap-1.5 rounded-full px-3 text-[12px] font-bold text-cream underline decoration-gold decoration-2 underline-offset-4 hover:text-gold"
               >
-                <Phone aria-hidden="true" className="size-3.5 text-sunshine" />
+                <Phone aria-hidden="true" className="size-3.5 text-gold" />
                 Questions? Call {RESTAURANT.phone}
               </a>
             </footer>
