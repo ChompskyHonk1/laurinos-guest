@@ -10,6 +10,11 @@ import { CheckoutPage } from './pages/CheckoutPage';
 import { OrderStatusPage } from './pages/OrderStatusPage';
 import { OffersPage } from './pages/OffersPage';
 import { AccountPage } from './pages/AccountPage';
+import { SignInPage } from './pages/SignInPage';
+import { SignUpPage } from './pages/SignUpPage';
+import { ForgotPasswordPage } from './pages/ForgotPasswordPage';
+import { ResetPasswordPage } from './pages/ResetPasswordPage';
+import { SignOutPage } from './pages/SignOutPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 
 export default function App() {
@@ -27,6 +32,11 @@ export default function App() {
               <Route path="orders/:orderId" element={<OrderStatusPage />} />
               <Route path="offers" element={<OffersPage />} />
               <Route path="account" element={<AccountPage />} />
+              <Route path="sign-in" element={<SignInPage />} />
+              <Route path="sign-up" element={<SignUpPage />} />
+              <Route path="forgot-password" element={<ForgotPasswordPage />} />
+              <Route path="reset-password" element={<ResetPasswordPage />} />
+              <Route path="sign-out" element={<SignOutPage />} />
               <Route path="*" element={<NotFoundPage />} />
             </Route>
           </Routes>

@@ -11,6 +11,12 @@ import { evaluateBirthdayDessertDiscount, evaluatePromo } from './promos';
 import { validatePickupTime } from './pickup';
 import { getZonedParts } from './time';
 import {
+  GUEST_AUTH_ENABLED,
+  authSignOut,
+  authUpdateProfile,
+  getAuthProfile,
+} from './auth';
+import {
   computePizzaExtras,
   findPizzaSizeModifier,
   isPizzaSelection,
@@ -849,6 +855,23 @@ export async function getOffers(): Promise<Offer[]> {
 /** Signed-in guest profile, or `null` when signed out / after account deletion. */
 export async function getProfile(): Promise<Profile | null> {
   await wait(90);
+  if (GUEST_AUTH_ENABLED) {
+    let profile: Profile | null = null;
+    try {
+      profile = await getAuthProfile();
+    } catch {
+      profile = null;
+    }
+    if (!profile) {
+      writeStorage(STORAGE_KEYS.session, 'signed_out');
+      return null;
+    }
+    // Mirror the Supabase profile into existing storage-backed helpers
+    // (birthday reward, local mock guards) without changing the demo path.
+    writeStorage(STORAGE_KEYS.profile, profile);
+    writeStorage(STORAGE_KEYS.session, 'signed_in');
+    return clone(profile);
+  }
   if (!isSignedIn()) return null;
   return clone(getStoredProfile() ?? seed.profile);
 }
@@ -861,8 +884,8 @@ export async function getProfile(): Promise<Profile | null> {
  */
 export async function getBirthdayReward(now = new Date()): Promise<BirthdayReward | null> {
   await wait(80);
-  if (!isSignedIn()) return null;
-  const profile = getStoredProfile() ?? seed.profile;
+  const profile = await getProfile();
+  if (!profile) return null;
   if (!profile.birthday) return null;
   const record = ensureBirthdayRewardRecord(profile, now);
   if (!record) return null;
@@ -885,6 +908,24 @@ export async function getBirthdayReward(now = new Date()): Promise<BirthdayRewar
 /** Patch the signed-in guest's profile. Returns the saved profile. */
 export async function updateProfile(patch: ProfileUpdate): Promise<Profile> {
   await wait(220);
+  if (GUEST_AUTH_ENABLED) {
+    if (patch.firstName !== undefined) {
+      const firstName = patch.firstName.trim();
+      if (firstName.length < 1 || firstName.length > 60) {
+        throw new ApiError('invalid_input', 'Enter your first name.');
+      }
+    }
+    if (patch.email !== undefined) assertValidEmail(patch.email);
+    if (patch.phone !== undefined) assertValidPhone(patch.phone);
+    if (patch.birthday !== undefined) assertValidBirthday(patch.birthday.trim());
+    if (patch.marketingOptIn !== undefined && typeof patch.marketingOptIn !== 'boolean') {
+      throw new ApiError('invalid_input', 'Notification preference must be on or off.');
+    }
+    const updated = await authUpdateProfile(patch);
+    writeStorage(STORAGE_KEYS.profile, updated);
+    writeStorage(STORAGE_KEYS.session, 'signed_in');
+    return clone(updated);
+  }
   if (!isSignedIn()) {
     throw new ApiError('unauthorized', 'Sign in to update your profile.');
   }
@@ -1069,9 +1110,14 @@ export async function signIn(input: SignInInput): Promise<Profile> {
   return clone(nextProfile);
 }
 
-/** Signs the guest out locally. Profile data and local order history are kept. */
+/** Signs the guest out locally (or through Supabase Auth when enabled). */
 export async function signOut(): Promise<void> {
   await wait(160);
+  if (GUEST_AUTH_ENABLED) {
+    await authSignOut();
+    writeStorage(STORAGE_KEYS.session, 'signed_out');
+    return;
+  }
   // Preserve the demo profile on first sign-out so signing back in restores it.
   if (isSignedIn() && !getStoredProfile()) {
     writeStorage(STORAGE_KEYS.profile, clone(seed.profile));
@@ -1086,6 +1132,13 @@ export async function signOut(): Promise<void> {
  */
 export async function deleteAccount(): Promise<void> {
   await wait(320);
+  if (GUEST_AUTH_ENABLED) {
+    try {
+      await authSignOut();
+    } catch {
+      // Still clear local demo state if Supabase sign-out fails.
+    }
+  }
   removeStorage(STORAGE_KEYS.profile);
   removeStorage(STORAGE_KEYS.birthdayRewards);
   saveOrders([]);

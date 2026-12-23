@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import {
   Bell,
   CakeSlice,
@@ -18,10 +18,10 @@ import {
   getOrderHistory,
   getProfile,
   signIn,
-  signOut,
   updateProfile,
 } from '../lib/api';
 import type { Order, Profile, ProfileUpdate, SignInInput } from '../lib/api';
+import { GUEST_AUTH_ENABLED } from '../lib/auth';
 import { useToast } from '../context/ToastContext';
 import { useCart } from '../context/CartContext';
 import { formatMoney, formatOrderDate, pluralize } from '../lib/format';
@@ -450,15 +450,13 @@ interface AccountData {
 }
 
 export function AccountPage() {
+  const navigate = useNavigate();
   const { showToast } = useToast();
   const { clearCart } = useCart();
   const [data, setData] = useState<AccountData | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [reloadKey, setReloadKey] = useState(0);
-
-  const [signingOut, setSigningOut] = useState(false);
-  const [signOutError, setSignOutError] = useState<string | null>(null);
 
   const [togglingOptIn, setTogglingOptIn] = useState(false);
   const [optInError, setOptInError] = useState<string | null>(null);
@@ -492,25 +490,8 @@ export function AccountPage() {
   function handleSignedIn(profile: Profile) {
     setData((current) => ({ profile, orders: current?.orders ?? [] }));
     setDeletedNotice(false);
-    setSignOutError(null);
     setOptInError(null);
     showToast(`Welcome back, ${profile.firstName}`);
-  }
-
-  async function handleSignOut() {
-    if (signingOut) return;
-    setSigningOut(true);
-    setSignOutError(null);
-    try {
-      await signOut();
-      setData((current) => (current ? { ...current, profile: null } : current));
-      setOptInError(null);
-      showToast('Signed out');
-    } catch (caught) {
-      setSignOutError(caught instanceof Error ? caught.message : 'We could not sign you out.');
-    } finally {
-      setSigningOut(false);
-    }
   }
 
   function handleProfileSaved(updated: Profile) {
@@ -548,7 +529,6 @@ export function AccountPage() {
       setData({ profile: null, orders: [] });
       setDeletedNotice(true);
       setOptInError(null);
-      setSignOutError(null);
       showToast('Your account has been deleted');
     } catch (caught) {
       setDeleteError(
@@ -629,9 +609,41 @@ export function AccountPage() {
                 Your account, birthday, and order history have been removed.
               </p>
             )}
-            <SignInPanel onSignedIn={handleSignedIn} />
+            {GUEST_AUTH_ENABLED ? (
+              <section
+                aria-labelledby="account-auth-heading"
+                className="rise rounded-[28px] border border-navy/10 bg-cream p-5 shadow-card sm:p-6"
+              >
+                <div className="flex size-12 items-center justify-center rounded-full border border-gold/55 bg-cream text-navy">
+                  <LockKeyhole aria-hidden="true" className="size-5" strokeWidth={1.9} />
+                </div>
+                <h2
+                  id="account-auth-heading"
+                  className="mt-4 font-display text-[28px] font-semibold leading-tight text-navy"
+                >
+                  Welcome back
+                </h2>
+                <p className="mt-2 text-[14px] leading-relaxed text-navy/85">
+                  Sign in to see your orders, saved details, and birthday reward. You can always
+                  order pickup as a guest without an account.
+                </p>
+                <Link to="/sign-in" className="btn-primary mt-5 min-h-13 w-full text-[15px]">
+                  Sign in
+                </Link>
+                <Link to="/sign-up" className="btn-outline mt-2 min-h-12 w-full text-[14px]">
+                  Create an account
+                </Link>
+                <Link to="/forgot-password" className="btn-quiet mt-1.5 w-full text-[13px]">
+                  Forgot password?
+                </Link>
+              </section>
+            ) : (
+              <SignInPanel onSignedIn={handleSignedIn} />
+            )}
             <p className="mt-4 text-center text-[12px] leading-relaxed text-navy/85">
-              Pickup orders stay on this device even while you&apos;re signed out.
+              {GUEST_AUTH_ENABLED
+                ? 'Ordering as a guest always works — no account needed.'
+                : 'Pickup orders stay on this device even while you\u2019re signed out.'}
             </p>
           </div>
         )}
@@ -813,31 +825,12 @@ export function AccountPage() {
             <div className="rise rise-2">
               <button
                 type="button"
-                onClick={handleSignOut}
-                disabled={signingOut}
+                onClick={() => navigate('/sign-out')}
                 className="btn-outline min-h-12 w-full text-[14px]"
               >
-                {signingOut ? (
-                  <>
-                    <LoaderCircle aria-hidden="true" className="size-4 animate-spin" />
-                    Signing out…
-                  </>
-                ) : (
-                  <>
-                    <LogOut aria-hidden="true" className="size-4" strokeWidth={2} />
-                    Sign out
-                  </>
-                )}
+                <LogOut aria-hidden="true" className="size-4" strokeWidth={2} />
+                Sign out
               </button>
-              {signOutError && (
-                <p
-                  role="alert"
-                  className="mt-3 flex items-start gap-2 rounded-2xl border border-navy/45 bg-navy/[0.05] p-3 text-[13px] font-bold leading-relaxed text-navy"
-                >
-                  <CircleAlert aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-navy" />
-                  {signOutError}
-                </p>
-              )}
             </div>
 
             {/* Delete account */}

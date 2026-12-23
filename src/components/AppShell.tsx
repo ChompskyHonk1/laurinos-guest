@@ -10,7 +10,13 @@ export function AppShell() {
   const { itemCount } = useCart();
   const path = location.pathname;
   const isItemDetail = /^\/menu\/[^/]+\/?$/.test(path);
-  const hideChrome = isItemDetail || path === '/cart' || path === '/checkout' || path.startsWith('/orders/');
+  const isAuthPage = /^\/(sign-in|sign-up|forgot-password|reset-password|sign-out)\/?$/.test(path);
+  const hideChrome =
+    isItemDetail ||
+    isAuthPage ||
+    path === '/cart' ||
+    path === '/checkout' ||
+    path.startsWith('/orders/');
   const showFloatingCart = !hideChrome && itemCount > 0;
 
   useEffect(() => {
