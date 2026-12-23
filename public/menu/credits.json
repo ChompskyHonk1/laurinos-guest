@@ -11,8 +11,11 @@
       "url": "https://www.pexels.com/photo/10895800/"
     },
     "quahog": {
-      "pexelsId": 29143197,
-      "url": "https://www.pexels.com/photo/29143197/"
+      "source": "Wikimedia Commons",
+      "title": "File:Stuffies Quahogs Stuffed Clam (51487115652).jpg",
+      "artist": "ajay_suresh",
+      "license": "CC BY 2.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Stuffies_Quahogs_Stuffed_Clam_(51487115652).jpg"
     },
     "chicken-wings": {
       "pexelsId": 2338407,
@@ -78,9 +81,10 @@
     },
     "sliced-meatball": {
       "source": "Wikimedia Commons",
-      "title": "File:Meatball sandwich.jpg",
-      "license": "CC BY-SA 2.0",
-      "url": "https://commons.wikimedia.org/wiki/File:Meatball_sandwich.jpg"
+      "title": "File:Meatball sub from Bozzelli's Deli at Spring Mall Square.jpg",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Meatball_sub_from_Bozzelli's_Deli_at_Spring_Mall_Square.jpg",
+      "artist": "Ser Amantio di Nicolao"
     },
     "chicken-parmesan": {
       "pexelsId": 9207184,
