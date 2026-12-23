@@ -80,11 +80,11 @@
       "url": "https://www.pexels.com/photo/38644480/"
     },
     "sliced-meatball": {
-      "source": "Wikimedia Commons",
-      "title": "File:Meatball sub from Bozzelli's Deli at Spring Mall Square.jpg",
-      "license": "CC BY-SA 4.0",
-      "url": "https://commons.wikimedia.org/wiki/File:Meatball_sub_from_Bozzelli's_Deli_at_Spring_Mall_Square.jpg",
-      "artist": "Ser Amantio di Nicolao"
+      "source": "BudgetPixel",
+      "title": "Toasted Meatball Sub Sandwich",
+      "license": "CC BY 4.0",
+      "credit": "\"Toasted Meatball Sub Sandwich\" by BudgetPixel AI (https://budgetpixel.com/images/toasted-meatball-sub-sandwich-8855db26) \u2014 CC BY 4.0",
+      "url": "https://budgetpixel.com/images/toasted-meatball-sub-sandwich-8855db26"
     },
     "chicken-parmesan": {
       "pexelsId": 9207184,
@@ -104,9 +104,10 @@
     },
     "blt": {
       "source": "Wikimedia Commons",
-      "title": "File:Bacon, Lettuce, Tomato (BLT) sandwich in Brisbane.jpg",
-      "license": "CC BY-SA 4.0",
-      "url": "https://commons.wikimedia.org/wiki/File:Bacon,_Lettuce,_Tomato_(BLT)_sandwich_in_Brisbane.jpg"
+      "title": "File:20110523-blt-sub-large.jpg",
+      "artist": "Rene Schwietzke",
+      "license": "CC BY 2.0",
+      "url": "https://commons.wikimedia.org/wiki/File:20110523-blt-sub-large.jpg"
     },
     "roast-beef-grinder": {
       "pexelsId": 24796900,

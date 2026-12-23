@@ -207,7 +207,7 @@ Seed demo guest: Nora Whitfield, birthday December 18 (so the birthday reward is
 All food photo URLs live in one place: [`src/data/photos.ts`](src/data/photos.ts) (`MENU_PHOTOS` and `OFFER_PHOTOS`). `src/lib/api.ts` reads from there for menu, item detail, offers, and new order lines — swap a photo by changing its URL in that file only.
 
 - Local files: `public/menu/<item-id>.jpg` (63 menu items, including hot tea, iced tea, and bottled water) and `public/offers/<offer-id>.jpg` (3 offers).
-- Placeholders are free-license photos: **Pexels** (Pexels License) and **Wikimedia Commons** files (CC0 / CC BY / CC BY-SA), with attribution/details in `public/menu/credits.json`.
+- Placeholders are free-license photos: **Pexels** (Pexels License), **Wikimedia Commons** files (CC0 / CC BY / CC BY-SA), and **BudgetPixel** (CC BY 4.0), with attribution/details in `public/menu/credits.json`.
 - Replaced to match descriptions: Lobster Roll (lobster meat in split-top bun), Italian Ground Sausage (sausage grinder with melted cheese/marinara), Fish Sandwich (fried fish on brioche bun), BLT (on a sub roll), Sliced Meatball (meatballs in red sauce with cheese), Wedge Salad (iceberg wedge), Vegetarian Pizza (round), Lava Cake (molten center), Cheesecake (slice), Cookie Skillet (cookie in skillet), plus Iced Tea, Bottled Water, and Hot Tea.
 - The menu page and every item detail page show: “Photos are for illustration. Our own are coming soon.”
 - Missing or broken images still fall back to a flat cream card with the item name (no gradients).
